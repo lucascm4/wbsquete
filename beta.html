@@ -480,6 +480,17 @@ main+.rod{margin-top:0}
 .prep-bar{height:8px;background:var(--perigo);border:1px solid #000;margin:3px 0;position:relative}
 .prep-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--verde)}
 @media (max-width:420px){.prep-sem{grid-template-columns:70px minmax(0,1fr) auto 54px;gap:6px;padding:9px 8px}.prep-cat b{font-size:19px}}
+/* login obrigatório e saldo no topo */
+body.travado{overflow:hidden}
+body.travado>*:not(#popLogin){pointer-events:none}
+body.travado>main,body.travado>footer,body.travado>.ticker,body.travado>.crono,body.travado nav{filter:blur(6px);pointer-events:none;user-select:none}
+.login-pop{background:rgba(0,0,0,.88)!important;z-index:200!important}
+.login-box{max-width:440px}
+.login-box .mk-pin{padding:12px}
+.login-box .mk-pin-in{-webkit-text-security:disc}
+.btn-lula{display:flex;align-items:center;gap:4px;background:#000;border:1px solid var(--amarelo);color:var(--amarelo);border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap}
+.btn-lula b{font-family:var(--display);font-weight:400;font-size:16px;letter-spacing:.02em}
+@media (max-width:560px){.btn-lula{padding:4px 8px;font-size:12px}.btn-lula b{font-size:15px}.btn-eu span{display:none}.btn-eu{padding:4px}}
 /* radar */
 .radar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;align-items:start}
 .rd{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--linha)}
@@ -2598,7 +2609,7 @@ const IC={
  prancheta:'<rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V3h6v1"/><path d="M8 10l3 3M11 10l-3 3"/><circle cx="15.5" cy="11.5" r="1.6"/><path d="M8 17h8"/>',
  binoculo:'<circle cx="7" cy="14" r="4"/><circle cx="17" cy="14" r="4"/><path d="M11 13h2M8 10l1-5h6l1 5"/>',
  museu:'<path d="M4 20h16M5 17h14M6 10v7M10 10v7M14 10v7M18 10v7M4 10h16"/><path d="M9 7h6l-1-3h-4z"/><path d="M12 4V2"/>'};
-const NAVS=[["confrontos","Início",IC.ringue],["noite","Seleção",IC.quadra],["times","Ranking",IC.cinturao],["perfis","Perfis",IC.prancheta],["mercado","Mercado",'<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/><path d="M10 20v-4h4v4"/>'],["odds","Odds",'<path d="M4 7a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4z"/><path d="M14 5v14" stroke-dasharray="2 2"/><path d="M8 10h3M8 14h3"/>'],["radar","Radar",IC.binoculo],["museu","Museu",IC.museu]];
+const NAVS=[["confrontos","Início",IC.ringue],["noite","Seleção",IC.quadra],["times","Ranking",IC.cinturao],["perfis","Perfis",IC.prancheta],["mercado","Mercado",'<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/><path d="M10 20v-4h4v4"/>'],["odds","Odds",'<path d="M4 7a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4z"/><path d="M14 5v14" stroke-dasharray="2 2"/><path d="M8 10h3M8 14h3"/>'],["preparo","Preparo",'<rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M8 14l2 2 4-4"/>'],["radar","Radar",IC.binoculo],["museu","Museu",IC.museu]];
 
 /* ---------- utilidades ---------- */
 const $=s=>document.querySelector(s);
@@ -4255,10 +4266,11 @@ function vPreparo(d,pills,cab){
   ${meus.map(p=>linha(p,gsem(p.pro),`${POS[p.pos]||""} · ${NBA[p.pro]||""}${p.slot===13?" · no IR":""}`)).join("")}</div></div>`;
   return h;
 }
+function vPreparoPag(){const d=DADOS;if(!d)return vazio();return vPreparo(d,"",`<div class="cab-secao"><span class="sobre">PLANEJAMENTO · PRÓXIMAS SEMANAS</span>`)}
 function vRadar(){
   const d=DADOS;if(!d)return vazio();const f=UI.radar;
   const nota=n=>RADAR.notas&&RADAR.notas[n];
-  const pil=[["prep","Preparo"],["quente","Lista quente"],["baixa","Lista baixa"],["pegar","Quem pegar"],["sobe","Sobe e afunda"],["lixo","Página do lixo"],["pac","Curva da paciência"]];
+  const pil=[["quente","Lista quente"],["baixa","Lista baixa"],["pegar","Quem pegar"],["sobe","Sobe e afunda"],["lixo","Página do lixo"],["pac","Curva da paciência"]];
   const pills=`<div class="pilulas" role="group" aria-label="Listas">${pil.map(([k,n])=>`<button class="pil" type="button" data-rd="${k}" aria-pressed="${f===k}">${n}</button>`).join("")}</div>`;
   const elenco=d.P.filter(p=>!p.fora);
   const linhaRd=(p,dir,big,sub,extra,baixo)=>`<div class="rd clic" data-pj="${p.id}">${face(p.id,p.n)}<div><div class="n">${esc(p.n)} ${tagInj(p)}${p.t?`<a href="#time-${p.t}"><img class="tl" src="img/l/${T(p.t)[1]}.webp" alt="${esc(T(p.t)[0])}" title="${esc(T(p.t)[0])}"></a>`:`<span class="selo ${p.st==="WAIVERS"?"wv":"livre"}">${p.st==="WAIVERS"?"WAIVER":"LIVRE"}</span>`}</div><div class="s">${sub}</div>${extra||""}${nota(p.n)?`<div class="q">“${esc(nota(p.n))}”</div>`:""}</div><div class="d ${dir}">${big}</div>${baixo?`<div class="rd-baixo">${baixo}</div>`:""}</div>`;
@@ -4647,7 +4659,7 @@ function lulas(){if(UI._lu)return UI._lu;let w=null;try{w=JSON.parse(localStorag
   const novo=!w;w=w||{saldo:LULA_INI,ap:[],aux:0,dia:"",novo:[]};w.ap=w.ap||[];w.novo=w.novo||[];
   const hoje=new Date().toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"});let mudou=novo;if(w.dia!==hoje){if(w.dia&&w.dia<hoje)w.bonus=LULA_BONUS,w.saldo+=LULA_BONUS;w.dia=hoje;mudou=true}
   UI._lu=w;if(mudou)lulaSalva();return w}
-function lulaSalva(){const w=UI._lu;if(!w)return;w.ap=w.ap.slice(-80);w.ts=Date.now();try{localStorage.setItem("wbs.lulas",JSON.stringify(w))}catch(e){}lulaSobe()}
+function lulaSalva(){const w=UI._lu;if(!w)return;w.ap=w.ap.slice(-80);w.ts=Date.now();try{localStorage.setItem("wbs.lulas",JSON.stringify(w))}catch(e){}lulaSobe();try{chipLula()}catch(e){}}
 const fmtL=v=>Math.round(v).toLocaleString("pt-BR");
 // resultado de um confronto fechado (DADOS.hist: [semana, time1, time2, [cat1, cat2, empates], vencedor])
 function odsRes(wk,a,b){const h=(DADOS.hist||[]).find(h=>h[0]===wk&&((h[1]===a&&h[2]===b)||(h[1]===b&&h[2]===a)));if(!h)return null;const [x,y,t]=h[3];return h[1]===a?{w:x,l:y,t}:{w:y,l:x,t}}
@@ -5648,7 +5660,7 @@ function render(){
     else if(r.startsWith("sem-")){const [w,x,y]=r.slice(4).split("-").map(Number);h=vSemBox(w,x,y)}
     else if(r.startsWith("acervo-")){UI.museuFiltro=r.slice(7);h=vMuseu()}
     else if(r.startsWith("time-"))h=vTime(+r.slice(5));
-    else h=({confrontos:vConfrontos,perfis:vPerfis,aovivo:vAoVivo,noite:vNoite,desempenhos:vDesempenhos,times:vTimes,radar:vRadar,museu:vMuseuCapa,mercado:vMercado,odds:vOdds}[r]||vConfrontos)();
+    else h=({confrontos:vConfrontos,perfis:vPerfis,aovivo:vAoVivo,noite:vNoite,desempenhos:vDesempenhos,times:vTimes,radar:vRadar,preparo:vPreparoPag,museu:vMuseuCapa,mercado:vMercado,odds:vOdds}[r]||vConfrontos)();
   }catch(e){console.error(e);h=`<div class="card vazio">Deu ruim ao montar esta tela (${esc(e.message)}). Manda print pro Loydão.</div>`}
   if(r!=="confrontos"&&r!==""&&!r.startsWith("jogo-"))h=`<div class="barra-inicio"><button type="button" class="inicio" data-ir="confrontos">⌂ Início</button></div>`+h;
   $("#app").innerHTML=h;
@@ -5762,6 +5774,7 @@ const PASSOS=[
  {sel:".jogo .bf",t:"BetLoyde",p:"As odds do modelo do Loydão: 1 é o time da esquerda, X empate, 2 o da direita. Quanto menor a odd, mais favorito. Na página do confronto tem a porcentagem."},
  {sel:"#meuTime",t:"Meu time",p:"Escolha o seu time uma vez. Fica salvo neste aparelho e o seu confronto aparece sempre primeiro."},
  {sel:'[data-nav="times"]',t:"Ranking",p:"Classificação projetada para o fim da temporada, categorias, chances de playoffs e de título, playoffs projetados e o Ranking do Loydão."},
+ {sel:'[data-nav="preparo"]',t:"Preparo",p:"As suas próximas semanas: quem vem pela frente, a média de cada time por categoria (elenco fixo + waiver), a chance pelas médias e quem joga 4 vezes na semana."},
  {sel:'[data-nav="radar"]',t:"Radar",p:"Quem está quente, quem está frio, quem pegar no waiver, quem subiu e quem afundou em relação ao draft, e a Página do Lixo."},
  {sel:'[data-nav="museu"]',t:"Museu",p:"A história da liga desde 22/23: campeões, todos os confrontos com box, trocas, drafts, recordes."},
  {sel:"#btnAtualiza",t:"Atualizar",p:"O painel se atualiza sozinho a cada 5 minutos com jogo rolando. Este botão força agora e, se tiver versão nova do app, já carrega ela."}];
@@ -6014,9 +6027,10 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-pj],[data
     const L=UI.fichaLista;const pop=document.getElementById("popFicha");if(!L||!pop||L.length<2)return;const b=pop.querySelector(dx<0?'.pj-seta[aria-label="próximo jogador"]':'.pj-seta[aria-label="jogador anterior"]');if(b)irFicha(+b.dataset.fnav)},{passive:true})})();
 
 setTimeout(checarVersao,4000);
+setTimeout(()=>{try{exigirLogin();chipLula()}catch(e){console.error(e)}},0);setInterval(()=>{try{chipLula()}catch(e){}},20000);
 
 /* ---------- cadastro do treinador: escolhe o time uma vez e o app fica "logado" nele ---------- */
-function setMeu(id){try{if(id)localStorage.setItem("painel.meu",id);else localStorage.removeItem("painel.meu")}catch(e){}UI.avDuelo=0;chipEu();render()}
+function setMeu(id){try{if(id)localStorage.setItem("painel.meu",id);else localStorage.removeItem("painel.meu")}catch(e){}UI.avDuelo=0;chipEu();chipLula();render()}
 function chipEu(){const top=document.querySelector(".topo-in");if(!top)return;let b=document.getElementById("btnEu");
   if(!b){b=document.createElement("button");b.id="btnEu";b.type="button";b.className="btn-eu";const at=document.getElementById("btnAtualiza");top.insertBefore(b,at);b.onclick=menuEu}
   const id=meuTime();if(id){const t=T(id);b.innerHTML=`<img src="img/l/${t[1]}.webp" alt=""><span>${esc(t[2])}</span>`;b.title="Logado como "+t[2]+" ("+t[0]+")"}else{b.innerHTML=`<span>👤 Entrar</span>`;b.title="Escolher o seu time"}}
@@ -6026,13 +6040,62 @@ function menuEu(){const id=meuTime();if(!id){popCadastro();return}
   m.innerHTML=`<b>${esc(t[2])} · ${esc(t[0])}</b>${mi>=0?`<button type="button" data-a="jogo">⚔️ Meu confronto</button>`:""}<button type="button" data-a="vivo">🔴 Meu jogo ao vivo</button><button type="button" data-a="perfil">📇 Perfil do meu time</button><button type="button" data-a="mercado">🛒 Mercado</button><button type="button" data-a="trocar">🔄 Trocar de time</button><button type="button" data-a="sair">Sair</button>`;
   document.body.appendChild(m);const fecha=()=>{m.remove();document.removeEventListener("click",fora,true)};const fora=e=>{if(!m.contains(e.target)&&e.target.closest("#btnEu")==null)fecha()};setTimeout(()=>document.addEventListener("click",fora,true),0);
   m.addEventListener("click",e=>e.stopPropagation());m.querySelectorAll("button").forEach(b=>b.onclick=e=>{e.stopPropagation();const a=b.dataset.a;fecha();
-    if(a==="jogo")ir("jogo-"+mi);else if(a==="vivo"){UI.avDuelo=id;UI.avModo="duelo";ir("aovivo")}else if(a==="perfil")ir("time-"+id);else if(a==="mercado")ir("mercado");else if(a==="trocar")popCadastro();else if(a==="sair")setMeu(0)})}
-function popCadastro(){if(document.getElementById("popCad"))return;const w=document.createElement("div");w.id="popCad";w.className="rev-pop";
+    if(a==="jogo")ir("jogo-"+mi);else if(a==="vivo"){UI.avDuelo=id;UI.avModo="duelo";ir("aovivo")}else if(a==="perfil")ir("time-"+id);else if(a==="mercado")ir("mercado");else if(a==="trocar")loginTela(0);else if(a==="sair")sairLogin()})}
+/* ---------- LOGIN obrigatório: time + PIN. Sem os dois, o painel não abre. ---------- */
+function logado(){const t=meuTime();return !!(t&&pinGuardado(t))}
+function carteiraNova(){const hoje=new Date().toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"});return {saldo:LULA_INI,ap:[],aux:0,dia:hoje,novo:[]}}
+/* confere o PIN no servidor gravando a carteira de Lulas do time (a do servidor, se existir; nunca a de outro time) */
+async function loginConfere(t,p){
+  let sv=null;try{const r=await sbGet("lulas?team=eq."+t+"&select=dados");sv=r&&r[0]&&r[0].dados}catch(e){return {ok:true}}
+  let loc=null;try{loc=JSON.parse(localStorage.getItem("wbs.lulas")||"null")}catch(e){}
+  const meu=loc&&loc.ap&&(loc.time===t||(!loc.time&&meuTime()===t))?loc:null;
+  let w=sv&&sv.ap&&sv.time===t&&(!meu||(sv.ts||0)>=(meu.ts||0)||!meu.ap.length)?Object.assign({},sv,{novo:[]}):(meu||carteiraNova());
+  w.time=t;w.ap=w.ap||[];w.novo=w.novo||[];if(!w.ts)w.ts=Date.now();
+  const ab=w.ap.filter(a=>a.st==="aberta");const maior=Math.max(0,...w.ap.filter(a=>a.st==="green").map(a=>a.ret-a.v));
+  try{await sbRpc("salvar_lulas",{p_team:t,p_pin:p,p_saldo:Math.round(w.saldo),p_em_jogo:ab.reduce((x,a)=>x+a.v,0),p_green:w.ap.filter(a=>a.st==="green").length,p_red:w.ap.filter(a=>a.st==="red").length,p_aux:w.aux||0,p_maior:maior,p_dados:w})}
+  catch(e){const m=e.message||"";if(/PIN errado|SEM_PIN/i.test(m))return {ok:false,m:/SEM_PIN/i.test(m)?"Esse time ainda não tem PIN.":"PIN errado. Tenta de novo."};return {ok:true}}
+  return {ok:true,w};
+}
+function loginTela(pre){
+  if(document.getElementById("popLogin"))return;document.getElementById("popCad")?.remove();document.getElementById("menuEu")?.remove();
+  const w=document.createElement("div");w.id="popLogin";w.className="rev-pop login-pop";document.body.classList.add("travado");
+  const ids=Object.keys(TIMES).map(Number);const pode=logado(); // quem já está logado (trocar de time) pode desistir
+  const passo1=()=>{w.innerHTML=`<div class="rev-box cad-box login-box" role="dialog" aria-label="Entrar no painel"><div class="rev-top"><span>🔒 ENTRAR NO PAINEL</span>${pode?'<button type="button" class="rev-x" aria-label="fechar">✕</button>':""}</div><p class="ia-txt">O painel é dos 12 treinadores da WBSQUETE. Escolha o seu time e entre com o PIN. O app fica no seu nome neste aparelho, com o seu confronto, o seu saldo de Lulas e as suas apostas.</p><div class="cad-grid">${ids.map(id=>{const t=T(id);return `<button type="button" class="cad-t" data-id="${id}"><img src="img/l/${t[1]}.webp" alt=""><b>${esc(t[0])}</b><small>${esc(t[2])}</small></button>`}).join("")}</div></div>`;
+    w.querySelectorAll(".cad-t").forEach(b=>b.onclick=e=>{e.stopPropagation();passo2(+b.dataset.id)});const x=w.querySelector(".rev-x");if(x)x.onclick=sai};
+  const sai=()=>{w.remove();document.body.classList.remove("travado")};
+  const passo2=async t=>{const nm=T(t);w.innerHTML=`<div class="rev-box cad-box login-box" role="dialog" aria-label="PIN do time"><div class="rev-top"><span>🔒 ${esc(nm[0]).toUpperCase()}</span></div><p class="ia-txt">Conferindo…</p></div>`;
+    let tem=null;try{tem=await sbRpc("tem_pin",{p_team:t})}catch(e){w.innerHTML=`<div class="rev-box cad-box login-box"><div class="rev-top"><span>🔒 SEM CONEXÃO</span></div><p class="ia-txt">Não deu pra falar com o servidor (${esc(e.message||"")}). Confere a internet e tenta de novo.</p><div class="rev-bts"><button type="button" class="rev-v" data-v>Voltar</button></div></div>`;w.querySelector("[data-v]").onclick=passo1;return}
+    w.innerHTML=`<div class="rev-box cad-box login-box" role="dialog" aria-label="PIN do time"><div class="rev-top"><span>🔒 ${esc(nm[0]).toUpperCase()} · ${esc(nm[2]).toUpperCase()}</span></div>
+      <div class="mk-pin"><div class="mk-pin-cab"><img src="img/l/${nm[1]}.webp" alt="" style="width:44px;height:44px;object-fit:contain"><div><b>${esc(nm[0])}</b><small>${tem?"Digita o PIN do teu time":"Primeira vez do "+esc(nm[2])+": cria um PIN de 4 números"}</small></div></div>
+      <input class="mk-pin-in" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" aria-label="PIN de 4 números">
+      ${tem?`<p class="mk-obs">Esqueceu o PIN? Fala com o Lucas que ele zera.</p>`:`<p class="mk-obs">Anota. Quem souber o PIN entra como ${esc(nm[0])}. Esqueceu? Fala com o Lucas que ele zera.</p>`}
+      <button type="button" class="mk-bt amarelo" data-ok>${tem?"Entrar":"Criar PIN e entrar"}</button><button type="button" class="ia-nunca" data-v>não é o meu time</button><p class="mk-erro" hidden></p></div></div>`;
+    const inp=w.querySelector("input"),er=w.querySelector(".mk-erro"),bt=w.querySelector("[data-ok]");setTimeout(()=>inp.focus(),50);w.querySelector("[data-v]").onclick=passo1;
+    let indo=false;const vai=async()=>{if(indo)return;const p=inp.value.trim();if(!/^\d{4}$/.test(p)){er.hidden=false;er.textContent="São 4 números, campeão.";return}
+      indo=true;bt.disabled=true;bt.textContent="Entrando…";er.hidden=true;
+      try{if(!tem){await sbRpc("criar_pin",{p_team:t,p_pin:p});tem=true}
+        const r=await loginConfere(t,p);if(!r.ok){er.hidden=false;er.textContent=r.m;inp.value="";inp.focus();return}
+        if(r.w){UI._lu=r.w;try{localStorage.setItem("wbs.lulas",JSON.stringify(r.w))}catch(e){}}else if(meuTime()!==t){UI._lu=null;try{localStorage.removeItem("wbs.lulas")}catch(e){}}
+        pinSalvar(t,p);UI._luSync=null;sai();setMeu(t);if(typeof inapp==="function")setTimeout(inapp,1500)}
+      catch(e){er.hidden=false;er.textContent=e.message||"Deu ruim. Tenta de novo."}
+      finally{indo=false;if(document.body.contains(bt)){bt.disabled=false;bt.textContent=tem?"Entrar":"Criar PIN e entrar"}}};
+    bt.onclick=vai;inp.addEventListener("keydown",e=>{if(e.key==="Enter")vai()})};
+  w.addEventListener("click",e=>e.stopPropagation());document.body.appendChild(w);pre?passo2(pre):passo1();
+}
+function exigirLogin(){if(!logado())loginTela(meuTime()||0)}
+function sairLogin(){const t=meuTime();if(t)pinSalvar(t,"");UI._lu=null;try{localStorage.removeItem("wbs.lulas")}catch(e){}setMeu(0);loginTela(0)}
+/* saldo de Lulas sempre no topo, levando pras Odds */
+function chipLula(){const top=document.querySelector(".topo-in");if(!top)return;let b=document.getElementById("btnLula");
+  if(!logado()){b?.remove();return}
+  if(!b){b=document.createElement("a");b.id="btnLula";b.className="btn-lula";b.href="#odds";b.title="Seu saldo na BETLOYDE. Toque para ir às Odds.";const eu=document.getElementById("btnEu");top.insertBefore(b,eu||document.getElementById("btnAtualiza"))}
+  let s=null;try{s=lulas().saldo}catch(e){}b.innerHTML=`<span>🦑</span><b>${s==null?"–":fmtL(s)}</b>`}
+function popCadastro(){return loginTela(0)}
+function popCadastroAntigo(){if(document.getElementById("popCad"))return;const w=document.createElement("div");w.id="popCad";w.className="rev-pop";
   const ids=Object.keys(TIMES).map(Number);const atual=meuTime();
   w.innerHTML=`<div class="rev-box cad-box" role="dialog" aria-label="Escolha o seu time"><div class="rev-top"><span>👤 QUEM É VOCÊ, TREINADOR?</span><button type="button" class="rev-x" aria-label="fechar">✕</button></div><p class="ia-txt">Escolha o seu time uma vez. O app fica no seu nome neste aparelho: o seu confronto aparece primeiro, o ao vivo abre no seu duelo e o plantão fala dos seus jogadores.</p><div class="cad-grid">${ids.map(id=>{const t=T(id);return `<button type="button" class="cad-t ${id===atual?"on":""}" data-id="${id}"><img src="img/l/${t[1]}.webp" alt=""><b>${esc(t[0])}</b><small>${esc(t[2])}</small></button>`}).join("")}</div><button type="button" class="ia-nunca cad-pula">só tô olhando</button></div>`;
   const fecha=()=>w.remove();w.querySelector(".rev-x").onclick=()=>{lss("wbs.cadPulou",Date.now());fecha()};w.querySelector(".cad-pula").onclick=()=>{lss("wbs.cadPulou",Date.now());fecha()};
   w.addEventListener("click",e=>e.stopPropagation());w.querySelectorAll(".cad-t").forEach(b=>b.onclick=e=>{e.stopPropagation();e.preventDefault();fecha();setMeu(+b.dataset.id)});document.body.appendChild(w);inappFeito=true}
-function precisaCadastro(){return !meuTime()&&Date.now()-(+lsg("wbs.cadPulou",0))>7*864e5}
+function precisaCadastro(){return false}
 
 /* in-apps: revista nova (prioridade), e com moderação um por vez em rodízio: notícia, zoeira, bet, waiver, revista */
 const INAPP_CD=30*60e3; // no máximo 1 a cada 30 min, e 1 por abertura
@@ -6065,7 +6128,7 @@ function iaWaiver(){const d=DADOS;if(!d||!d.fa||!d.fa.length)return null;const c
   const p=c[Math.floor(Math.random()*Math.min(3,c.length))];const nota=RADAR.notas&&RADAR.notas[p.n];
   return {tipo:"waiver",cls:"wav",rot:"🗑️➡️💎 SOBRANDO NA WAIVER",tit:esc(p.n),txt:`Rank LOYDÃO <b>#${p.rkL}</b>${p.gl!=null?` · ${p.gl} jogo${p.gl!==1?"s":""} até domingo`:""}${p.own!=null?` · ${Math.round(p.own)}% das ligas`:""}. ${nota?esc(nota):"Livre na ESPN agora. O primeiro que piscar leva."}`,bt:[{t:"Ver quem pegar",fn:()=>{UI.radar="pegar";ir("radar")}}]}}
 const IA_ORDEM=["noticia","zoeira","bet","waiver","revista"];
-function inapp(){if(inappFeito)return;if(inappOcupado()){setTimeout(inapp,15000);return}
+function inapp(){if(!logado())return;if(inappFeito)return;if(inappOcupado()){setTimeout(inapp,15000);return}
   if(precisaCadastro()&&DADOS){popCadastro();return}
   const R=window.REVISTA;const vista=+lsg("wbs.revistaVista",0);
   if(R&&R.n&&vista<R.n){const o=iaRevista(true);lss("wbs.revistaVista",R.n);mostrarInapp(o);return}
