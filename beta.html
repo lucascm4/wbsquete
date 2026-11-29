@@ -2560,6 +2560,19 @@ span.ods-ft{display:grid;place-items:center;font-size:11px}
 .pac-c{width:58px}
 @media(max-width:640px){.pac-mural{padding:4px 12px 0}.pac-rec{transform:none!important}}
 .pac-rec{display:inline-block;width:100%;box-sizing:border-box;margin-top:12px}
+
+/* ---------- tabbar fixa (estilo app ESPN) ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0b0b0b;border-top:1px solid #2a2a2a;padding:4px max(6px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+.tabbar a,.tabbar button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;color:#9a9a9a;font:600 11px/1.1 system-ui,-apple-system,sans-serif;text-align:center;-webkit-tap-highlight-color:transparent}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar [aria-current="page"]{color:#ffd400}
+.tabbar [aria-current="page"] svg{stroke-width:2.4}
+.tabbar .vivo-dot{position:relative}.tabbar .vivo-dot::after{content:"";position:absolute;top:-2px;right:-6px;width:8px;height:8px;border-radius:50%;background:#e8112d}
+.tbmais{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom,0px));z-index:59;background:#111;border-top:1px solid #2a2a2a;border-radius:16px 16px 0 0;padding:12px max(12px,env(safe-area-inset-right,0px)) 14px max(12px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+.tbmais a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:12px;background:#1b1b1b;color:#eee;text-decoration:none;font:600 12px system-ui,sans-serif}
+.tbmais svg{width:24px;height:24px;fill:none;stroke:#ffd400;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.tem-tabbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+body.tem-tabbar .nav{display:none!important}
 </style>
 </head><body>
 </style>
@@ -2586,7 +2599,7 @@ span.ods-ft{display:grid;place-items:center;font-size:11px}
   <p>Por Deby Looyde<small id="rodape">Dados da ESPN · liga WBSQUETE · 9 categorias</small></p>
 </footer>
 
-<nav class="nav" id="nav" aria-label="Seções"></nav>
+<nav class="nav" id="nav" aria-label="Seções"></nav><nav class="tabbar" id="tabbar" aria-label="Menu principal"></nav><div class="tbmais" id="tbMais" hidden></div>
 
 <script src="fotos.js"></script>
 <script src="hist.js?v=1794766217"></script>
@@ -2594,7 +2607,7 @@ span.ods-ft{display:grid;place-items:center;font-size:11px}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261129200500";
+const VERSAO_PAINEL="20261129220000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -6178,5 +6191,16 @@ function trocaNomes(raiz){try{const w=document.createTreeWalker(raiz,NodeFilter.
   raiz.querySelectorAll&&raiz.querySelectorAll("option").forEach(o=>{if(/\bDiabo\b/.test(o.textContent))o.textContent=o.textContent.replace(/\bDiabo\b/g,"Luiz ☀️")})}catch(e){}}
 new MutationObserver(ms=>{for(const m of ms){m.addedNodes.forEach(n=>{if(n.nodeType===1)trocaNomes(n);else if(n.nodeType===3&&/Diabo/.test(n.nodeValue)&&n.parentNode)trocaNomes(n.parentNode)});if(m.type==="characterData"&&/\bDiabo\b/.test(m.target.nodeValue||"")&&m.target.parentNode)trocaNomes(m.target.parentNode)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 trocaNomes(document.body);
+
+/* ---------- tabbar fixa ---------- */
+(function(){const TB=[["confrontos","Início"],["aovivo","Ao vivo"],["odds","Odds"],["preparo","Preparo"]];
+  const icone=k=>{const n=(NAVS.find(x=>x[0]===k)||[])[2];if(n)return n;if(k==="aovivo")return '<circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a4.5 4.5 0 0 0 0 7M15.5 8.5a4.5 4.5 0 0 1 0 7"/>';return ""};
+  const mais=NAVS.filter(x=>!TB.find(t=>t[0]===x[0])).concat([["feedback","Feedback",'<path d="M4 5h16v11H9l-5 4z"/>']]);
+  function pinta(){const r=(location.hash||"#confrontos").slice(1);const base=(r.startsWith("jogo-")||r==="noite"||r==="desempenhos")?"confrontos":(r.startsWith("museu")||r.startsWith("acervo"))?"museu":(r.startsWith("time")||r==="perfis")?"times":r;
+    const tb=document.getElementById("tabbar");if(!tb)return;const ehMais=!TB.find(t=>t[0]===base);
+    tb.innerHTML=TB.map(([k,n])=>`<a href="#${k}" aria-current="${base===k?"page":"false"}"><svg viewBox="0 0 24 24" aria-hidden="true">${icone(k)}</svg>${n}</a>`).join("")+`<button type="button" id="tbMaisBt" aria-expanded="false" aria-current="${ehMais?"page":"false"}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mais</button>`;
+    document.getElementById("tbMais").innerHTML=mais.map(([k,n,ic])=>`<a href="#${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic||""}</svg>${n}</a>`).join("")}
+  document.body.classList.add("tem-tabbar");pinta();addEventListener("hashchange",()=>{document.getElementById("tbMais").hidden=true;pinta()});
+  document.addEventListener("click",e=>{const b=e.target.closest("#tbMaisBt");const m=document.getElementById("tbMais");if(b){m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden));return}if(!e.target.closest("#tbMais"))m.hidden=true})})();
 </script>
 <div style="position:fixed;left:6px;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:99999;background:#d4121c;color:#fff;font:700 10px/1 sans-serif;padding:3px 6px;border-radius:4px;opacity:.85;pointer-events:none">BETA</div></body></html>
