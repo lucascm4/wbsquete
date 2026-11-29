@@ -459,6 +459,7 @@ main+.rod{margin-top:0}
 .forma3 .v{background:var(--verde)}.forma3 .d{background:var(--perigo)}.forma3 .e{background:var(--cinza)}
 .legenda{font-size:12px;color:var(--apagado);padding:8px 12px;line-height:1.4}
 
+.fb-card form{display:grid;gap:12px}.fb-l{display:grid;gap:6px;font-weight:700}.fb-l select,.fb-l textarea{font:inherit;padding:10px;border-radius:8px;border:1px solid var(--linha,#ccc);background:var(--card,#fff);color:inherit}.fb-bt{font:inherit;font-weight:700;padding:12px;border:0;border-radius:8px;background:#d4121c;color:#fff;cursor:pointer;min-height:44px}.fb-av{margin:0;font-size:14px}.fb-h{margin:0 0 8px}.fb-it{padding:10px 0;border-top:1px solid var(--linha,#ddd)}.fb-it p{margin:4px 0}.fb-it small{opacity:.7}
 /* preparo */
 .prep-lg{width:26px;height:26px;padding:0!important;object-fit:contain;background:transparent!important;border:0!important;vertical-align:middle;flex:none}
 .prep-lg.g{width:40px;height:40px}
@@ -2593,7 +2594,7 @@ span.ods-ft{display:grid;place-items:center;font-size:11px}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261129190000";
+const VERSAO_PAINEL="20261129200000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -3140,7 +3141,7 @@ function vConfrontos(){
   const mais=ordem.slice().sort((x,y)=>Math.abs(x.s.pa-x.s.pb)-Math.abs(y.s.pa-y.s.pb))[0];
   const dia=d.cur-d.s0+1;
   let h=`<div class="cab-secao cab-min">
-  <div class="atalhos"><button type="button" class="atalho" data-ir="preparo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M8 14l2 2 4-4"/></svg> <span>Preparo</span></button><button type="button" class="atalho" data-sel="sem">${ICS.sel} <span>Seleção</span></button><button type="button" class="atalho" data-ir="times">${ICS.rk} <span>Ranking</span></button><button type="button" class="atalho" data-ir="perfis">${ICS.perfis} <span>Perfis</span></button><button type="button" class="atalho mk-at" data-ir="mercado">${ICS.mk} <span>Mercado</span></button><button type="button" class="atalho" data-ir="odds"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4z"/><path d="M8 10h3M8 14h3"/></svg> <span>Odds</span></button><button type="button" class="atalho" data-ir="radar">${ICS.radar} <span>Radar</span></button><button type="button" class="atalho" data-ir="museu">${ICS.museu} <span>Museu</span></button>${typeof jaInstalado==="function"&&!jaInstalado()?`<button type="button" class="baixar" data-instalar>📲 Baixar o app</button>`:""}</div></div><div class="grade">`;
+  <div class="atalhos"><button type="button" class="atalho" data-ir="preparo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M8 14l2 2 4-4"/></svg> <span>Preparo</span></button><button type="button" class="atalho" data-sel="sem">${ICS.sel} <span>Seleção</span></button><button type="button" class="atalho" data-ir="times">${ICS.rk} <span>Ranking</span></button><button type="button" class="atalho" data-ir="perfis">${ICS.perfis} <span>Perfis</span></button><button type="button" class="atalho mk-at" data-ir="mercado">${ICS.mk} <span>Mercado</span></button><button type="button" class="atalho" data-ir="odds"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4z"/><path d="M8 10h3M8 14h3"/></svg> <span>Odds</span></button><button type="button" class="atalho" data-ir="radar">${ICS.radar} <span>Radar</span></button><button type="button" class="atalho" data-ir="museu">${ICS.museu} <span>Museu</span></button><button type="button" class="atalho" data-ir="feedback"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg> <span>Feedback</span></button>${typeof jaInstalado==="function"&&!jaInstalado()?`<button type="button" class="baixar" data-instalar>📲 Baixar o app</button>`:""}</div></div><div class="grade">`;
   UI.abre=UI.abre||{};const todas=ordem.every(o=>UI.abre[o.i]);
   h=h.replace(/<div class="grade">$/,`<div class="jg2-bar"><span>CONFRONTOS · SEM ${d.wk} · DIA ${Math.min(dia,7)}/7</span><button type="button" class="pil" data-abre="all" aria-pressed="${todas}">${todas?"fechar stats":"abrir stats de todos"}</button></div><div class="grade g2">`);
   ordem.forEach(({m,i,sc,s})=>{
@@ -5662,6 +5663,19 @@ async function checarVersao(){
     if(m&&m[1]!==VERSAO_PAINEL&&!AO.recarregando){AO.recarregando=true;const vai=()=>location.replace(location.pathname+"?b="+m[1]+location.hash);if(document.getElementById("popFicha")){const iv=setInterval(()=>{if(!document.getElementById("popFicha")){clearInterval(iv);vai()}},2000)}else setTimeout(vai,800)}}catch(e){}
 }
 /* ---------- roteador ---------- */
+
+/* ---------- FEEDBACK PRA REDAÇÃO (vai na carteira do time, a redação lê no turno) ---------- */
+const FB_AREAS=[["revista","Revista do Loydão"],["app","App / painel"],["odds","Odds e BETLOYDE"],["recap","Recap"],["outro","Outra coisa"]];
+function vFeedback(){const t=meuTime(),w=UI._lu||{},meus=(w.fb||[]).slice().reverse();
+ return `<div class="cab-secao"><h1 class="manchete">Fala com a redação</h1><p class="linha-fina">Elogio, reclamação, ideia, pauta. A equipe lê duas vezes por dia, o Josh decide o que entra e a redação faz.</p></div>
+ <div class="card fb-card">${t?`<form id="fbForm"><label class="fb-l">Sobre o quê?<select id="fbArea">${FB_AREAS.map(([v,n])=>`<option value="${v}">${n}</option>`).join("")}</select></label>
+ <label class="fb-l">Manda a real<textarea id="fbTxt" rows="4" maxlength="600" placeholder="Ex.: a capa de hoje ficou fraca, faz uma com o Osasco chorando" required></textarea></label>
+ <button type="submit" class="fb-bt">Enviar pra redação</button><p class="fb-av" id="fbAv" aria-live="polite"></p></form>`:`<p>Faça o login com o seu time pra mandar feedback.</p>`}</div>
+ ${meus.length?`<div class="card"><h3 class="fb-h">O que você já mandou</h3>${meus.map(f=>`<div class="fb-it"><b>${esc((FB_AREAS.find(a=>a[0]===f.area)||["","Outro"])[1])}</b><p>${esc(f.txt)}</p><small>${new Date(f.t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})} · ${f.lido?"✅ a redação já leu":"⏳ na fila da redação"}</small></div>`).join("")}</div>`:""}`}
+document.addEventListener("submit",e=>{if(e.target.id!=="fbForm")return;e.preventDefault();const txt=(document.getElementById("fbTxt").value||"").trim();const av=document.getElementById("fbAv");
+ if(txt.length<3){av.textContent="Escreve um pouco mais.";return}if(!UI._lu){av.textContent="Faz o login de novo e tenta.";return}
+ const w=UI._lu;w.fb=(w.fb||[]).concat([{t:Date.now(),area:document.getElementById("fbArea").value,txt:txt.slice(0,600)}]).slice(-30);lulaSalva();
+ av.textContent="Enviado. A redação lê no próximo turno.";setTimeout(render,900)});
 function rota(){return (location.hash||"#confrontos").slice(1)}
 function render(){
   const r=rota();
@@ -5674,7 +5688,7 @@ function render(){
     else if(r.startsWith("sem-")){const [w,x,y]=r.slice(4).split("-").map(Number);h=vSemBox(w,x,y)}
     else if(r.startsWith("acervo-")){UI.museuFiltro=r.slice(7);h=vMuseu()}
     else if(r.startsWith("time-"))h=vTime(+r.slice(5));
-    else h=({confrontos:vConfrontos,perfis:vPerfis,aovivo:vAoVivo,noite:vNoite,desempenhos:vDesempenhos,times:vTimes,radar:vRadar,preparo:vPreparoPag,museu:vMuseuCapa,mercado:vMercado,odds:vOdds}[r]||vConfrontos)();
+    else h=({confrontos:vConfrontos,perfis:vPerfis,aovivo:vAoVivo,noite:vNoite,desempenhos:vDesempenhos,times:vTimes,radar:vRadar,preparo:vPreparoPag,feedback:vFeedback,museu:vMuseuCapa,mercado:vMercado,odds:vOdds}[r]||vConfrontos)();
   }catch(e){console.error(e);h=`<div class="card vazio">Deu ruim ao montar esta tela (${esc(e.message)}). Manda print pro Loydão.</div>`}
   if(r!=="confrontos"&&r!==""&&!r.startsWith("jogo-"))h=`<div class="barra-inicio"><button type="button" class="inicio" data-ir="confrontos">⌂ Início</button></div>`+h;
   $("#app").innerHTML=h;
