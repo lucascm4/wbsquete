@@ -2594,7 +2594,7 @@ span.ods-ft{display:grid;place-items:center;font-size:11px}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261129200000";
+const VERSAO_PAINEL="20261129200500";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -5671,7 +5671,7 @@ function vFeedback(){const t=meuTime(),w=UI._lu||{},meus=(w.fb||[]).slice().reve
  <div class="card fb-card">${t?`<form id="fbForm"><label class="fb-l">Sobre o quê?<select id="fbArea">${FB_AREAS.map(([v,n])=>`<option value="${v}">${n}</option>`).join("")}</select></label>
  <label class="fb-l">Manda a real<textarea id="fbTxt" rows="4" maxlength="600" placeholder="Ex.: a capa de hoje ficou fraca, faz uma com o Osasco chorando" required></textarea></label>
  <button type="submit" class="fb-bt">Enviar pra redação</button><p class="fb-av" id="fbAv" aria-live="polite"></p></form>`:`<p>Faça o login com o seu time pra mandar feedback.</p>`}</div>
- ${meus.length?`<div class="card"><h3 class="fb-h">O que você já mandou</h3>${meus.map(f=>`<div class="fb-it"><b>${esc((FB_AREAS.find(a=>a[0]===f.area)||["","Outro"])[1])}</b><p>${esc(f.txt)}</p><small>${new Date(f.t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})} · ${f.lido?"✅ a redação já leu":"⏳ na fila da redação"}</small></div>`).join("")}</div>`:""}`}
+ ${meus.length?`<div class="card"><h3 class="fb-h">O que você já mandou</h3>${meus.map(f=>`<div class="fb-it"><b>${esc((FB_AREAS.find(a=>a[0]===f.area)||["","Outro"])[1])}</b><p>${esc(f.txt)}</p><small>${new Date(f.t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})} · 📨 enviado à redação</small></div>`).join("")}</div>`:""}`}
 document.addEventListener("submit",e=>{if(e.target.id!=="fbForm")return;e.preventDefault();const txt=(document.getElementById("fbTxt").value||"").trim();const av=document.getElementById("fbAv");
  if(txt.length<3){av.textContent="Escreve um pouco mais.";return}if(!UI._lu){av.textContent="Faz o login de novo e tenta.";return}
  const w=UI._lu;w.fb=(w.fb||[]).concat([{t:Date.now(),area:document.getElementById("fbArea").value,txt:txt.slice(0,600)}]).slice(-30);lulaSalva();
