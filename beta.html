@@ -2593,6 +2593,33 @@ body.tem-tabbar .nav{display:none!important}
 .hn-bt{display:flex;justify-content:space-between;gap:10px;font:700 14px system-ui,sans-serif}.hn-bt b{min-width:0}.hn-bt em{font-style:normal;color:#ffd400;flex:none}
 .hn-bet small{display:block;margin-top:5px;color:#9a9a9a;font:12px system-ui,sans-serif}
 .cab-min .atalhos .atalho,.cab-min .atalhos .baixar{display:none!important}
+
+/* Início no visual dos moldes da revista */
+.hn-h{opacity:1;margin:16px 2px 9px}
+.hn-tag{display:inline-block;background:#ffd400;color:#000;border:2.5px solid #000;box-shadow:3px 3px 0 #000;padding:4px 10px;font:400 14px/1.1 Anton,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-1.2deg);max-width:72%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hn-lk{color:#fff;text-shadow:1px 1px 0 #000}
+.hn-j{background:#fbf6e8;color:#111;border:2.5px solid #000;border-radius:8px;box-shadow:inset 0 0 0 3px #d6b260,3px 3px 0 #000;padding:0 0 7px;overflow:hidden;gap:2px}
+.hn-j::before{content:"";display:block;height:10px;background:#111 repeating-linear-gradient(115deg,transparent 0 6px,#ffd400 6px 8px,transparent 8px 14px) right 4px center/30px 10px no-repeat}
+.hn-j .hn-t{padding:0 9px}.hn-j small{padding:0 9px;color:#c8101c}.hn-j small::before{content:"● "}
+.hn-j.eu{outline:none;box-shadow:inset 0 0 0 3px #ffd400,3px 3px 0 #000;border-color:#000}
+.hn-t img{border:2px solid #d6b260}.hn-t em{font-weight:800}.hn-t b{font:400 18px Anton,Impact,sans-serif;color:#777;opacity:1}.hn-t b.v{color:#c8101c}
+.hn-meu{background:#0b0b0b;border:3px solid #000;border-radius:12px;box-shadow:inset 0 0 0 3px #d6b260,4px 4px 0 #000}
+.hn-meu img{border:3px solid #d6b260;box-shadow:0 0 0 2px #000}
+.hn-pl b{font:400 46px/1 Anton,Impact,sans-serif;color:#ffd400;text-shadow:3px 3px 0 #c8101c}
+.hn-bar i{border-radius:2px;height:7px}.hn-bar i.p{background:#5a1f1f}
+.hn-bet{background:#fbf6e8;color:#111;border:2.5px solid #000;border-radius:8px;box-shadow:inset 0 0 0 3px #d6b260,3px 3px 0 #000}
+.hn-bt b{font-weight:800}.hn-bet small{color:#555;font-weight:600}
+.hn-tk,.hn-odds span{background:linear-gradient(#fff27a,#ffcf00);color:#000;border:2px solid #000;font:400 15px/1.2 Anton,Impact,sans-serif;-webkit-mask:radial-gradient(circle at 0 50%,transparent 5px,#000 5.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 5px,#000 5.5px) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,transparent 5px,#000 5.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 5px,#000 5.5px) right/51% 100% no-repeat}
+.hn-tk{padding:2px 10px;color:#000!important}
+.hn-odds{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.hn-odds span{display:block;text-align:center;padding:6px 4px;font-size:17px;box-shadow:2px 2px 0 #000}.hn-odds small{display:block;font:800 10px system-ui,sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hn-odds .od-up,.hn-odds .od-dn{font-size:10px}
+/* setas do confronto */
+.jn2{display:flex;align-items:center;gap:6px}.jn2 .jn-strip{flex:1;min-width:0}
+.jn-seta{all:unset;cursor:pointer;flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ffd400;color:#000;border:2px solid #000;box-shadow:2px 2px 0 #000;font-size:14px}
+/* tabbar: todas as abas com a mesma cor */
+.tabbar a,.tabbar button{color:#9a9a9a!important}.tabbar a svg,.tabbar button svg{stroke:currentColor!important;fill:none!important}
+.tabbar [aria-current="page"]{color:#ffd400!important}
 </style>
 </head><body>
 </style>
@@ -2627,7 +2654,7 @@ body.tem-tabbar .nav{display:none!important}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261129230500";
+const VERSAO_PAINEL="20261129233000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -3175,7 +3202,7 @@ function vConfrontos(){
   const dia=d.cur-d.s0+1;
   let h=`<div class="cab-secao cab-min">
   <div class="atalhos"><button type="button" class="atalho" data-ir="preparo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M8 14l2 2 4-4"/></svg> <span>Preparo</span></button><button type="button" class="atalho" data-sel="sem">${ICS.sel} <span>Seleção</span></button><button type="button" class="atalho" data-ir="times">${ICS.rk} <span>Ranking</span></button><button type="button" class="atalho" data-ir="perfis">${ICS.perfis} <span>Perfis</span></button><button type="button" class="atalho mk-at" data-ir="mercado">${ICS.mk} <span>Mercado</span></button><button type="button" class="atalho" data-ir="odds"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4z"/><path d="M8 10h3M8 14h3"/></svg> <span>Odds</span></button><button type="button" class="atalho" data-ir="radar">${ICS.radar} <span>Radar</span></button><button type="button" class="atalho" data-ir="museu">${ICS.museu} <span>Museu</span></button><button type="button" class="atalho" data-ir="feedback"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg> <span>Feedback</span></button>${typeof jaInstalado==="function"&&!jaInstalado()?`<button type="button" class="baixar" data-instalar>📲 Baixar o app</button>`:""}</div></div><div class="grade">`;
-  try{h=homeNova(ordem,meu,d,dia)+h}catch(e){console.error(e)}
+  try{const hn=homeNova(ordem,meu,d,dia,mais);if(!UI.hnTudo)return hn;h=hn+h}catch(e){console.error(e)}
   UI.abre=UI.abre||{};const todas=ordem.every(o=>UI.abre[o.i]);
   h=h.replace(/<div class="grade">$/,`<div class="jg2-bar"><span>CONFRONTOS · SEM ${d.wk} · DIA ${Math.min(dia,7)}/7</span><button type="button" class="pil" data-abre="all" aria-pressed="${todas}">${todas?"fechar stats":"abrir stats de todos"}</button></div><div class="grade g2">`);
   ordem.forEach(({m,i,sc,s})=>{
@@ -3194,21 +3221,23 @@ function vConfrontos(){
 
 
 /* ---------- Início limpa (placar da semana, seu confronto, apostas, destaque) ---------- */
-function homeNova(ordem,meu,d,dia){
+function homeNova(ordem,meu,d,dia,mais){
   const nome=X=>esc(X===T(11)?"Luiz ☀️":X[0]);
   const fim=dia>7;
   const mini=ordem.map(({m,i,sc})=>{const A=T(m[0]),B=T(m[1]);const dec=fim;
     return `<button type="button" class="hn-j ${meu&&m.includes(meu)?"eu":""}" data-ir="jogo-${i}"><span class="hn-t"><img src="img/l/${A[1]}.webp" alt=""><em>${nome(A)}</em><b class="${sc.w>sc.l?"v":""}">${sc.w}</b></span><span class="hn-t"><img src="img/l/${B[1]}.webp" alt=""><em>${nome(B)}</em><b class="${sc.l>sc.w?"v":""}">${sc.l}</b></span><small>${dec?"FINAL":"AO VIVO"}</small></button>`}).join("");
-  let h=`<section class="hn"><div class="hn-h"><span>Semana ${d.wk} · dia ${Math.min(dia,7)} de 7</span></div><div class="hn-rolo">${mini}</div>`;
+  let h=`<section class="hn"><div class="hn-h"><span class="hn-tag">Semana ${d.wk} · dia ${Math.min(dia,7)} de 7</span><button type="button" class="hn-lk" data-hntudo>${UI.hnTudo?"esconder ‹":"ver tudo ›"}</button></div><div class="hn-rolo">${mini}</div>`;
   const mo=meu&&ordem.find(o=>o.m.includes(meu));
   if(mo){const eu=mo.m[0]===meu;const A=T(meu),B=T(eu?mo.m[1]:mo.m[0]);const w=eu?mo.sc.w:mo.sc.l,l=eu?mo.sc.l:mo.sc.w;
     const r=(mo.sc.r||[]).map(x=>eu?x:-x);
-    h+=`<div class="hn-h"><span>Seu confronto</span></div><button type="button" class="hn-meu" data-ir="jogo-${mo.i}"><img src="img/l/${A[1]}.webp" alt=""><span class="hn-pl"><b>${w} – ${l}</b><small>${nome(A)} x ${nome(B)}</small></span><img src="img/l/${B[1]}.webp" alt=""><span class="hn-bar">${CATS.map((c,j)=>`<i class="${r[j]>0?"v":r[j]<0?"p":""}" title="${esc(c.k)}"></i>`).join("")}</span></button>`}
+    h+=`<div class="hn-h"><span class="hn-tag">Seu confronto</span></div><button type="button" class="hn-meu" data-ir="jogo-${mo.i}"><img src="img/l/${A[1]}.webp" alt=""><span class="hn-pl"><b>${w} – ${l}</b><small>${nome(A)} x ${nome(B)}</small></span><img src="img/l/${B[1]}.webp" alt=""><span class="hn-bar">${CATS.map((c,j)=>`<i class="${r[j]>0?"v":r[j]<0?"p":""}" title="${esc(c.k)}"></i>`).join("")}</span></button>`}
   let ab=[];try{ab=((UI._lu&&UI._lu.ap)||[]).filter(x=>x.st==="aberta").slice(-3).reverse()}catch(e){}
-  if(ab.length){h+=`<div class="hn-h"><span>Suas apostas abertas</span><button type="button" class="hn-lk" data-hnbets>Minhas apostas ›</button></div>`+ab.map(x=>{const t=(x.it||[]).map(i=>i.d).filter(Boolean).join(" + ")||"Aposta";return `<div class="hn-bet"><span class="hn-bt"><b>${esc(t)}</b><em>@${(+x.o||0).toFixed(2)}</em></span><small>${Math.round(x.v)} 🦑 em jogo · retorno ${Math.round(x.v*(+x.o||0))} 🦑</small></div>`}).join("")}
+  if(ab.length){h+=`<div class="hn-h"><span class="hn-tag">Suas apostas abertas</span><button type="button" class="hn-lk" data-hnbets>Minhas apostas ›</button></div>`+ab.map(x=>{const t=(x.it||[]).map(i=>i.d).filter(Boolean).join(" + ")||"Aposta";return `<div class="hn-bet"><span class="hn-bt"><b>${esc(t)}</b><em class="hn-tk">@${(+x.o||0).toFixed(2)}</em></span><small>${Math.round(x.v)} 🦑 em jogo · retorno ${Math.round(x.v*(+x.o||0))} 🦑</small></div>`}).join("")}
+  try{if(mais&&!suspenso(mais.m[0],mais.m[1],mais.s)){const [x,y]=mais.m,X=T(x),Y=T(y),cs=casa(x,y,mais.s);
+    h+=`<div class="hn-h"><span class="hn-tag">BETLOYDE · ${nome(X)} x ${nome(Y)}</span><button type="button" class="hn-lk" data-ir="odds">todas ›</button></div><button type="button" class="hn-odds" data-ir="jogo-${mais.i}"><span><small>${nome(X)}</small>${oddS(x+"-"+y+"-1",mais.s.pa,cs[0])}</span><span><small>EMPATE</small>${oddS(x+"-"+y+"-x",mais.s.pe,cs[1])}</span><span><small>${nome(Y)}</small>${oddS(x+"-"+y+"-2",mais.s.pb,cs[2])}</span></button>`}}catch(e){}
   return h+`</section>`;
 }
-document.addEventListener("click",e=>{if(e.target.closest("[data-hnbets]")){const b=document.getElementById("btnLula");if(b)b.click()}});
+document.addEventListener("click",e=>{if(e.target.closest("[data-hntudo]")){UI.hnTudo=!UI.hnTudo;render();return}if(e.target.closest("[data-hnbets]")){const b=document.getElementById("btnLula");if(b)b.click()}});
 function miniTabela(a,b,sc){
   const ta=EST.tot[a],tb=EST.tot[b];const A=T(a),B=T(b);
   return `<div class="mt"><span class="mt-c"></span>${CATS.map(c=>`<span class="mt-c">${c.k}</span>`).join("")}
@@ -3489,7 +3518,7 @@ function vJogo(i){
   setTimeout(()=>{const st=document.getElementById("jnStrip"),a=st&&st.querySelector(".on");if(a)st.scrollLeft=a.offsetLeft-st.clientWidth/2+a.clientWidth/2},0);
   const abas=[["placar","📊","Placar"],["jogadores","👥","Jogadores"],["odds","🎲","Odds"]];if(UI.subJogo==="premios")UI.subJogo="placar";
   const sig=X=>X===T(11)?"LUZ":(X[3]||X[0]);
-  let h=`<div class="jogo-nav jn2"><button class="jn-home jn-volta" type="button" data-volta aria-label="voltar">‹</button><div class="jn-strip" id="jnStrip">${d.mt.map((mm,k)=>{const X=T(mm[0]),Y=T(mm[1]);const p=placar(EST.tot[mm[0]],EST.tot[mm[1]]);return `<button type="button" class="jn-p ${k===i?"on":""}" data-jogo="${k}" aria-label="${esc(X[0])} x ${esc(Y[0])}"><img src="img/l/${X[1]}.webp" alt=""><span class="num"><em class="${p.w>p.l?"v":""}">${p.w}</em>-<em class="${p.l>p.w?"v":""}">${p.l}</em></span><img src="img/l/${Y[1]}.webp" alt=""></button>`}).join("")}</div></div>
+  let h=`<div class="jogo-nav jn2"><button class="jn-home jn-volta" type="button" data-volta aria-label="voltar">‹</button><button type="button" class="jn-seta" data-jogo="${prev}" aria-label="confronto anterior">◀</button><div class="jn-strip" id="jnStrip">${d.mt.map((mm,k)=>{const X=T(mm[0]),Y=T(mm[1]);const p=placar(EST.tot[mm[0]],EST.tot[mm[1]]);return `<button type="button" class="jn-p ${k===i?"on":""}" data-jogo="${k}" aria-label="${esc(X[0])} x ${esc(Y[0])}"><img src="img/l/${X[1]}.webp" alt=""><span class="num"><em class="${p.w>p.l?"v":""}">${p.w}</em>-<em class="${p.l>p.w?"v":""}">${p.l}</em></span><img src="img/l/${Y[1]}.webp" alt=""></button>`}).join("")}</div><button type="button" class="jn-seta" data-jogo="${next}" aria-label="próximo confronto">▶</button></div>
   <div class="sub-wrap">  <div class="subabas sb2" role="tablist">${abas.map(([k,ic,nm])=>`<button type="button" role="tab" data-sub="${k}" aria-selected="${sub===k}"><i>${ic}</i>${nm}</button>`).join("")}</div></div>`;
   if(sub==="placar"){
     const hh=window.MUSEU?h2hEntre(A[0],B[0]):null;const mm=hh?hh.l.filter(x=>!x.atual&&seloFase(x)&&!/CONSOLA/.test(seloFase(x))).length:0;
