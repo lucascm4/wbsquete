@@ -2573,6 +2573,25 @@ span.ods-ft{display:grid;place-items:center;font-size:11px}
 .tbmais svg{width:24px;height:24px;fill:none;stroke:#ffd400;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 body.tem-tabbar main{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
 body.tem-tabbar .nav{display:none!important}
+
+/* Início limpa */
+.hn{margin:0 0 6px}
+.hn-h{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 8px;font:800 12px/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f3e7c8;opacity:.85}
+.hn-lk{all:unset;cursor:pointer;color:#ffd400;font:700 13px system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.hn-rolo{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.hn-j{all:unset;cursor:pointer;flex:none;width:132px;scroll-snap-align:start;background:#111;border-radius:12px;padding:9px 10px;display:grid;gap:4px;color:#eee;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.hn-j.eu{outline:2px solid #ffd400}
+.hn-t{display:flex;align-items:center;gap:6px;min-height:26px}.hn-t img{width:22px;height:22px;border-radius:50%;background:#fff;object-fit:contain;padding:0}
+.hn-t em{flex:1;min-width:0;font:600 13px system-ui,sans-serif;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hn-t b{font:800 17px system-ui,sans-serif;opacity:.7}.hn-t b.v{opacity:1;color:#ffd400}
+.hn-j small{font:800 10px system-ui,sans-serif;color:#ff4d5e}
+.hn-meu{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:grid;grid-template-columns:56px 1fr 56px;align-items:center;gap:8px;background:linear-gradient(135deg,#2a0a0a,#121212);border:1px solid #3a1c1c;border-radius:14px;padding:14px;color:#fff}
+.hn-meu img{width:56px;height:56px;border-radius:50%;background:#fff;object-fit:contain;padding:0}
+.hn-pl{text-align:center}.hn-pl b{display:block;font:900 42px/1 Impact,'Anton',sans-serif}.hn-pl small{font:13px system-ui,sans-serif;color:#bbb}
+.hn-bar{grid-column:1/-1;display:grid;grid-template-columns:repeat(9,1fr);gap:3px}.hn-bar i{height:6px;border-radius:3px;background:#3a3a3a}.hn-bar i.v{background:#ffd400}.hn-bar i.p{background:#7a2a2a}
+.hn-bet{background:#111;border-radius:12px;padding:11px 12px;margin-bottom:8px;color:#eee}
+.hn-bt{display:flex;justify-content:space-between;gap:10px;font:700 14px system-ui,sans-serif}.hn-bt b{min-width:0}.hn-bt em{font-style:normal;color:#ffd400;flex:none}
+.hn-bet small{display:block;margin-top:5px;color:#9a9a9a;font:12px system-ui,sans-serif}
+.cab-min .atalhos .atalho,.cab-min .atalhos .baixar{display:none!important}
 </style>
 </head><body>
 </style>
@@ -2607,7 +2626,7 @@ body.tem-tabbar .nav{display:none!important}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261129220000";
+const VERSAO_PAINEL="20261129230000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -3155,6 +3174,7 @@ function vConfrontos(){
   const dia=d.cur-d.s0+1;
   let h=`<div class="cab-secao cab-min">
   <div class="atalhos"><button type="button" class="atalho" data-ir="preparo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M8 14l2 2 4-4"/></svg> <span>Preparo</span></button><button type="button" class="atalho" data-sel="sem">${ICS.sel} <span>Seleção</span></button><button type="button" class="atalho" data-ir="times">${ICS.rk} <span>Ranking</span></button><button type="button" class="atalho" data-ir="perfis">${ICS.perfis} <span>Perfis</span></button><button type="button" class="atalho mk-at" data-ir="mercado">${ICS.mk} <span>Mercado</span></button><button type="button" class="atalho" data-ir="odds"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4z"/><path d="M8 10h3M8 14h3"/></svg> <span>Odds</span></button><button type="button" class="atalho" data-ir="radar">${ICS.radar} <span>Radar</span></button><button type="button" class="atalho" data-ir="museu">${ICS.museu} <span>Museu</span></button><button type="button" class="atalho" data-ir="feedback"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg> <span>Feedback</span></button>${typeof jaInstalado==="function"&&!jaInstalado()?`<button type="button" class="baixar" data-instalar>📲 Baixar o app</button>`:""}</div></div><div class="grade">`;
+  try{h=homeNova(ordem,meu,d,dia)+h}catch(e){console.error(e)}
   UI.abre=UI.abre||{};const todas=ordem.every(o=>UI.abre[o.i]);
   h=h.replace(/<div class="grade">$/,`<div class="jg2-bar"><span>CONFRONTOS · SEM ${d.wk} · DIA ${Math.min(dia,7)}/7</span><button type="button" class="pil" data-abre="all" aria-pressed="${todas}">${todas?"fechar stats":"abrir stats de todos"}</button></div><div class="grade g2">`);
   ordem.forEach(({m,i,sc,s})=>{
@@ -3171,6 +3191,23 @@ function vConfrontos(){
   return h+`</div>`;
 }
 
+
+/* ---------- Início limpa (placar da semana, seu confronto, apostas, destaque) ---------- */
+function homeNova(ordem,meu,d,dia){
+  const nome=X=>esc(X===T(11)?"Luiz ☀️":X[0]);
+  const fim=dia>7;
+  const mini=ordem.map(({m,i,sc})=>{const A=T(m[0]),B=T(m[1]);const dec=fim;
+    return `<button type="button" class="hn-j ${meu&&m.includes(meu)?"eu":""}" data-ir="jogo-${i}"><span class="hn-t"><img src="img/l/${A[1]}.webp" alt=""><em>${nome(A)}</em><b class="${sc.w>sc.l?"v":""}">${sc.w}</b></span><span class="hn-t"><img src="img/l/${B[1]}.webp" alt=""><em>${nome(B)}</em><b class="${sc.l>sc.w?"v":""}">${sc.l}</b></span><small>${dec?"FINAL":"AO VIVO"}</small></button>`}).join("");
+  let h=`<section class="hn"><div class="hn-h"><span>Semana ${d.wk} · dia ${Math.min(dia,7)} de 7</span></div><div class="hn-rolo">${mini}</div>`;
+  const mo=meu&&ordem.find(o=>o.m.includes(meu));
+  if(mo){const eu=mo.m[0]===meu;const A=T(meu),B=T(eu?mo.m[1]:mo.m[0]);const w=eu?mo.sc.w:mo.sc.l,l=eu?mo.sc.l:mo.sc.w;
+    const r=(mo.sc.r||[]).map(x=>eu?x:-x);
+    h+=`<div class="hn-h"><span>Seu confronto</span></div><button type="button" class="hn-meu" data-ir="jogo-${mo.i}"><img src="img/l/${A[1]}.webp" alt=""><span class="hn-pl"><b>${w} – ${l}</b><small>${nome(A)} x ${nome(B)}</small></span><img src="img/l/${B[1]}.webp" alt=""><span class="hn-bar">${CATS.map((c,j)=>`<i class="${r[j]>0?"v":r[j]<0?"p":""}" title="${esc(c.k)}"></i>`).join("")}</span></button>`}
+  let ab=[];try{ab=((UI._lu&&UI._lu.ap)||[]).filter(x=>x.st==="aberta").slice(-3).reverse()}catch(e){}
+  if(ab.length){h+=`<div class="hn-h"><span>Suas apostas abertas</span><button type="button" class="hn-lk" data-hnbets>Minhas apostas ›</button></div>`+ab.map(x=>{const t=(x.it||[]).map(i=>i.d).filter(Boolean).join(" + ")||"Aposta";return `<div class="hn-bet"><span class="hn-bt"><b>${esc(t)}</b><em>@${(+x.o||0).toFixed(2)}</em></span><small>${Math.round(x.v)} 🦑 em jogo · retorno ${Math.round(x.v*(+x.o||0))} 🦑</small></div>`}).join("")}
+  return h+`</section>`;
+}
+document.addEventListener("click",e=>{if(e.target.closest("[data-hnbets]")){const b=document.getElementById("btnLula");if(b)b.click()}});
 function miniTabela(a,b,sc){
   const ta=EST.tot[a],tb=EST.tot[b];const A=T(a),B=T(b);
   return `<div class="mt"><span class="mt-c"></span>${CATS.map(c=>`<span class="mt-c">${c.k}</span>`).join("")}
