@@ -460,26 +460,38 @@ main+.rod{margin-top:0}
 .legenda{font-size:12px;color:var(--apagado);padding:8px 12px;line-height:1.4}
 
 /* preparo */
-.prep-sem{display:grid;grid-template-columns:86px minmax(0,1fr) auto 64px;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;color:var(--texto);border:0;border-bottom:1px solid var(--linha);padding:9px 12px;cursor:pointer;font:inherit}
+.prep-lg{width:26px;height:26px;padding:0!important;object-fit:contain;background:transparent!important;border:0!important;vertical-align:middle;flex:none}
+.prep-lg.g{width:40px;height:40px}
+.prep-times{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
+.prep-times::-webkit-scrollbar{display:none}
+.prep-times button{flex:none;width:48px;height:48px;border-radius:50%;background:#000;border:2px solid #333;padding:4px;cursor:pointer;opacity:.55}
+.prep-times button.on{border-color:var(--amarelo);opacity:1;box-shadow:0 0 0 2px var(--amarelo)}
+.prep-times img{width:100%;height:100%;object-fit:contain;padding:0!important}
+.prep-ag .bloco-tit{justify-content:flex-start}
+.prep-sem{display:grid;grid-template-columns:64px 40px minmax(0,1fr) auto 14px;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;color:var(--texto);border:0;border-bottom:1px solid var(--linha);padding:12px;cursor:pointer;font:inherit}
 .prep-sem.on{background:#000;box-shadow:inset 4px 0 0 var(--amarelo)}
-.prep-sem small{display:block;font-size:10px;color:var(--apagado);letter-spacing:.05em;text-transform:uppercase}
-.prep-sem .w b{font-family:var(--display);font-size:22px;font-weight:400}
-.prep-sem .o{font-weight:700;display:flex;gap:6px;align-items:center;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.prep-sem .j{text-align:center;font-weight:700;white-space:nowrap}
-.prep-sem .c{font-family:var(--display);font-size:24px;text-align:right;line-height:1}
-.prep-sem .up,.prep-sem .c.up{color:var(--verde)}.prep-sem .dn,.prep-sem .c.dn{color:var(--perigo)}
-.prep-ag img.tl,.prep-cab img.tl{width:20px;height:20px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid #000;vertical-align:middle}
-.prep-cab{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:8px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--apagado);border-bottom:1px solid var(--linha)}
-.prep-cab span:nth-child(2){text-align:center}.prep-cab span:last-child{text-align:right}
-.prep-cat{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:8px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--linha)}
-.prep-cat.peg{background:rgba(255,212,0,.08)}
-.prep-cat b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1}
+.prep-sem small{display:block;font-size:11px;color:var(--apagado)}
+.prep-sem .w b{font-family:var(--display);font-size:24px;font-weight:400;line-height:1}
+.prep-sem .o b{display:block;font-size:17px;font-weight:800;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.prep-sem .c{font-family:var(--display);font-size:30px;line-height:1}
+.prep-sem .c.up{color:var(--verde)}.prep-sem .c.dn{color:var(--perigo)}
+.prep-sem .seta{font-style:normal;color:var(--apagado);font-size:12px}
+.prep-det{background:#0b0808;border-bottom:3px solid var(--amarelo)}
+.prep-pl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px;border-bottom:1px solid var(--linha)}
+.prep-pl .t{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:22px}.prep-pl .t:last-child{flex-direction:row-reverse}
+.prep-pl .t b{font-weight:400}.prep-pl .c{text-align:center}.prep-pl .c b{font-family:var(--display);font-weight:400;font-size:34px;color:var(--amarelo);line-height:1}
+.prep-pl .c small{display:block;font-size:10px;color:var(--apagado);text-transform:uppercase;letter-spacing:.05em}
+.prep-cat{display:grid;grid-template-columns:1fr 92px 1fr;gap:8px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--linha)}
+.prep-cat.peg{box-shadow:inset 3px 0 0 var(--amarelo),inset -3px 0 0 var(--amarelo)}
+.prep-cat .l b,.prep-cat .r b{font-family:var(--display);font-weight:400;font-size:26px;line-height:1;color:#8d8580}
 .prep-cat small{display:block;font-size:11px;color:var(--apagado);line-height:1.25}
-.prep-cat .r{text-align:right}.prep-cat .m{text-align:center}.prep-cat .m b{font-size:16px;color:var(--amarelo)}
-.prep-cat .v b{color:var(--verde)}
-.prep-bar{height:8px;background:var(--perigo);border:1px solid #000;margin:3px 0;position:relative}
-.prep-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--verde)}
-@media (max-width:420px){.prep-sem{grid-template-columns:70px minmax(0,1fr) auto 54px;gap:6px;padding:9px 8px}.prep-cat b{font-size:19px}}
+.prep-cat .l{text-align:left}.prep-cat .r{text-align:right}.prep-cat .m{text-align:center}.prep-cat .m b{font-size:13px;font-weight:800;letter-spacing:.06em;color:#fff}
+.prep-cat .v b{color:#fff}
+.prep-bar{height:6px;background:#3a3030;border-radius:3px;margin:4px 0 2px;position:relative;overflow:hidden}
+.prep-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--amarelo)}
+.prep-mais{border-top:1px solid var(--linha)}
+.prep-mais summary{cursor:pointer;padding:12px;font-weight:800;font-size:15px;list-style:none;display:flex;justify-content:space-between}
+.prep-mais summary::-webkit-details-marker{display:none}.prep-mais summary small{color:var(--amarelo);font-family:var(--display);font-size:18px}
 /* login obrigatório e saldo no topo */
 body.travado{overflow:hidden}
 body.travado>*:not(#popLogin){pointer-events:none}
@@ -2579,7 +2591,7 @@ span.ods-ft{display:grid;place-items:center;font-size:11px}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261129182500";
+const VERSAO_PAINEL="20261129184000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -4229,41 +4241,33 @@ function vPreparo(d,pills,cab){
   const fut=(d.fut||[]).filter(m=>m[1]===eu||m[2]===eu).map(m=>({w:m[0],op:m[1]===eu?m[2]:m[1]})).sort((x,y)=>x.w-y.w).slice(0,6);
   const X=prepDados(d);
   if(X===null&&!BOX.carregando)setTimeout(()=>garantirBoxes(prepSem(d.wk-1)[1]),0);
-  const wSel=fut.some(f=>f.w===UI.prw)?UI.prw:(fut[0]?fut[0].w:0);const sel=fut.find(f=>f.w===wSel);
-  const lg=id=>`<img class="tl" src="img/l/${T(id)[1]}.webp" alt="${esc(T(id)[0])}">`;
+  const wSel=fut.some(f=>f.w===UI.prw)?UI.prw:0;const sel=fut.find(f=>f.w===wSel);
+  const lg=(id,c)=>`<img class="prep-lg ${c||""}" src="img/l/${T(id)[1]}.webp" alt="">`;
   const elenco=id=>d.P.filter(p=>p.t===id&&!p.fora);
   const jogos=(id,w)=>elenco(id).filter(p=>p.slot!==13).reduce((s,p)=>s+((d.gw[p.pro]||{})[w]||0),0);
   const rot=w=>{const [a,b]=prepSem(w);const x=spData(a),y=spData(b);return `${dd(x.getDate())}/${dd(x.getMonth()+1)} a ${dd(y.getDate())}/${dd(y.getMonth()+1)}`};
   const pct=p=>Math.round(p*100)+"%";
-  let h=`${cab}<h1 class="manchete">PREPARO</h1><p class="linha-fina">As próximas semanas de um time: quem vem pela frente, quanto cada um costuma fazer por semana e quem joga mais vezes. A chance aqui sai só das médias semanais de cada time${X&&X.sem?` (${X.sem} semana${X.sem>1?"s":""} fechada${X.sem>1?"s":""})`:""}, sem olhar lesão nem status de jogador.</p></div>${pills}
-  <div class="pilulas pac-sub" role="group" aria-label="Time">${d.teams.map(t=>`<button class="pil" type="button" data-prt="${t.id}" aria-pressed="${t.id===eu}">${esc(T(t.id)[3])}</button>`).join("")}</div>`;
+  const num=(cat,v)=>cat.pct?(cat.f(v)*100).toFixed(1):Math.round(cat.f(v));
+  const part=(cat,m)=>cat.pct?`fixo ${num(cat,m.n)} · waiver ${m.w[cat.k==="FG%"?8:10]>0?num(cat,m.w):"–"}`:`${num(cat,m.n)} + ${num(cat,m.w)}`;
+  const detalhe=(a,b,w)=>{
+    if(X===null)return `<div class="vazio">Buscando na ESPN os jogos das semanas fechadas (${BOX.pronto||0} de ${prepSem(d.wk-1)[1]} dias)…</div>`;
+    if(!X.sem)return `<div class="vazio">Ainda não há semana fechada para tirar média.</div>`;
+    const c=prepChance(X,a,b),ma=X.med[a],mb=X.med[b];
+    const gsem=pro=>(d.gw[pro]||{})[w]||0;const maxg=Math.max(0,...Object.keys(d.gw).map(k=>gsem(k)));
+    const livres=(d.fa||[]).filter(p=>p.av&&p.av[11]>=2&&p.inj!=="OUT"&&gsem(p.pro)>=maxg&&maxg>0).sort((x,y)=>(x.rkL||999)-(y.rkL||999)).slice(0,8);
+    const linha=(p,g,sub)=>`<div class="rd clic" data-pj="${p.id}">${face(p.id,p.n)}<div><div class="n">${esc(p.n)} ${tagInj(p)}</div><div class="s">${sub}</div></div><div class="d ${g>=maxg?"up":g<=maxg-2?"dn":""}"><b class="rk-grande">${g}</b><small>JOGO${g!==1?"S":""}</small></div></div>`;
+    const meus=elenco(a).slice().sort((x,y)=>gsem(y.pro)-gsem(x.pro)||(x.slot===13)-(y.slot===13));
+    return `<div class="prep-det">
+    <div class="prep-pl"><div class="t">${lg(a,"g")}<b>${esc(T(a)[3])}</b></div><div class="c"><b>${pct(c.win)}</b><small>chance pelas médias</small></div><div class="t">${lg(b,"g")}<b>${esc(T(b)[3])}</b></div></div>
+    ${CATS.map((cat,j)=>{const p=c.pc[j];return `<div class="prep-cat ${p>=.4&&p<=.6?"peg":""}"><div class="l ${p>.5?"v":""}"><b>${num(cat,ma.t)}</b><small>${part(cat,ma)}</small></div><div class="m"><b>${cat.k}</b><div class="prep-bar"><i style="width:${Math.round(p*100)}%"></i></div><small>${pct(p)}</small></div><div class="r ${p<.5?"v":""}"><b>${num(cat,mb.t)}</b><small>${part(cat,mb)}</small></div></div>`}).join("")}
+    <div class="legenda">Média por semana de cada time. Embaixo: elenco fixo + o que vem do waiver. Amarelo = categoria pegada.</div>
+    <details class="prep-mais"><summary>Livres com ${maxg} jogos na semana <small>${livres.length}</small></summary>${livres.map(p=>linha(p,gsem(p.pro),`${POS[p.pos]||""} · ${NBA[p.pro]||""}${p.rkL?` · rk #${p.rkL}`:""}`)).join("")||'<div class="vazio">Nenhum livre relevante com essa agenda.</div>'}</details>
+    <details class="prep-mais"><summary>Jogos do elenco do ${esc(T(a)[0])} <small>${jogos(a,w)}</small></summary>${meus.map(p=>linha(p,gsem(p.pro),`${POS[p.pos]||""} · ${NBA[p.pro]||""}${p.slot===13?" · no IR":""}`)).join("")}</details></div>`};
+  let h=`${cab}<h1 class="manchete">PREPARO</h1><p class="linha-fina">As próximas semanas de um time. Toque numa semana para abrir a comparação com o adversário; toque de novo para fechar. A chance sai só das médias semanais${X&&X.sem?` (${X.sem} semana${X.sem>1?"s":""} fechada${X.sem>1?"s":""})`:""}, sem olhar lesão nem status de jogador. Jogos = jogos da NBA na semana de quem está hoje no elenco, fora o IR.</p></div>${pills}
+  <div class="prep-times" role="group" aria-label="Time">${d.teams.map(t=>`<button type="button" class="${t.id===eu?"on":""}" data-prt="${t.id}" aria-pressed="${t.id===eu}" aria-label="${esc(T(t.id)[0])}"><img src="img/l/${T(t.id)[1]}.webp" alt=""></button>`).join("")}</div>`;
   if(!fut.length)return h+`<div class="card"><div class="vazio">Não há mais semanas marcadas para o ${esc(T(eu)[0])}.</div></div>`;
-  // agenda
-  h+=`<div class="card prep-ag"><div class="bloco-tit">AGENDA DO ${esc(T(eu)[0]).toUpperCase()} <small>toque numa semana</small></div>${fut.map(f=>{const c=X&&X.sem?prepChance(X,eu,f.op):null;const ja=jogos(eu,f.w),jb=jogos(f.op,f.w);
-    return `<button type="button" class="prep-sem ${f.w===wSel?"on":""}" data-prw="${f.w}"><span class="w"><b>S${f.w}</b><small>${rot(f.w)}</small></span><span class="o">${lg(f.op)} ${esc(T(f.op)[0])}</span><span class="j"><b class="${ja>jb?"up":ja<jb?"dn":""}">${ja}</b> x ${jb}<small>jogos</small></span><span class="c ${c?(c.win>=.55?"up":c.win<=.45?"dn":""):""}">${c?pct(c.win):"…"}<small>chance</small></span></button>`}).join("")}
-  <div class="legenda">Jogos = soma dos jogos da NBA na semana dos jogadores que estão hoje no elenco (fora os do IR). Chance = vencer 5 das 9 categorias, pelas médias.</div></div>`;
-  // confronto pelas médias
-  const a=eu,b=sel.op;
-  if(X===null)h+=`<div class="card"><div class="vazio">Buscando na ESPN os jogos das semanas fechadas (${BOX.pronto||0} de ${prepSem(d.wk-1)[1]} dias)…</div></div>`;
-  else if(!X.sem)h+=`<div class="card"><div class="vazio">Ainda não há semana fechada para tirar média.</div></div>`;
-  else{const c=prepChance(X,a,b);const ma=X.med[a],mb=X.med[b];
-    const num=(cat,v)=>cat.pct?(cat.f(v)*100).toFixed(1):Math.round(cat.f(v));
-    const part=(cat,m)=>cat.pct?`núcleo ${num(cat,m.n)} · waiver ${m.w[cat.k==="FG%"?8:10]>0?num(cat,m.w):"–"}`:`${num(cat,m.n)} + ${num(cat,m.w)}`;
-    h+=`<div class="card"><div class="bloco-tit">SEMANA ${sel.w}: ${esc(T(a)[0]).toUpperCase()} x ${esc(T(b)[0]).toUpperCase()} <small>média por semana · chance ${pct(c.win)}</small></div>
-    <div class="prep-cab"><span>${lg(a)} ${esc(T(a)[3])}</span><span>chance do ${esc(T(a)[3])}</span><span>${esc(T(b)[3])} ${lg(b)}</span></div>
-    ${CATS.map((cat,j)=>{const p=c.pc[j];return `<div class="prep-cat ${p>=.4&&p<=.6?"peg":""}"><div class="l ${p>.5?"v":""}"><b>${num(cat,ma.t)}</b><small>${part(cat,ma)}</small></div><div class="m"><b>${cat.k}</b><div class="prep-bar"><i style="width:${Math.round(p*100)}%"></i></div><small>${pct(p)}${p>=.4&&p<=.6?" · pegada":""}</small></div><div class="r ${p<.5?"v":""}"><b>${num(cat,mb.t)}</b><small>${part(cat,mb)}</small></div></div>`}).join("")}
-    <div class="legenda">Número grande = média do time por semana (semana 1, de 6 dias, corrigida para 7). Embaixo, de onde vem: <b>núcleo</b> (quem veio do draft ou de troca) <b>+ waiver</b> (quem o time pegou livre e foi rodando). Categorias esperadas pelo ${esc(T(a)[3])}: ${c.esp.toFixed(1)} de 9.${EST&&EST.stream?` <b>Rodízio nas odds:</b> ${[a,b].map(id=>`${esc(T(id)[3])} põe ${EST.stream[id].jg.toFixed(1)} jogos de waiver por semana (vaga vazia vira streamer em ${Math.round(EST.stream[id].uso*100)}% das vezes, ${Math.round(EST.stream[id].av[0])} pts por jogo)`).join("; ")}. Média da liga: ${EST.stream.gbar.toFixed(1)} jogos e 45%.`:""}</div></div>`}
-  // quem joga mais na semana
-  const gsem=pro=>(d.gw[pro]||{})[sel.w]||0;const maxg=Math.max(0,...Object.keys(d.gw).map(k=>gsem(k)));
-  const times4=Object.keys(d.gw).filter(k=>gsem(k)===maxg&&maxg>0).map(k=>NBA[k]).filter(Boolean).sort();
-  const livres=(d.fa||[]).filter(p=>p.av&&p.av[11]>=2&&p.inj!=="OUT"&&gsem(p.pro)>=Math.min(4,maxg)).sort((x,y)=>gsem(y.pro)-gsem(x.pro)||(x.rkL||999)-(y.rkL||999)).slice(0,12);
-  const linha=(p,g,sub)=>`<div class="rd clic" data-pj="${p.id}">${face(p.id,p.n)}<div><div class="n">${esc(p.n)} ${tagInj(p)}${p.t?"":`<span class="selo ${p.st==="WAIVERS"?"wv":"livre"}">${p.st==="WAIVERS"?"WAIVER":"LIVRE"}</span>`}</div><div class="s">${sub}</div><div class="s">${p.av?linhaMedia(p.av):""}</div></div><div class="d ${g>=4?"up":g<=2?"dn":""}"><b class="rk-grande">${g}</b><small>JOGO${g!==1?"S":""}</small></div></div>`;
-  const meus=elenco(a).slice().sort((x,y)=>gsem(y.pro)-gsem(x.pro)||(x.slot===13)-(y.slot===13));
-  h+=`<div class="radar-grid"><div class="card"><div class="bloco-tit">LIVRES COM ${Math.min(4,maxg)||"MAIS"} JOGOS NA S${sel.w} <small>${rot(sel.w)}</small></div>
-  <div class="legenda">Times da NBA com ${maxg} jogos nessa semana: <b>${times4.join(", ")||"–"}</b>.</div>
-  ${livres.map(p=>linha(p,gsem(p.pro),`${POS[p.pos]||""} · ${NBA[p.pro]||""}${p.rkL?` · rk Loydão #${p.rkL}`:""} · ${Math.round(p.own||0)}% das ligas`)).join("")||'<div class="vazio">Nenhum livre relevante com essa agenda.</div>'}</div>
-  <div class="card"><div class="bloco-tit">ELENCO DO ${esc(T(a)[0]).toUpperCase()} NA S${sel.w} <small>${jogos(a,sel.w)} jogos</small></div>
-  ${meus.map(p=>linha(p,gsem(p.pro),`${POS[p.pos]||""} · ${NBA[p.pro]||""}${p.slot===13?" · no IR":""}`)).join("")}</div></div>`;
+  h+=`<div class="card prep-ag"><div class="bloco-tit">${lg(eu)} PRÓXIMAS SEMANAS</div>${fut.map(f=>{const c=X&&X.sem?prepChance(X,eu,f.op):null;const ja=jogos(eu,f.w),jb=jogos(f.op,f.w);const on=f.w===wSel;
+    return `<button type="button" class="prep-sem ${on?"on":""}" data-prw="${f.w}" aria-expanded="${on}"><span class="w"><b>S${f.w}</b><small>${rot(f.w)}</small></span>${lg(f.op,"g")}<span class="o"><b>${esc(T(f.op)[0])}</b><small>${ja} x ${jb} jogos</small></span><span class="c ${c?(c.win>=.55?"up":c.win<=.45?"dn":""):""}">${c?pct(c.win):"…"}</span><i class="seta">${on?"▴":"▾"}</i></button>${on?detalhe(eu,f.op,f.w):""}`}).join("")}</div>`;
   return h;
 }
 function vPreparoPag(){const d=DADOS;if(!d)return vazio();return vPreparo(d,"",`<div class="cab-secao"><span class="sobre">PLANEJAMENTO · PRÓXIMAS SEMANAS</span>`)}
@@ -5734,7 +5738,7 @@ document.addEventListener("click",e=>{
   else if(ds.rkc){UI.rkCat=UI.rkCat===ds.rkc?null:ds.rkc;render()}
   else if(ds.rd){UI.radar=ds.rd;render()}
   else if(ds.prt){UI.prt=+ds.prt;render()}
-  else if(ds.prw){UI.prw=+ds.prw;render()}
+  else if(ds.prw){UI.prw=UI.prw===+ds.prw?0:+ds.prw;render()}
   else if(ds.pacv){UI.pacv=ds.pacv;render()}
   else if(ds.pact!==undefined){const i=+ds.pact,A=UI.pacts||[];UI.pacts=!i?[]:A.includes(i)?A.filter(x=>x!==i):A.length>=2?[A[0],i]:A.concat(i);if(UI.pacts.length&&!UI.pac)UI.pac="t";render()}
   else if(ds.pac){UI.pac=ds.pac;render()}
@@ -5907,7 +5911,7 @@ function montarAtalhos(r){
 
 /* logo ou nome de time da liga = abre o perfil do time */
 function timeDoClique(el){if(el&&el.closest&&el.closest("#btnEu,#menuEu,#popCad,#popRev,#popMk,.mk-fbox button,.mk-reac,.mk-comp"))return 0;
-  if(!el||el.closest("[data-pact],.pac-dl-cab,button[data-ft],[data-sub],[data-jogo],.pilulas,select,input,.nav,.jogo-nav .jn-b,.atalhos"))return 0;
+  if(!el||el.closest(".prep-ag,.prep-times,[data-pact],.pac-dl-cab,button[data-ft],[data-sub],[data-jogo],.pilulas,select,input,.nav,.jogo-nav .jn-b,.atalhos"))return 0;
   const img=el.closest("img");if(img){const m=/img\/l\/([a-z0-9_-]+)\.webp/i.exec(img.getAttribute("src")||"");if(m){const id=Object.keys(TIMES).find(k=>TIMES[k][1]===m[1]);if(id&&!(location.hash==="#time-"+id))return +id}}
   const r=el.closest(".rosto");if(r){const i=r.querySelector("img");if(i&&i!==img)return timeDoClique(i)}
   let x=el;for(let k=0;k<2&&x;k++,x=x.parentElement){if(x.children.length>1||x.matches("tr,td,table,.card,a[href],button"))break;const t=(x.textContent||"").trim();if(IDN[t]&&location.hash!=="#time-"+IDN[t])return IDN[t]}
@@ -5917,7 +5921,7 @@ function timeDoClique(el){if(el&&el.closest&&el.closest("#btnEu,#menuEu,#popCad,
 
 /* logo ou nome de time da liga = abre o perfil do time */
 function timeDoClique(el){if(el&&el.closest&&el.closest("#btnEu,#menuEu,#popCad,#popRev,#popMk,.mk-fbox button,.mk-reac,.mk-comp"))return 0;
-  if(!el||el.closest("[data-pact],.pac-dl-cab,button[data-ft],[data-sub],[data-jogo],.pilulas,select,input,.nav,.jogo-nav .jn-b,.atalhos"))return 0;
+  if(!el||el.closest(".prep-ag,.prep-times,[data-pact],.pac-dl-cab,button[data-ft],[data-sub],[data-jogo],.pilulas,select,input,.nav,.jogo-nav .jn-b,.atalhos"))return 0;
   const img=el.closest("img");if(img){const m=/img\/l\/([a-z0-9_-]+)\.webp/i.exec(img.getAttribute("src")||"");if(m){const id=Object.keys(TIMES).find(k=>TIMES[k][1]===m[1]);if(id&&!(location.hash==="#time-"+id))return +id}}
   const r=el.closest(".rosto");if(r){const i=r.querySelector("img");if(i&&i!==img)return timeDoClique(i)}
   let x=el;for(let k=0;k<2&&x;k++,x=x.parentElement){if(x.children.length>1||x.matches("tr,td,table,.card,a[href],button"))break;const t=(x.textContent||"").trim();if(IDN[t]&&location.hash!=="#time-"+IDN[t])return IDN[t]}
