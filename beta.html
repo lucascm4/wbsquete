@@ -492,6 +492,8 @@ main+.rod{margin-top:0}
 .prep-mais{border-top:1px solid var(--linha)}
 .prep-mais summary{cursor:pointer;padding:12px;font-weight:800;font-size:15px;list-style:none;display:flex;justify-content:space-between}
 .prep-mais summary::-webkit-details-marker{display:none}.prep-mais summary small{color:var(--amarelo);font-family:var(--display);font-size:18px}
+.btn-lula{position:relative}.lula-n{position:absolute;top:-7px;right:-6px;min-width:19px;height:19px;border-radius:10px;background:var(--perigo);color:#fff;font:800 11px/19px var(--ui);text-align:center;padding:0 4px;font-style:normal;border:1.5px solid #000}
+.red-adm{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.red-adm b{font-size:11px}.red-adm b.ok{color:var(--verde)}.red-adm b.ko{color:var(--perigo)}.red-adm button{background:#000;border:1px solid var(--amarelo);border-radius:8px;padding:4px 8px;font-size:15px;cursor:pointer}.lula-esp{color:var(--apagado);font-size:11px}
 /* login obrigatório e saldo no topo */
 body.travado{overflow:hidden}
 body.travado>*:not(#popLogin){pointer-events:none}
@@ -2591,7 +2593,7 @@ span.ods-ft{display:grid;place-items:center;font-size:11px}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261129184000";
+const VERSAO_PAINEL="20261129190000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -2975,7 +2977,7 @@ function rankingLoydao(ateSemana){
 
 /* ---------- carga ---------- */
 function carrega(json){
-  try{const d=typeof json==="string"?JSON.parse(json):json;if(!d||!d.P||!d.teams)throw 0;DADOS=d;EST=prepara(d);render();if(!EST.stream&&d.wk>1&&!BOX.carregando)setTimeout(()=>garantirBoxes(prepSem(d.wk-1)[1]),1500);return true}
+  try{const d=typeof json==="string"?JSON.parse(json):json;if(!d||!d.P||!d.teams)throw 0;DADOS=d;EST=prepara(d);render();try{if(logado()){odsLiquidar();chipLula();lulaSync();redAdmCarrega()}}catch(e){}if(!EST.stream&&d.wk>1&&!BOX.carregando)setTimeout(()=>garantirBoxes(prepSem(d.wk-1)[1]),1500);return true}
   catch(e){console.error(e);return false}
 }
 let museuCarregando=false;
@@ -4652,12 +4654,20 @@ function odsSemana(){
    ${mult("Todos os favoritos","quem o modelo acha que ganha",fav,kr+":mfav")}
    ${mult("Noite das zebras","as 3 zebras mais vivas viram",zebV,kr+":mzeb")}</div>`;
   return `<div class="ods-grade">${rodada}${cards}</div>`}
-function odsRedacao(){
+function odsRedacao(){redAdmCarrega();
   return `<div class="card ods-card"><div class="bloco-tit">🗞️ ODDS DA REDAÇÃO <small>não saem do modelo · saem da cabeça do Loydão</small></div>
-  <div class="ods-lista">${ODS_RED.map(([id,txt,o],j)=>`<div class="ods-row"><span class="ods-lg">${id?logo(T(id)[0]):`<span class="ods-liga">🏀</span>`}</span><span class="ods-q">${esc(txt)}</span>${odsBtn("red:"+j,"red:"+j,"Sim",txt,o,null,1)}</div>`).join("")}</div>
+  <div class="ods-lista">${ODS_RED.map(([id,txt,o],j)=>`<div class="ods-row"><span class="ods-lg">${id?logo(T(id)[0]):`<span class="ods-liga">🏀</span>`}</span><span class="ods-q">${esc(txt)}</span>${odsBtn("red:"+j,"red:"+j,"Sim",txt,o,null,1)}${(()=>{const v=redVer("red:"+j);const adm=ehAdmin();return (v||adm)?`<span class="red-adm">${v?`<b class="${v.r==="g"?"ok":"ko"}">${v.r==="g"?"✅ ACONTECEU":"❌ NÃO ROLOU"}</b>`:""}${adm?`<button type="button" data-redadm="red:${j}:g">✅</button><button type="button" data-redadm="red:${j}:p">❌</button>${v?`<button type="button" data-redadm="red:${j}:">↩</button>`:""}`:""}</span>`:""})()}</div>`).join("")}</div>${ehAdmin()?`<p class="mk-nota"><b>Modo admin (Iguana):</b> ✅ paga quem apostou, ❌ dá red, ↩ desfaz. Vale pra liga toda em até 1 minuto.</p>`:""}
   <p class="mk-nota">Odd de chute, sem modelo. Se acontecer, a redação vai lembrar. Se não acontecer, a redação vai fingir que não ofereceu.</p></div>`}
 
 /* ---------- LULAS 🦑: a moeda da BETLOYDE (de brincadeira, guardada neste aparelho) ---------- */
+/* ---------- BETLOYDE: admin (login da Iguana) valida as Odds da Redação; o veredito fica na carteira da Iguana (leitura pública) ---------- */
+const ADM_TIME=10;const RED_ADM={v:{},t:0,ld:false};
+function ehAdmin(){return meuTime()===ADM_TIME&&!!pinGuardado(ADM_TIME)}
+function redVer(k){if(ehAdmin()){const w=lulas();return (w.adm&&w.adm[k])||null}return RED_ADM.v[k]||null}
+async function redAdmCarrega(forca){if(RED_ADM.ld||(!forca&&Date.now()-RED_ADM.t<60000))return;RED_ADM.ld=true;
+  try{const r=await sbGet("lulas?team=eq."+ADM_TIME+"&select=dados");const a=r&&r[0]&&r[0].dados&&r[0].dados.adm;const antes=JSON.stringify(RED_ADM.v);RED_ADM.v=a||{};RED_ADM.t=Date.now();
+    if(JSON.stringify(RED_ADM.v)!==antes){try{odsLiquidar();chipLula()}catch(e){}if(rota()==="odds")render()}}catch(e){}finally{RED_ADM.ld=false}}
+function redAdmMarca(k,txt,r){if(!ehAdmin())return;const w=lulas();w.adm=w.adm||{};if(r)w.adm[k]={r,t:txt,q:Date.now()};else delete w.adm[k];lulaSalva();try{odsLiquidar()}catch(e){}render()}
 const LULA_INI=1000,LULA_BONUS=100,LULA_AUX=300;
 function lulas(){if(UI._lu)return UI._lu;let w=null;try{w=JSON.parse(localStorage.getItem("wbs.lulas")||"null")}catch(e){}
   const novo=!w;w=w||{saldo:LULA_INI,ap:[],aux:0,dia:"",novo:[]};w.ap=w.ap||[];w.novo=w.novo||[];
@@ -4684,7 +4694,7 @@ function odsAvalia(it){const k=it.k,sp=it.s||{};let m;
     if(tp==="p"){const [ou,lv]=m[5].split(":");const v=+ln[+m[4]]||0;return (ou==="o"?v>+lv:v<+lv)?"g":"p"}
     if(tp==="f"){const [lo,hi]=m[5].split("_").map(Number);const v=+ln[+m[4]]||0;return v>=lo&&v<=hi?"g":"p"}
     if(tp==="d"){const [q,sn]=m[5].split(":");const n=[0,1,2,3,4].filter(i=>(+ln[i]||0)>=10).length;const ok=q==="dd"?n>=2:n>=3;return (sn==="s")===ok?"g":"p"}}
-  if(/^red:/.test(k))return it.r||null; // honra: o próprio apostador confere
+  if(/^red:/.test(k)){const v=redVer(k);return v?v.r:null} // quem valida é o admin (login da Iguana)
   return null} // temporada: liquida no fim da fase regular / da final
 function odsLiquidar(){const w=lulas();let mudou=false;
   w.ap.filter(a=>a.st==="aberta").forEach(a=>{const R=a.it.map(odsAvalia);if(R.includes("p")){a.st="red";a.fim=Date.now();w.novo.push(a.id);mudou=true}
@@ -4699,14 +4709,14 @@ function odsApostas(){const w=lulas();const ab=w.ap.filter(a=>a.st==="aberta"),f
   const tot=w.ap.reduce((x,a)=>x+a.v,0),ganho=w.ap.filter(a=>a.st==="green").reduce((x,a)=>x+a.ret,0);const perd=w.ap.filter(a=>a.st==="green"||a.st==="red").reduce((x,a)=>x+a.v,0);
   const lucro=ganho-perd,g=w.ap.filter(a=>a.st==="green").length,r=w.ap.filter(a=>a.st==="red").length;
   const card=a=>`<div class="lula-ap ${a.st}"><div class="lula-cab"><span class="lula-st">${a.st==="aberta"?"ABERTA":a.st==="green"?"✅ GREEN":a.st==="devolvida"?"↩️ DEVOLVIDA":"❌ RED"}</span><small>${new Date(a.ts).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}${a.it.length>1?` · múltipla de ${a.it.length}`:""}</small></div>
-    ${a.it.map((it,j)=>{const st=odsAvalia(it);return `<div class="lula-it"><span class="lula-ic">${st==="g"?"✅":st==="p"?"❌":st==="v"?"↩️":"⏳"}</span><span class="ods-q">${esc(it.d)}</span><b>${it.o}</b>${a.st==="aberta"&&/^red:/.test(it.k)&&!it.r?`<span class="lula-hon"><button type="button" data-luhon="${a.id}:${j}:g">Aconteceu</button><button type="button" data-luhon="${a.id}:${j}:p">Não</button></span>`:""}</div>`}).join("")}
+    ${a.it.map((it,j)=>{const st=odsAvalia(it);return `<div class="lula-it"><span class="lula-ic">${st==="g"?"✅":st==="p"?"❌":st==="v"?"↩️":"⏳"}</span><span class="ods-q">${esc(it.d)}</span><b>${it.o}</b>${a.st==="aberta"&&/^red:/.test(it.k)&&!st?`<small class="lula-esp">aguardando o Loydão validar</small>`:""}</div>`}).join("")}
     <div class="lula-pe"><span>Apostou <b>${fmtL(a.v)}</b></span><span>Odd <b>${odsFmt(a.o)}</b></span><span>${a.st==="green"?"Ganhou":a.st==="red"?"Perdeu":"Pode ganhar"} <b>${fmtL(a.st==="red"?a.v:a.v*a.o)}</b></span></div></div>`;
   const quebrado=w.saldo<10&&!ab.length;
   return `<div class="ods-grade">
    <div class="card ods-card"><div class="bloco-tit">🦑 CARTEIRA <small>neste aparelho</small></div>
     <div class="lula-res"><div><small>Saldo</small><b>${fmtL(w.saldo)}</b></div><div><small>Em jogo</small><b>${fmtL(ab.reduce((x,a)=>x+a.v,0))}</b></div><div><small>Lucro</small><b class="${lucro>=0?"pos":"neg"}">${lucro>=0?"+":""}${fmtL(lucro)}</b></div><div><small>Green × Red</small><b>${g} × ${r}</b></div></div>
     ${quebrado?`<div class="lula-av ko">Quebrou. ${w.aux?`Já pediu auxílio ${w.aux} vez${w.aux>1?"es":""}. `:""}O Loydão empresta ${LULA_AUX} Lulas, mas vai contar pra todo mundo.</div><div class="ods-acoes"><button type="button" class="pil" data-luaux>Pedir auxílio ao Loydão (+${LULA_AUX})</button></div>`:""}
-    <p class="mk-nota">Começa com ${fmtL(LULA_INI)} Lulas e ganha +${LULA_BONUS} por dia que abrir o app. Aposta da semana liquida sozinha quando o confronto fecha na ESPN. Temporada liquida no fim. Odds da Redação: você mesmo confere (na honra, Gusta). As Lulas ficam guardadas neste aparelho: não é dinheiro, não vale nada, mas a vergonha do red é sua.</p></div>
+    <p class="mk-nota">Começa com ${fmtL(LULA_INI)} Lulas e ganha +${LULA_BONUS} por dia que abrir o app. Aposta da semana liquida sozinha quando o confronto fecha na ESPN. Temporada liquida no fim. Odds da Redação: quem valida é o Loydão. As Lulas ficam guardadas neste aparelho: não é dinheiro, não vale nada, mas a vergonha do red é sua.</p></div>
    <div class="card ods-card"><div class="bloco-tit">⏳ ABERTAS <small>${ab.length}</small></div>${ab.length?ab.map(card).join(""):`<div class="vazio">Nenhuma aposta aberta. A casa está com saudade.</div>`}</div>
    ${fe.length?`<div class="card ods-card"><div class="bloco-tit">📜 LIQUIDADAS <small>últimas ${fe.length}</small></div>${fe.map(card).join("")}</div>`:""}</div>`}
 
@@ -4812,10 +4822,10 @@ function odsRkCarrega(){if(LU_RK.ld)return;if((LU_RK.rows||LU_RK.err)&&Date.now(
   sbGet("lulas?select=team,saldo,em_jogo,green,red,aux,maior,atualizado").then(r=>{LU_RK.rows=r;LU_RK.err=null}).catch(e=>{LU_RK.err=e.message||String(e)}).finally(()=>{LU_RK.ld=false;LU_RK.t=Date.now();if(rota()==="odds"&&UI.odsAba==="ranking")render()})}
 async function lulaSync(forca){const t=meuTime(),pin=t&&pinGuardado(t);if(!t||!pin)return;if(UI._luSync&&!forca)return;UI._luSync=1;
   try{const r=await sbGet("lulas?team=eq."+t+"&select=dados");const sv=r&&r[0]&&r[0].dados;const w=lulas();
-    if(sv&&sv.ap&&sv.time===t&&(sv.ts||0)>(w.ts||0)){UI._lu=Object.assign({},sv,{novo:[]});try{localStorage.setItem("wbs.lulas",JSON.stringify(UI._lu))}catch(e){}if(rota()==="odds")render()}else lulaSobe(true)}catch(e){UI._luSync=null}}
+    if(sv&&sv.ap&&sv.time===t&&(sv.ts||0)>(w.ts||0)){UI._lu=Object.assign({},sv,{novo:[]});try{localStorage.setItem("wbs.lulas",JSON.stringify(UI._lu))}catch(e){}try{chipLula()}catch(e){}if(rota()==="odds")render()}else lulaSobe(true)}catch(e){UI._luSync=null}}
 let _luT=null;function lulaSobe(ja){const t=meuTime(),pin=t&&pinGuardado(t);if(!t||!pin||!UI._lu)return;clearTimeout(_luT);_luT=setTimeout(async()=>{const w=UI._lu;w.time=t;
   const ab=w.ap.filter(a=>a.st==="aberta");const maior=Math.max(0,...w.ap.filter(a=>a.st==="green").map(a=>a.ret-a.v));
-  try{await sbRpc("salvar_lulas",{p_team:t,p_pin:pin,p_saldo:Math.round(w.saldo),p_em_jogo:ab.reduce((x,a)=>x+a.v,0),p_green:w.ap.filter(a=>a.st==="green").length,p_red:w.ap.filter(a=>a.st==="red").length,p_aux:w.aux||0,p_maior:maior,p_dados:w});LU_RK.t=0}catch(e){console.warn("lulas",e)}},ja?0:1500)}
+  try{await sbRpc("salvar_lulas",{p_team:t,p_pin:pin,p_saldo:Math.round(w.saldo),p_em_jogo:ab.reduce((x,a)=>x+a.v,0),p_green:w.ap.filter(a=>a.st==="green").length,p_red:w.ap.filter(a=>a.st==="red").length,p_aux:w.aux||0,p_maior:maior,p_dados:w});LU_RK.t=0;UI._luErr=0}catch(e){console.warn("lulas",e);UI._luErr=(UI._luErr||0)+1;if(UI._luErr<=5&&!/PIN errado|SEM_PIN/i.test(e.message||""))setTimeout(()=>lulaSobe(true),8000*UI._luErr);else if(/PIN errado|SEM_PIN/i.test(e.message||"")){pinSalvar(t,"");try{exigirLogin()}catch(x){}}}},ja?0:1500)}
 function odsRanking(){odsRkCarrega();const t=meuTime(),pin=t&&pinGuardado(t);
   const entrar=!t?`<div class="lula-av">Escolha o seu time (no topo, "Entrar") para aparecer no ranking.</div>`:!pin?`<div class="lula-av">Suas Lulas estão só neste aparelho. Entre com o PIN do ${esc(T(t)[0])} (o mesmo do Mercado) para aparecer no ranking e levar a carteira para qualquer celular.</div><div class="ods-acoes"><button type="button" class="lula-go" data-luentrar>Entrar no ranking</button></div>`:`<div class="lula-av ok">Carteira do ${esc(T(t)[0])} ligada ao ranking.</div>`;
   if(LU_RK.err)return `<div class="card ods-card"><div class="bloco-tit">🦑 RANKING DE LULAS</div>${entrar}<div class="lula-av ko">Ranking ainda desligado: falta criar a tabela de Lulas no banco do Mercado.</div><div class="ods-acoes"><button type="button" class="pil" data-lurk>Tentar de novo</button></div></div>`;
@@ -5717,7 +5727,7 @@ document.addEventListener("click",e=>{
   {const pj=e.target.closest("[data-pj]");if(pj&&!e.target.closest("#popFicha")&&!e.target.closest("a,button,select,th")){const ao=location.hash==="#aovivo";UI.fichaPer=ao?DADOS.cur:null;if(ao)UI.fichaAba="num";abrirJogador(+pj.dataset.pj,ao?DADOS.cur:undefined);return}}
   {const vb=e.target.closest("[data-volta]");if(vb){e.preventDefault();e.stopPropagation();if(history.length>1)history.back();else location.hash="confrontos";return}}
   {const ab=e.target.closest("[data-abre]");if(ab){e.preventDefault();e.stopPropagation();UI.abre=UI.abre||{};const k=ab.dataset.abre;if(k==="all"){const on=ab.getAttribute("aria-pressed")!=="true";(DADOS.mt||[]).forEach((_,x)=>UI.abre[x]=on)}else UI.abre[k]=!UI.abre[k];render();return}}
-  const t=e.target.closest("[data-jogo],[data-ir],[data-dia],[data-mf],[data-mj],[data-time],[data-jf],[data-jo],[data-jm],[data-atu],[data-tt],[data-to],[data-rko],[data-mda],[data-rd],[data-prt],[data-prw],[data-pac],[data-pacv],[data-pact],[data-cft],[data-drt],[data-rkc],[data-ft],[data-nd],[data-nm],[data-sub],[data-prm],[data-col],[data-sel],[data-fj],[data-dd],[data-leg]");if(!t)return;
+  const t=e.target.closest("[data-jogo],[data-ir],[data-dia],[data-mf],[data-mj],[data-time],[data-jf],[data-jo],[data-jm],[data-atu],[data-tt],[data-to],[data-rko],[data-mda],[data-rd],[data-redadm],[data-prt],[data-prw],[data-pac],[data-pacv],[data-pact],[data-cft],[data-drt],[data-rkc],[data-ft],[data-nd],[data-nm],[data-sub],[data-prm],[data-col],[data-sel],[data-fj],[data-dd],[data-leg]");if(!t)return;
   if(e.target.closest("a")||e.target.closest("select,label"))return;
   const ds=t.dataset;
   if(ds.jogo!==undefined)ir("jogo-"+ds.jogo);
@@ -5737,6 +5747,7 @@ document.addEventListener("click",e=>{
   else if(ds.rko){UI.rkOrd=ds.rko;UI.rkCat=null;render()}
   else if(ds.rkc){UI.rkCat=UI.rkCat===ds.rkc?null:ds.rkc;render()}
   else if(ds.rd){UI.radar=ds.rd;render()}
+  else if(ds.redadm!==undefined){const [a,b,r]=ds.redadm.split(":");const k=a+":"+b;redAdmMarca(k,(ODS_RED[+b]||[])[1]||"",r||"")}
   else if(ds.prt){UI.prt=+ds.prt;render()}
   else if(ds.prw){UI.prw=UI.prw===+ds.prw?0:+ds.prw;render()}
   else if(ds.pacv){UI.pacv=ds.pacv;render()}
@@ -6052,7 +6063,7 @@ function carteiraNova(){const hoje=new Date().toLocaleDateString("sv-SE",{timeZo
 async function loginConfere(t,p){
   let sv=null;try{const r=await sbGet("lulas?team=eq."+t+"&select=dados");sv=r&&r[0]&&r[0].dados}catch(e){return {ok:true}}
   let loc=null;try{loc=JSON.parse(localStorage.getItem("wbs.lulas")||"null")}catch(e){}
-  const meu=loc&&loc.ap&&(loc.time===t||(!loc.time&&meuTime()===t))?loc:null;
+  const meu=loc&&loc.ap&&(loc.time===t||!loc.time)?loc:null;
   let w=sv&&sv.ap&&sv.time===t&&(!meu||(sv.ts||0)>=(meu.ts||0)||!meu.ap.length)?Object.assign({},sv,{novo:[]}):(meu||carteiraNova());
   w.time=t;w.ap=w.ap||[];w.novo=w.novo||[];if(!w.ts)w.ts=Date.now();
   const ab=w.ap.filter(a=>a.st==="aberta");const maior=Math.max(0,...w.ap.filter(a=>a.st==="green").map(a=>a.ret-a.v));
@@ -6091,8 +6102,9 @@ function sairLogin(){const t=meuTime();if(t)pinSalvar(t,"");UI._lu=null;try{loca
 /* saldo de Lulas sempre no topo, levando pras Odds */
 function chipLula(){const top=document.querySelector(".topo-in");if(!top)return;let b=document.getElementById("btnLula");
   if(!logado()){b?.remove();return}
-  if(!b){b=document.createElement("a");b.id="btnLula";b.className="btn-lula";b.href="#odds";b.title="Seu saldo na BETLOYDE. Toque para ir às Odds.";const eu=document.getElementById("btnEu");top.insertBefore(b,eu||document.getElementById("btnAtualiza"))}
-  let s=null;try{s=lulas().saldo}catch(e){}b.innerHTML=`<span>🦑</span><b>${s==null?"–":fmtL(s)}</b>`}
+  if(!b){b=document.createElement("a");b.id="btnLula";b.className="btn-lula";b.href="#odds";b.addEventListener("click",()=>{const n=+b.dataset.ab||0;UI.odsAba=n?"apostas":(UI.odsAba||"hoje");if(rota()==="odds")render()});const eu=document.getElementById("btnEu");top.insertBefore(b,eu||document.getElementById("btnAtualiza"))}
+  let s=null,ab=0;try{const w=lulas();s=w.saldo;ab=w.ap.filter(a=>a.st==="aberta").length}catch(e){}b.dataset.ab=ab;b.title=ab?`Saldo na BETLOYDE. ${ab} aposta${ab>1?"s":""} aberta${ab>1?"s":""}: toque para acompanhar.`:"Seu saldo na BETLOYDE. Toque para ir às Odds.";
+  b.innerHTML=`<span>🦑</span><b>${s==null?"–":fmtL(s)}</b>${ab?`<i class="lula-n">${ab}</i>`:""}`}
 function popCadastro(){return loginTela(0)}
 function popCadastroAntigo(){if(document.getElementById("popCad"))return;const w=document.createElement("div");w.id="popCad";w.className="rev-pop";
   const ids=Object.keys(TIMES).map(Number);const atual=meuTime();
