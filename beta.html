@@ -3100,7 +3100,7 @@ html.rolou .topo img.belt{height:auto}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261130100000";
+const VERSAO_PAINEL="20261130101500";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -3959,7 +3959,7 @@ function vJogo(i){
   setTimeout(()=>{const st=document.getElementById("jnStrip"),a=st&&st.querySelector(".on");if(a)st.scrollLeft=a.offsetLeft-st.clientWidth/2+a.clientWidth/2},0);
   const abas=[["jogadores","👥","Jogadores"],["placar","📊","Placar"],["odds","🎲","Odds"]];if(UI.subJogo==="premios")UI.subJogo="placar";
   const sig=X=>X===T(11)?"LUZ":(X[3]||X[0]);
-  let h=`<div class="jogo-nav jn2"><button class="jn-home jn-volta" type="button" data-volta aria-label="voltar" hidden style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/><path d="M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><button type="button" class="jn-seta" data-jogo="${prev}" aria-label="confronto anterior">${CF_L}</button>${cfNav(a,b,i)}<button type="button" class="jn-seta" data-jogo="${next}" aria-label="próximo confronto">${CF_R}</button></div>
+  let h=`<div class="jogo-nav jn2"><button type="button" class="jn-seta" data-jogo="${prev}" aria-label="confronto anterior">${CF_L}</button>${cfNav(a,b,i)}<button type="button" class="jn-seta" data-jogo="${next}" aria-label="próximo confronto">${CF_R}</button></div>
   <div class="sub-wrap">  <div class="subabas sb2" role="tablist">${abas.map(([k,ic,nm])=>`<button type="button" role="tab" data-sub="${k}" aria-selected="${sub===k}"><i>${ic}</i>${nm}</button>`).join("")}</div><!--DNAV--></div>`;
   if(sub==="placar"){
     const hh=window.MUSEU?h2hEntre(A[0],B[0]):null;const mm=hh?hh.l.filter(x=>!x.atual&&seloFase(x)&&!/CONSOLA/.test(seloFase(x))).length:0;
