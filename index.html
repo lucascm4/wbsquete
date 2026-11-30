@@ -2907,6 +2907,10 @@ span.bn-ft.ini{display:grid;place-items:center;width:96px;height:96px;margin-bot
 .bn-n{white-space:normal!important;font-size:21px!important;line-height:1!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bn-t{gap:2px!important;padding-top:10px!important}
 .bn-l{font-size:17px!important}
+
+/* v9: topo do celular só com cinturão, Lulas, escudo e Atualizar (a tabbar já tem as seções) */
+@media (max-width:899px){body.tem-tabbar .topo .hd-home,body.tem-tabbar .topo .meio{display:none!important}
+ body.tem-tabbar .topo .topo-in{justify-content:space-between}body.tem-tabbar .topo img.belt{margin-right:auto}}
 </style>
 </head><body>
 </style>
@@ -2941,7 +2945,7 @@ span.bn-ft.ini{display:grid;place-items:center;width:96px;height:96px;margin-bot
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261130045000";
+const VERSAO_PAINEL="20261130050000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
