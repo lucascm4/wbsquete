@@ -3048,6 +3048,24 @@ span.oj-ft.ini{display:grid;place-items:center;font:400 15px Anton,Impact,sans-s
 .hm-rolo{scroll-snap-type:x mandatory!important;overscroll-behavior-x:auto!important;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
 .hm-rolo .hm-sl{scroll-snap-align:start!important;scroll-snap-stop:normal!important;flex:0 0 100%!important;width:100%}
 .bn-cnt{font:800 10px system-ui,sans-serif;color:#000;background:#ffd400;border:1px solid #000;border-radius:999px;padding:2px 7px}
+
+/* v19 */
+html.rolou .topo img.belt{height:auto}
+.tabbar{-webkit-transform:translateZ(0);transform:translateZ(0)}
+.ptr{position:fixed;top:calc(env(safe-area-inset-top,0px) + 54px);left:50%;transform:translateX(-50%);z-index:90;background:#ffd400;color:#000;border:2px solid #000;border-radius:999px;padding:5px 12px;font:800 12px system-ui,sans-serif;box-shadow:2px 2px 0 #000;pointer-events:none}
+@media (max-width:899px){
+ body.tem-tabbar #btnAtualiza,body.tem-tabbar #btnEu{display:none!important}
+ #hdVolta{display:none!important;margin-right:6px}
+ body.fora-inicio #hdVolta{display:grid!important}
+ body.fora-inicio.tem-tabbar .topo img.belt{height:28px}
+ #fabVolta{display:none!important}
+}
+.tabbar a.tb-vivo,.tabbar a.tb-vivo[aria-current="page"]{color:#ff3b3b!important;position:relative}
+.tabbar a.tb-vivo::after{content:"";position:absolute;top:6px;left:calc(50% + 9px);width:8px;height:8px;border-radius:50%;background:#ff3b3b;animation:pisca 1.2s infinite}
+.ods-b.trv{cursor:default!important;background:#2a2424!important;box-shadow:inset 0 0 0 1px #5a4a3a!important}
+.ods-b.trv b{color:#8f8676!important;display:inline-flex;align-items:center;gap:3px}.ods-b.trv b i{font-style:normal;font-size:.55em;filter:grayscale(1);opacity:.85}
+.ods-b.trv small{color:#8f8676!important}.ods-b.trv em{display:none!important}
+.cf-rolo .cf-tri .ods-b em{display:none}
 </style>
 </head><body>
 </style>
@@ -3082,7 +3100,7 @@ span.oj-ft.ini{display:grid;place-items:center;font:400 15px Anton,Impact,sans-s
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261130093000";
+const VERSAO_PAINEL="20261130100000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -3199,7 +3217,7 @@ function maisMercados(a,b,s){const d=DADOS;const A=T(a),B=T(b);const M=momento(a
   const hc=escada(`HANDICAP DE CATEGORIAS · ${esc(a3)}`,`${a3} cobre`,`${b3} cobre`,[-2.5,-1.5,-0.5,0.5,1.5,2.5],h=>soma(r=>r.w-r.l+h>0),h=>[`h${base}:${h}:1`,`h${base}:${h}:2`,`h${base}:${h}`],h=>[`${A[0]} ${hl(h)} categorias (x ${B[0]})`,`${B[0]} ${hl(-h)} categorias (x ${A[0]})`]);
   const tt=[["a",a3,A[0],r=>r.w],["b",b3,B[0],r=>r.l]].map(([lado,sg,nmx,f])=>escada(`CATEGORIAS DO ${esc(sg)}: MAIS/MENOS`,"Mais","Menos",[2.5,3.5,4.5,5.5,6.5],h=>soma(r=>f(r)>h),h=>[`t${base}:${lado}:${h}:o`,`t${base}:${lado}:${h}:u`,`t${base}:${lado}:${h}`],h=>[`${nmx} mais de ${String(h).replace(".",",")} categorias`,`${nmx} menos de ${String(h).replace(".",",")} categorias`])).join("");
   const cats=CATS.map((c,j)=>{const pa=s.cat[j],pe=s.catE[j],pb=Math.max(0,1-pa-pe);const tres=pe>0.02;const P=tres?[pa,pe,pb]:[pa+pe/2,pb+pe/2];const o=precifica(P,M.margem,M.T,M.mx,M.mn);
-    if(o.susp)return `<div class="mk2-l"><span class="mk2-r">${c.k}</span><span class="mk2-x">🔒 decidida</span></div>`;const k=`c${base}-${j}`;
+    if(o.susp){o[0]="🔒";o[1]="🔒";if(o[2]!=null)o[2]="🔒"}const k=`c${base}-${j}`;
     return `<div class="mk2-l"><span class="mk2-r">${c.k}</span><span class="mk2-b ${tres?"tres":""}">${odsBtn(k+":1",k,a3,`${A[0]} leva ${c.k} (x ${B[0]})`,o[0],P[0])}${tres?odsBtn(k+":x",k,"X",`${A[0]} x ${B[0]}: ${c.k} empatado`,o[1],pe):""}${odsBtn(k+":2",k,b3,`${B[0]} leva ${c.k} (x ${A[0]})`,tres?o[2]:o[1],tres?pb:P[1])}</span></div>`}).join("");
   const top=R.slice().sort((x,y)=>y.p-x.p).slice(0,8);const oE=precifica(top.map(r=>r.p).concat([Math.max(0.001,1-top.reduce((x,r)=>x+r.p,0))]),1.2,M.T,1000,1.5);
   const exato=`<div class="mk2-g">${top.map((r,i)=>{const sc=`${r.w}-${r.l}${r.t?"-"+r.t:""}`;return odsBtn(`e${base}:${r.w}_${r.l}_${r.t}`,`e${base}`,sc,`${A[0]} x ${B[0]}: placar exato ${sc}`,oE[i],r.p)}).join("")}</div>`;
@@ -3941,7 +3959,7 @@ function vJogo(i){
   setTimeout(()=>{const st=document.getElementById("jnStrip"),a=st&&st.querySelector(".on");if(a)st.scrollLeft=a.offsetLeft-st.clientWidth/2+a.clientWidth/2},0);
   const abas=[["jogadores","👥","Jogadores"],["placar","📊","Placar"],["odds","🎲","Odds"]];if(UI.subJogo==="premios")UI.subJogo="placar";
   const sig=X=>X===T(11)?"LUZ":(X[3]||X[0]);
-  let h=`<div class="jogo-nav jn2"><button class="jn-home jn-volta" type="button" data-volta aria-label="voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/><path d="M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><button type="button" class="jn-seta" data-jogo="${prev}" aria-label="confronto anterior">${CF_L}</button>${cfNav(a,b,i)}<button type="button" class="jn-seta" data-jogo="${next}" aria-label="próximo confronto">${CF_R}</button></div>
+  let h=`<div class="jogo-nav jn2"><button class="jn-home jn-volta" type="button" data-volta aria-label="voltar" hidden style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/><path d="M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><button type="button" class="jn-seta" data-jogo="${prev}" aria-label="confronto anterior">${CF_L}</button>${cfNav(a,b,i)}<button type="button" class="jn-seta" data-jogo="${next}" aria-label="próximo confronto">${CF_R}</button></div>
   <div class="sub-wrap">  <div class="subabas sb2" role="tablist">${abas.map(([k,ic,nm])=>`<button type="button" role="tab" data-sub="${k}" aria-selected="${sub===k}"><i>${ic}</i>${nm}</button>`).join("")}</div><!--DNAV--></div>`;
   if(sub==="placar"){
     const hh=window.MUSEU?h2hEntre(A[0],B[0]):null;const mm=hh?hh.l.filter(x=>!x.atual&&seloFase(x)&&!/CONSOLA/.test(seloFase(x))).length:0;
@@ -4032,7 +4050,7 @@ function cfOdds(a,b,i,s){const d=DADOS;UI._cfOdds=1;let h="";try{
   h+=`<div class="cf-h"><span class="hn-tag">OUTROS CONFRONTOS</span><button type="button" class="hn-lk" data-ir="odds">todas ›</button></div><div class="cf-rolo">${outros.map(({m,j})=>{const [x,y]=m,X=T(x),Y=T(y);const ss=simula(x,y);const oo=casa(x,y,ss);const kk="j"+d.wk+"-"+x+"-"+y;const p=placar(EST.tot[x],EST.tot[y]);const lv=momento(x,y).vivo;
     return `<div class="cf-oc"><div class="cf-oh"><span>${lv?"● AO VIVO":"SEMANA "+d.wk} · ${p.w}-${p.l}${p.t?"-"+p.t:""}</span>${odsVerMais("semana:"+j)}</div>
     <div class="cf-or"><img src="img/l/${X[1]}.webp" alt=""><b>${esc(X[0])}</b><i class="${p.w>p.l?"v":""}">${p.w}</i></div><div class="cf-or"><img src="img/l/${Y[1]}.webp" alt=""><b>${esc(Y[0])}</b><i class="${p.l>p.w?"v":""}">${p.l}</i></div>
-    <div class="cf-tri">${odsBtn(kk+":1",kk,"1",`${X[0]} vence ${Y[0]}`,oo[0],null)}${odsBtn(kk+":x",kk,"X",`${X[0]} x ${Y[0]}: empate`,oo[1],null)}${odsBtn(kk+":2",kk,"2",`${Y[0]} vence ${X[0]}`,oo[2],null)}</div></div>`}).join("")}</div>`;
+    <div class="cf-tri">${odsBtn(kk+":1",kk,"1",`${X[0]} vence ${Y[0]}`,oo[0],ss.pa)}${odsBtn(kk+":x",kk,"X",`${X[0]} x ${Y[0]}: empate`,oo[1],ss.pe)}${odsBtn(kk+":2",kk,"2",`${Y[0]} vence ${X[0]}`,oo[2],ss.pb)}</div></div>`}).join("")}</div>`;
   h+=abaOdds(a,b,EST.tot[a],EST.tot[b],EST.proj[a],EST.proj[b],s);
   }finally{UI._cfOdds=0}return h}
 function avTopo(abas){return `<div class="av-top"><span class="av-tt"><i>●</i> AO VIVO</span><small>${esc(spRot(DADOS.cur))}</small>${abas}</div>`}
@@ -4059,7 +4077,7 @@ function cfNav(a,b,i){const d=DADOS;const A=T(a),B=T(b);const sc=placar(EST.tot[
   const hj=d.cur>=d.s0&&d.cur<=d.s1?placarDia(a,b,d.cur):null;
   return `<div class="cf-nv"><span class="cf-pt"><img src="img/l/${A[1]}.webp" alt=""><b>${sg(A)}</b></span><span class="cf-pc"><span class="cf-pp"><i class="${sc.w>sc.l?"v":""}">${sc.w}</i><em>–</em><i class="${sc.l>sc.w?"v":""}">${sc.l}</i>${sc.t?`<u>-${sc.t}</u>`:""}</span><small>${hj?`hoje ${hj.w}-${hj.l}${hj.t?"-"+hj.t:""} · `:""}${i+1}/${d.mt.length}</small></span><span class="cf-pt d"><b>${sg(B)}</b><img src="img/l/${B[1]}.webp" alt=""></span></div>`}
 /* cabeçalho global compacto ao rolar (só celular): some o letreiro e o subtítulo */
-(function(){let on=false;addEventListener("scroll",()=>{if(document.getElementById("popFicha"))return;const y=scrollY;const n=on?y>10:y>90;if(n!==on){on=n;document.documentElement.classList.toggle("rolou",on);try{topoAltura()}catch(e){}}},{passive:true})})();
+
 
 
 /* Início: carrossel da BETLOYDE (cartões estilo casa de aposta, na nossa identidade) */
@@ -4067,7 +4085,7 @@ function cfOddCard(m,j,lbl){const d=DADOS;const [x,y]=m,X=T(x),Y=T(y);const ss=s
   return `<div class="cf-oc${lbl?" dest":""}"><div class="cf-oh"><span>${lbl?lbl+" · ":""}${lv?"● AO VIVO":"SEMANA "+d.wk}</span>${odsVerMais("semana:"+j)}</div>
   <div class="cf-or"><img src="img/l/${X[1]}.webp" alt=""><b>${esc(X[0])}</b><i class="${p.w>p.l?"v":""}">${p.w}</i></div><div class="cf-or"><img src="img/l/${Y[1]}.webp" alt=""><b>${esc(Y[0])}</b><i class="${p.l>p.w?"v":""}">${p.l}</i></div>
   <div class="cf-ml">RESULTADO DA SEMANA</div>
-  <div class="cf-tri">${odsBtn(kk+":1",kk,"1",`${X[0]} vence ${Y[0]}`,oo[0],null)}${odsBtn(kk+":x",kk,"X",`${X[0]} x ${Y[0]}: empate`,oo[1],null)}${odsBtn(kk+":2",kk,"2",`${Y[0]} vence ${X[0]}`,oo[2],null)}</div></div>`}
+  <div class="cf-tri">${odsBtn(kk+":1",kk,"1",`${X[0]} vence ${Y[0]}`,oo[0],ss.pa)}${odsBtn(kk+":x",kk,"X",`${X[0]} x ${Y[0]}: empate`,oo[1],ss.pe)}${odsBtn(kk+":2",kk,"2",`${Y[0]} vence ${X[0]}`,oo[2],ss.pb)}</div></div>`}
 function cfComboCard(){const d=DADOS;const L=d.mt.map(([a,b])=>({a,b,s:simula(a,b)})).filter(x=>Math.max(x.s.pa,x.s.pb)<0.995);if(L.length<2)return "";
   const fav=L.map(x=>x.s.pa>=x.s.pb?{t:x.a,o:x.b,p:x.s.pa}:{t:x.b,o:x.a,p:x.s.pb});const p=fav.reduce((x,y)=>x*y.p,1);const od=odsSim(p);const key="rod"+d.wk+":mfav";
   return `<div class="cf-oc cf-big"><div class="cf-oh"><span>💥 BIG ODD · COMBINADA</span>${odsVerMais("semana")}</div><div class="cf-bgl">${fav.map(f=>`<img src="img/l/${T(f.t)[1]}.webp" alt="" title="${esc(T(f.t)[0])}">`).join("")}</div>
@@ -4158,12 +4176,11 @@ function hnMeuCard(mo,meu,ehMeu){const d=DADOS;const [x,y]=mo.m;const eu=x===meu
   try{const pc=CATS.map((c,j)=>{const p=eu?s.cat[j]:1-s.cat[j]-(s.catE?s.catE[j]:0);return {c,j,p}}).filter(z=>z.p>0.15&&z.p<0.85).sort((u,v)=>Math.abs(u.p-0.5)-Math.abs(v.p-0.5)).slice(0,2);
     if(pc.length)ctx+=`<span><b>pegado</b> ${pc.map(({c})=>`${c.k} ${f1(c,c.f(ta))} x ${f1(c,c.f(tb))}`).join(" · ")}</span>`}catch(e){}
   const o=casa(x,y,s);const k="j"+d.wk+"-"+x+"-"+y;const X=T(x),Y=T(y);let odd;
-  if(o.some(z=>z==="🔒"||z==="✓"||z==="✗"||isNaN(+z))){const pa=eu?s.pa:s.pb,pb=eu?s.pb:s.pa;const fav=pa>=pb?A:B;odd=`<div class="hm-ch">Chance de vitória: <b>${nm(fav)} ${Math.max(pa,pb)>0.995?"+99%":pct(Math.max(pa,pb))}</b> · mercado decidido</div>`}
-  else odd=`<div class="cf-tri hm-tri">${odsBtn(k+":1",k,"1 · "+(X[3]||X[0]),`${X[0]} vence ${Y[0]}`,o[0],s.pa)}${odsBtn(k+":x",k,"X · empate",`${X[0]} x ${Y[0]}: empate`,o[1],s.pe)}${odsBtn(k+":2",k,"2 · "+(Y[3]||Y[0]),`${Y[0]} vence ${X[0]}`,o[2],s.pb)}</div>`;
+  odd=`<div class="cf-tri hm-tri">${odsBtn(k+":1",k,"1 · "+(X[3]||X[0]),`${X[0]} vence ${Y[0]}`,o[0],s.pa)}${odsBtn(k+":x",k,"X · empate",`${X[0]} x ${Y[0]}: empate`,o[1],s.pe)}${odsBtn(k+":2",k,"2 · "+(Y[3]||Y[0]),`${Y[0]} vence ${X[0]}`,o[2],s.pb)}</div>`;
   return `<div class="hn-meu hm2 hm-sl" data-ehmeu="${ehMeu?1:0}" data-pos="${mo.i}">${odsVerMais("semana:"+mo.i)}<button type="button" class="hm-mid" data-ir="jogo-${mo.i}"><img src="img/l/${A[1]}.webp" alt=""><span class="hn-pl"><b>${sc.w} – ${sc.l}</b>${sc.t?`<em>${sc.t} empate${sc.t>1?"s":""}</em>`:""}<small>${nm(A)} x ${nm(B)} · semana ${d.wk}</small></span><img src="img/l/${B[1]}.webp" alt=""></button>${odd}</div>`}
 function hnRoloConf(ordem,mo,meu){const d=DADOS;const n=d.mt.length;const L=d.mt.map((m,i)=>({m,i,sc:placar(EST.tot[m[0]],EST.tot[m[1]]),s:simula(m[0],m[1])}));
   const ini=mo?mo.i:0;
-  return `<div class="hn-h"><span class="hn-tag" id="hmTit">${mo?"Seu confronto":`Confronto 1/${n}`}</span><button type="button" class="hn-lk" id="hmAbre" data-ir="jogo-${ini}">abrir ›</button></div>
+  return `<div class="hn-h"><span class="hn-tag" id="hmTit">${mo?"Seu confronto":`Confronto 1/${n}`}</span><span id="hmAbre" hidden></span></div>
   <div class="hm-car" id="hmCar" data-ini="${ini}" data-n="${n}"><div class="hm-rolo">${L.map(o=>hnMeuCard(o,o.m.includes(meu)?meu:o.m[0],!!(mo&&o.i===mo.i))).join("")}</div><div class="hm-dots">${L.map((_,j)=>`<i class="${j===ini?"on":""}"></i>`).join("")}</div></div>`}
 function hmPinta(r){const c=r.closest("#hmCar");if(!c)return;const w=r.clientWidth;if(!w)return;const i=Math.round(r.scrollLeft/w);const sl=r.children[i];if(!sl)return;
   c.querySelectorAll(".hm-dots i").forEach((x,k)=>x.classList.toggle("on",k===i));const t=document.getElementById("hmTit"),ab=document.getElementById("hmAbre");const p=+sl.dataset.pos;
@@ -4193,7 +4210,7 @@ function odsBloco(a,b,i,mk){const d=DADOS;const A=T(a),B=T(b);const nmT=X=>esc(X
     const P=tres?[pa,pe,pb]:[pa+pe/2,pb+pe/2];const oo=precifica(P);o=tres?[oo[0],oo[1],oo[2]]:[oo[0],"—",oo[1]];p=tres?P:[P[0],null,P[1]];dec=!!oo.susp;k="c"+d.wk+"-"+a+"-"+b+"-"+j;
     const f=v=>c.pct?(v?(v*100).toFixed(1):"–"):Math.round(v);sa=f(c.f(EST.tot[a]));sb=f(c.f(EST.tot[b]));desc[0]=`${A[0]} leva ${c.k} (x ${B[0]})`;desc[1]=`${A[0]} x ${B[0]}: ${c.k} empatado`;desc[2]=`${B[0]} leva ${c.k} (x ${A[0]})`;stx=c.k+" da semana"}
   else{const s=simula(a,b);o=casa(a,b,s);p=[s.pa,s.pe,s.pb];k="j"+d.wk+"-"+a+"-"+b;const sc=placar(EST.tot[a],EST.tot[b]);sa=sc.w;sb=sc.l;dec=o.some(x=>x==="🔒")||o.every(x=>x==="✓"||x==="✗");stx="semana "+d.wk+" · dia "+dia+"/7"}
-  if(dec){const fa=p[0]>=p[2];return {dec:true,h:`<button type="button" class="ob-dec" data-cfodds="${i}"><img src="img/l/${A[1]}.webp" alt=""><b>${esc(A[3]||A[0])} ${sa} x ${sb} ${esc(B[3]||B[0])}</b><img src="img/l/${B[1]}.webp" alt=""><span>🔒 decidido · ${nmT(fa?A:B)} ${Math.max(p[0],p[2])>0.995?"+99%":pct(Math.max(p[0],p[2]))}</span></button>`}}
+  if(dec){o=[0,1,2].map(()=>"🔒")}if(0){const fa=p[0]>=p[2];return {dec:true,h:`<button type="button" class="ob-dec" data-cfodds="${i}"><img src="img/l/${A[1]}.webp" alt=""><b>${esc(A[3]||A[0])} ${sa} x ${sb} ${esc(B[3]||B[0])}</b><img src="img/l/${B[1]}.webp" alt=""><span>🔒 decidido · ${nmT(fa?A:B)} ${Math.max(p[0],p[2])>0.995?"+99%":pct(Math.max(p[0],p[2]))}</span></button>`}}
   const vs=(+sa)>(+sb)?1:(+sb)>(+sa)?2:0;
   return {dec:false,h:`<div class="ob" id="ob-${i}"><div class="ob-st">${M.vivo?'<i class="lv">●</i> AO VIVO · ':""}${stx}</div><div class="ob-row"><button type="button" class="ob-tm" data-cfodds="${i}"><span class="ob-t"><img src="img/l/${A[1]}.webp" alt=""><b>${nmT(A)}</b><i class="${vs===1?"v":""}">${sa}</i></span><span class="ob-t"><img src="img/l/${B[1]}.webp" alt=""><b>${nmT(B)}</b><i class="${vs===2?"v":""}">${sb}</i></span></button>
    <div class="ob-od"><div class="ob-h"><span>1</span><span>X</span><span>2</span></div><div class="ob-b">${odsBtn(k+":1",k,"",desc[0],o[0],p[0])}${odsBtn(k+":x",k,"",desc[1],o[1],p[1])}${odsBtn(k+":2",k,"",desc[2],o[2],p[2])}</div></div></div>
@@ -4245,6 +4262,26 @@ function cpSheet(){document.getElementById("cpSheet")?.remove();if(!UI.cpSheet)r
 document.addEventListener("click",e=>{const x=e.target.closest("[data-odsir],[data-cpsheet]");if(!x)return;e.preventDefault();e.stopPropagation();
   if(x.dataset.cpsheet!=null){UI.cpSheet=1;cpSheet();return}
   const [aba,alvo]=x.dataset.odsir.split(":");UI.odsAba=aba;UI.odsMk=aba==="semana"?"semana":null;UI.odsFoco=alvo?(aba==="jogadores"?"oj-"+alvo:"ob-"+alvo):null;if(aba==="jogadores")UI.odsTodosJ=1;ir("odds")},true);
+
+
+/* v19: puxar para atualizar, voltar no topo, Ao vivo vermelho com jogo rolando, conta no menu Mais */
+function oddTrava(p){if(p==null)return "—";if(!(p>0.009))return "99+";const v=1/Math.max(p,1e-4)/1.07;return v>=100?"99+":degrau(Math.max(1.01,v)).toFixed(2)}
+(function(){let y0=null,puxou=false;const ind=()=>{let e=document.getElementById("ptr");if(!e){e=document.createElement("div");e.id="ptr";e.className="ptr";document.body.appendChild(e)}return e};
+  addEventListener("touchstart",e=>{y0=(scrollY<=0&&!document.querySelector(".cp-fundo,#popFicha,.pop-fundo"))?e.touches[0].clientY:null;puxou=false},{passive:true});
+  addEventListener("touchmove",e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;if(dy>10){const el=ind();el.style.opacity=Math.min(1,dy/90);el.textContent=dy>90?"↻ solte para atualizar":"↓ puxe para atualizar";puxou=dy>90}},{passive:true});
+  addEventListener("touchend",()=>{const el=document.getElementById("ptr");if(y0!=null&&puxou){if(el)el.textContent="↻ atualizando…";const b=document.getElementById("btnAtualiza");if(b)b.click();setTimeout(()=>el&&el.remove(),1500)}else if(el)el.remove();y0=null},{passive:true})})();
+function topoVolta(){const r=rota();const casa=r===""||r==="confrontos";document.body.classList.toggle("fora-inicio",!casa);
+  let b=document.getElementById("hdVolta");const ti=document.querySelector(".topo .topo-in");if(!ti)return;
+  if(!b){b=document.createElement("button");b.type="button";b.id="hdVolta";b.className="jn-seta hd-volta";b.setAttribute("aria-label","voltar");b.innerHTML=CF_L;ti.insertBefore(b,ti.firstChild);
+    b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(UI._navs>0&&history.length>1)history.back();else location.hash="confrontos"})}}
+addEventListener("hashchange",()=>{UI._navs=(UI._navs||0)+1});
+function tabVivo(){const a=document.querySelector('#tabbar a[href="#aovivo"]');if(!a)return;let v=0;try{v=jogosAoVivo().live}catch(e){}a.classList.toggle("tb-vivo",!!v)}
+{const _r2=render;render=function(){_r2.apply(this,arguments);try{topoVolta()}catch(e){}try{tabVivo()}catch(e){}}}
+addEventListener("hashchange",()=>setTimeout(tabVivo,0));
+/* conta (trocar de time / sair) vai para o menu Mais, no lugar do escudo do topo */
+document.addEventListener("click",e=>{const b=e.target.closest("#tbMaisBt");if(!b)return;setTimeout(()=>{const m=document.getElementById("tbMais");if(!m||m.querySelector("[data-conta]"))return;const t=meuTime();
+  m.insertAdjacentHTML("beforeend",`${t?`<a href="#" data-conta="trocar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>Trocar de time</a><a href="#" data-conta="sair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Sair</a>`:""}`)},0)});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-conta]");if(!a)return;e.preventDefault();document.getElementById("tbMais").hidden=true;if(a.dataset.conta==="trocar")loginTela(0);else sairLogin()},true);
 
 /* ---------- jogadores da noite ---------- */
 function vDesempenhos(){return vNoite()}
@@ -5352,8 +5389,7 @@ function odsBilSet(b){UI._bil=b;try{localStorage.setItem("wbs.bilhete",JSON.stri
 function odsFmt(v){return (Math.round(v*100)/100).toFixed(2)}
 // botão de odd que vai pro bilhete. mk = mercado (uma seleção por mercado)
 function odsBtn(key,mk,rot,desc,o,p,red,spec){
-  if(o==="🔒")return `<span class="ods-b off"><small>${esc(rot)}</small><b>${oddS("",0,"🔒")}</b></span>`;
-  if(o!=null&&o!=="—"&&o!=="✓"&&o!=="✗"&&isNaN(+o))return `<span class="ods-b off ods-zo"><small>${esc(rot)}</small><b>${esc(o)}</b></span>`;
+  if(o==="🔒"||(o!=null&&o!=="—"&&o!=="✓"&&o!=="✗"&&isNaN(+o)))return `<span class="ods-b off trv" aria-label="mercado travado"><small>${esc(rot)}</small><b>${oddTrava(p)}<i>🔒</i></b></span>`;
   if(o==null||o==="—"||o==="✓"||o==="✗")return `<span class="ods-b off"><small>${esc(rot)}</small><b>${o==="✓"?"✓":o==="✗"?"✗":"—"}</b></span>`;
   const on=odsBil().some(x=>x.k===key);
   return `<button type="button" class="ods-b${on?" on":""}" data-odsb="${esc(key)}" data-mk="${esc(mk)}" data-desc="${esc(desc)}" data-o="${o}"${spec?` data-spec="${esc(JSON.stringify(spec))}"`:""}><small>${esc(rot)}</small><b>${red?o:oddS("ods:"+key,0,o)}</b>${p!=null?`<em>${pct(p)}</em>`:""}</button>`}
@@ -5372,7 +5408,7 @@ function vOdds(){
   const pills=`<div class="od-chips" role="group" aria-label="Mercados">${chips.map(([k,n])=>`<button type="button" class="od-chip" data-odsa="${k}" aria-pressed="${aba===k||(aba==="bilhete"&&k==="apostas")}">${n}</button>`).join("")}</div>`;
   let corpo="";
   try{corpo=aba==="aovivo"?odsAoVivo():aba==="hoje"?odsListaPag("hoje"):aba==="semana"?odsListaPag("semana"):aba==="jogadores"?odsJogLista(false):aba==="ranking"?odsRanking():aba==="apostas"?odsApostas():aba==="redacao"?odsRedacao():aba==="bilhete"?odsBilhete():odsTemporada()}catch(e){console.error(e);corpo=`<div class="card vazio">A casa caiu montando esse mercado (${esc(e.message)}).</div>`}
-  return `<div class="od-top"><span class="hn-tag">TODAS AS ODDS</span>${lulaChip()}</div>${lulaAvisos()}${pills}${corpo}<div class="od-pad"></div>${odsCupom()}`}
+  return `${lulaAvisos()}${pills}${corpo}<div class="od-pad"></div>${odsCupom()}`}
 function odsTemporada(){
   const d=DADOS;const S=simTemporada();const ids=d.teams.map(t=>t.id);
   const ord=k=>ids.slice().sort((x,y)=>S[y][k]-S[x][k]);
