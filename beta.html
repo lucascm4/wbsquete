@@ -2891,6 +2891,22 @@ span.bn-ft.ini{display:grid;place-items:center;width:96px;height:96px;margin-bot
 .bn-dots{position:absolute;top:9px;right:12px;display:flex;gap:4px;pointer-events:none}
 .bn-dots i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.5);border:1px solid #000;transition:width .2s}
 .bn-dots i.on{background:#ffd400;width:16px}
+
+/* ===== v7 (revisão Pixelina): Odds compacta, sem botão Início flutuante no celular, nome inteiro no banner ===== */
+@media (max-width:899px){body.tem-tabbar .barra-inicio{display:none!important}}
+.od-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px}
+.od-top .hn-tag{flex:0 1 auto;min-width:0}
+.od-top .lula-chip{margin:0!important;flex:none;flex-wrap:nowrap;gap:5px;padding:4px 8px!important;font-size:12px!important;box-shadow:2px 2px 0 #000!important;max-width:62%}
+.od-top .lula-chip b{font:400 17px/1 Anton,Impact,sans-serif!important}
+.od-top .lula-chip small{display:block;font:700 10px/1.1 system-ui,sans-serif!important;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0!important;flex-basis:auto!important}
+.ods-pil{margin:0 0 8px!important;gap:4px!important}
+.ods-pil .pil{height:26px!important;min-height:0!important;padding:0 9px!important;font:400 12.5px/1 Anton,Impact,sans-serif!important;letter-spacing:.04em;text-transform:uppercase;border-radius:4px!important;box-shadow:2px 2px 0 #000!important}
+.ods-pil .pil[aria-pressed="true"]{transform:rotate(-1.5deg)}
+.ods-card .bloco-tit{flex-wrap:wrap;row-gap:2px}
+.ods-card .bloco-tit small{flex:1 0 100%;margin:0!important;font-size:11px!important;text-align:left!important}
+.bn-n{white-space:normal!important;font-size:21px!important;line-height:1!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bn-t{gap:2px!important;padding-top:10px!important}
+.bn-l{font-size:17px!important}
 </style>
 </head><body>
 </style>
@@ -2925,7 +2941,7 @@ span.bn-ft.ini{display:grid;place-items:center;width:96px;height:96px;margin-bot
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261130040000";
+const VERSAO_PAINEL="20261130043000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -5091,9 +5107,7 @@ function vOdds(){
   const pills=`<div class="pilulas ods-pil" role="group" aria-label="Mercados">${ODS_ABAS.map(([k,n])=>`<button class="pil" type="button" data-odsa="${k}" aria-pressed="${aba===k}">${n}${k==="bilhete"&&odsBil().length?` (${odsBil().length})`:""}</button>`).join("")}</div>`;
   let corpo="";
   try{corpo=aba==="hoje"?odsHoje():aba==="ranking"?odsRanking():aba==="apostas"?odsApostas():aba==="semana"?odsSemana():aba==="redacao"?odsRedacao():aba==="bilhete"?odsBilhete():odsTemporada()}catch(e){console.error(e);corpo=`<div class="card vazio">A casa caiu montando esse mercado (${esc(e.message)}).</div>`}
-  return `<div class="cab-secao"><span class="sobre">BETLOYDE · A CASA QUE TORCE CONTRA VOCÊ</span><h1 class="manchete">TODAS AS ODDS</h1>
-  <p class="linha-fina">Odd = 1 ÷ (chance do Modelo do Loydão × margem da casa). O dia, a semana e a temporada saem da simulação do modelo; só o Mercado da Redação é chute. Toque numa odd, monte o bilhete e aposte suas Lulas 🦑. É de brincadeira: não tem dinheiro, só vergonha.</p></div>
-  ${lulaChip()}${lulaAvisos()}${pills}${corpo}${odsBarra()}`}
+  return `<div class="od-top"><span class="hn-tag">TODAS AS ODDS</span>${lulaChip()}</div>${lulaAvisos()}${pills}${corpo}${odsBarra()}`}
 function odsTemporada(){
   const d=DADOS;const S=simTemporada();const ids=d.teams.map(t=>t.id);
   const ord=k=>ids.slice().sort((x,y)=>S[y][k]-S[x][k]);
