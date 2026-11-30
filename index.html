@@ -3076,6 +3076,9 @@ html.rolou .topo img.belt{height:auto}
 .hm-sl{align-items:stretch!important}
 @keyframes cpSobe{0%{transform:translateY(24px);opacity:0}55%{transform:translateY(-4px);opacity:1}75%{transform:scale(1.03)}100%{transform:none}}
 .cp-l.cpSobe{animation:cpSobe .55s ease-out}
+/* v20 (Lucas): Atualizar de volta no canto direito do topo (só o ícone no celular) */
+@media (max-width:899px){body.tem-tabbar #btnAtualiza{display:grid!important;place-items:center;width:38px;height:38px;padding:0!important;margin-left:8px;border-radius:50%;font-size:0!important;line-height:0;flex:none;order:99}
+ body.tem-tabbar #btnAtualiza::before{content:"\21bb";font-size:20px;line-height:1}}
 .cp-vz{cursor:default;justify-content:center;color:#cfc6b0}
 .od-pad.alto{height:150px}
 body:has(#cupomG) main{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))!important}
@@ -7149,7 +7152,7 @@ new MutationObserver(ms=>{for(const m of ms){m.addedNodes.forEach(n=>{if(n.nodeT
 trocaNomes(document.body);
 
 /* ---------- tabbar fixa ---------- */
-(function(){const TB=[["confrontos","Início"],["aovivo","Ao vivo"],["odds","Odds"],["preparo","Preparo"]];
+(function(){const TB=[["confrontos","Início"],["odds","Odds"],["preparo","Preparo"],["aovivo","Ao vivo"]];
   const icone=k=>{const n=(NAVS.find(x=>x[0]===k)||[])[2];if(n)return n;if(k==="aovivo")return '<circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a4.5 4.5 0 0 0 0 7M15.5 8.5a4.5 4.5 0 0 1 0 7"/>';return ""};
   const mais=NAVS.filter(x=>!TB.find(t=>t[0]===x[0])).concat([["feedback","Feedback",'<path d="M4 5h16v11H9l-5 4z"/>']]);
   function pinta(){const r=(location.hash||"#confrontos").slice(1);const base=(r.startsWith("jogo-")||r==="noite"||r==="desempenhos")?"confrontos":(r.startsWith("museu")||r.startsWith("acervo"))?"museu":(r.startsWith("time")||r==="perfis")?"times":r;
