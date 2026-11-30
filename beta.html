@@ -2983,6 +2983,15 @@ span.oj-ft.ini{display:grid;place-items:center;font:400 15px Anton,Impact,sans-s
 .od-dest .cf-tri .ods-b{min-height:38px!important}.od-dest .cf-tri .ods-b b{font-size:18px!important}.od-dest .cf-tri .ods-b em{display:none}
 .od-dest .cf-bgl img{width:22px;height:22px}.od-dest .cf-prj .cf-ft{width:34px;height:34px}.od-dest .cf-ml{padding-top:3px}.od-dest .cf-oh{margin-bottom:4px;padding:5px 9px 4px}
 .od-dest .cf-pr .pb{margin-top:3px}.oj{padding-top:5px}.oj .ob-all{padding:3px 0 4px;margin-top:4px;font-size:10.5px}.oj-ft{width:38px;height:38px}
+
+.hm2 .hm-top{display:flex!important;align-items:center;gap:6px}
+.hm-mid{all:unset;cursor:pointer;flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px}
+.hm2 .hm-mid img{width:48px;height:48px}
+.hm2 .hn-pl em{display:block;font:800 11px system-ui,sans-serif;font-style:normal;color:#cfc6b0;margin-top:1px}
+.hm2 .hn-pl small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-i{all:unset;cursor:pointer;color:#d6b260;font-size:13px;margin-left:4px}
+.hm-dots{display:flex;justify-content:center;gap:4px;margin-top:7px}.hm-dots i{width:6px;height:6px;border-radius:3px;background:#5a4a2a}.hm-dots i.on{width:14px;background:#ffd400}
+.hm-ctx{margin-top:8px!important}
 </style>
 </head><body>
 </style>
@@ -3017,7 +3026,7 @@ span.oj-ft.ini{display:grid;place-items:center;font:400 15px Anton,Impact,sans-s
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261130070000";
+const VERSAO_PAINEL="20261130073000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -3593,7 +3602,7 @@ function homeNova(ordem,meu,d,dia,mais){
   const mo=meu&&ordem.find(o=>o.m.includes(meu));
   if(mo){const eu=mo.m[0]===meu;const A=T(meu),B=T(eu?mo.m[1]:mo.m[0]);const w=eu?mo.sc.w:mo.sc.l,l=eu?mo.sc.l:mo.sc.w;
     const r=(mo.sc.r||[]).map(x=>eu?x:-x);
-    try{h+=hnMeuCard(mo,meu)}catch(e){console.error(e)}}
+    }try{const n=ordem.length;let k=UI.hmI;if(k==null||!d.mt[k])k=mo?mo.i:(ordem[0]&&ordem[0].i);const oo=ordem.find(o=>o.i===k);if(oo)h+=hnMeuCard(oo,oo.m.includes(meu)?meu:oo.m[0],!!(mo&&oo.i===mo.i))}catch(e){console.error(e)}
   try{h+=cfBanner()}catch(e){console.error(e)}
   let ab=[];try{ab=((lulas()||{}).ap||[]).filter(x=>x.st==="aberta").slice(-3).reverse()}catch(e){}
   if(ab.length){h+=`<div class="hn-h"><span class="hn-tag">Suas apostas abertas</span><button type="button" class="hn-lk" data-hnbets>Minhas apostas ›</button></div>`+ab.map(x=>{const t=(x.it||[]).map(i=>i.d).filter(Boolean).join(" + ")||"Aposta";return `<div class="hn-bet"><span class="hn-bt"><b>${esc(t)}</b><em class="hn-tk">@${(+x.o||0).toFixed(2)}</em></span><small>${Math.round(x.v)} 🦑 em jogo · retorno ${Math.round(x.v*(+x.o||0))} 🦑</small>${cfBetInfo(x)}</div>`}).join("")}
@@ -4080,21 +4089,29 @@ function cfBanner(){const d=DADOS;let sp=d.cur;const tem=s=>d.P.some(p=>p.dl&&p.
   document.addEventListener("scroll",e=>{const b=e.target;if(!b.classList||!b.classList.contains("bn-rolo"))return;const i=Math.round(b.scrollLeft/b.clientWidth);b.parentNode.querySelectorAll(".bn-dots i").forEach((x,k)=>x.classList.toggle("on",k===i))},true)})();
 
 
-function hnMeuCard(mo,meu){const d=DADOS;const [x,y]=mo.m;const eu=x===meu;const a=meu,b=eu?y:x;const A=T(a),B=T(b);const nm=X=>esc(X===T(11)?"Luiz ☀️":X[0]);
+function hnMeuCard(mo,meu,ehMeu){const d=DADOS;const [x,y]=mo.m;const eu=x===meu;const a=meu,b=eu?y:x;const A=T(a),B=T(b);const nm=X=>esc(X===T(11)?"Luiz ☀️":X[0]);
   const ta=EST.tot[a],tb=EST.tot[b];const sc=placar(ta,tb);const s=mo.s;
   const f1=(c,v)=>c.pct?(v?(v*100).toFixed(1):"–"):Math.round(v);
-  const cats=CATS.map((c,i)=>`<span class="av-c ${sc.r[i]>0?"a":sc.r[i]<0?"b":""}"><small>${c.k}</small><b>${f1(c,c.f(ta))}</b><b>${f1(c,c.f(tb))}</b></span>`).join("");
+  
   let ctx="";
   if(d.cur>=d.s0&&d.cur<=d.s1){const q=t=>{const G=cfGrupos(t,d.cur,true);const tt=G.joga.concat(G.ja).filter(z=>z.slot<12&&z.g);return [tt.filter(z=>z.g.live).length,tt.filter(z=>!z.g.live&&!z.g.fim).length]};
-    const qa=q(a),qb=q(b);ctx+=`<span><b>hoje</b> você <em class="lv">●</em>${qa[0]} ⏳${qa[1]} · ${esc(B[3]||B[0])} <em class="lv">●</em>${qb[0]} ⏳${qb[1]} <i>(<em class="lv">●</em> em quadra, ⏳ faltam)</i></span>`}
+    const qa=q(a),qb=q(b);ctx+=`<span><b>hoje</b> ${ehMeu?"você":esc(A[3]||A[0])} <em class="lv">●</em>${qa[0]} ⏳${qa[1]} · ${esc(B[3]||B[0])} <em class="lv">●</em>${qb[0]} ⏳${qb[1]} <button type="button" class="hm-i" data-hmi aria-label="o que é">ⓘ</button></span>`}
   try{const pc=CATS.map((c,j)=>{const p=eu?s.cat[j]:1-s.cat[j]-(s.catE?s.catE[j]:0);return {c,j,p}}).filter(z=>z.p>0.15&&z.p<0.85).sort((u,v)=>Math.abs(u.p-0.5)-Math.abs(v.p-0.5)).slice(0,2);
     if(pc.length)ctx+=`<span><b>pegado</b> ${pc.map(({c})=>`${c.k} ${f1(c,c.f(ta))} x ${f1(c,c.f(tb))}`).join(" · ")}</span>`}catch(e){}
   const o=casa(x,y,s);const k="j"+d.wk+"-"+x+"-"+y;const X=T(x),Y=T(y);let odd;
   if(o.some(z=>z==="🔒"||z==="✓"||z==="✗"||isNaN(+z))){const pa=eu?s.pa:s.pb,pb=eu?s.pb:s.pa;const fav=pa>=pb?A:B;odd=`<div class="hm-ch">Chance de vitória: <b>${nm(fav)} ${Math.max(pa,pb)>0.995?"+99%":pct(Math.max(pa,pb))}</b> · mercado decidido</div>`}
   else odd=`<div class="cf-tri hm-tri">${odsBtn(k+":1",k,"1 · "+(X[3]||X[0]),`${X[0]} vence ${Y[0]}`,o[0],s.pa)}${odsBtn(k+":x",k,"X · empate",`${X[0]} x ${Y[0]}: empate`,o[1],s.pe)}${odsBtn(k+":2",k,"2 · "+(Y[3]||Y[0]),`${Y[0]} vence ${X[0]}`,o[2],s.pb)}</div>`;
-  return `<div class="hn-h"><span class="hn-tag">Seu confronto</span><button type="button" class="hn-lk" data-ir="jogo-${mo.i}">abrir ›</button></div>
-  <div class="hn-meu hm2"><button type="button" class="hm-top" data-ir="jogo-${mo.i}"><img src="img/l/${A[1]}.webp" alt=""><span class="hn-pl"><b>${sc.w} – ${sc.l}${sc.t?` <u>-${sc.t}</u>`:""}</b><small>${nm(A)} x ${nm(B)} · semana ${d.wk}</small></span><img src="img/l/${B[1]}.webp" alt=""></button>
-  <div class="av-cats hm-cats">${cats}</div>${ctx?`<div class="hm-ctx">${ctx}</div>`:""}${odd}</div>`}
+  const n=d.mt.length;const pos=mo.i;
+  return `<div class="hn-h"><span class="hn-tag">${ehMeu?"Seu confronto":`Confronto ${pos+1}/${n}`}</span><button type="button" class="hn-lk" data-ir="jogo-${mo.i}">abrir ›</button></div>
+  <div class="hn-meu hm2" id="hmCard"><div class="hm-top"><button type="button" class="jn-seta" data-hmnav="${(pos+n-1)%n}" aria-label="confronto anterior">${CF_L}</button>
+   <button type="button" class="hm-mid" data-ir="jogo-${mo.i}"><img src="img/l/${A[1]}.webp" alt=""><span class="hn-pl"><b>${sc.w} – ${sc.l}</b>${sc.t?`<em>${sc.t} empate${sc.t>1?"s":""}</em>`:""}<small>${nm(A)} x ${nm(B)} · semana ${d.wk}</small></span><img src="img/l/${B[1]}.webp" alt=""></button>
+   <button type="button" class="jn-seta" data-hmnav="${(pos+1)%n}" aria-label="próximo confronto">${CF_R}</button></div>
+  ${ctx?`<div class="hm-ctx">${ctx}</div>`:""}${odd}<div class="hm-dots">${d.mt.map((_,j)=>`<i class="${j===pos?"on":""}"></i>`).join("")}</div></div>`}
+document.addEventListener("click",e=>{const x=e.target.closest("[data-hmnav],[data-hmi]");if(!x)return;e.preventDefault();e.stopPropagation();
+  if(x.dataset.hmnav!=null){UI.hmI=+x.dataset.hmnav;const y=scrollY;render();scrollTo(0,y)}else mostrarAviso("● = jogadores em quadra agora · ⏳ = titulares que ainda vão jogar hoje")},true);
+(function(){let x0=null,y0=0;document.addEventListener("touchstart",e=>{const c=e.target.closest&&e.target.closest("#hmCard");x0=c?e.touches[0].clientX:null;y0=c?e.touches[0].clientY:0},{passive:true});
+  document.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<50||Math.abs(dy)>Math.abs(dx))return;const b=document.querySelectorAll("#hmCard [data-hmnav]")[dx<0?1:0];if(b)b.click()},{passive:true})})();
+const hmNav=1;
 
 
 /* ---------- ODDS no formato Sportingbet (Uxley, v12) ---------- */
