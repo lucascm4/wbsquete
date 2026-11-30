@@ -2729,6 +2729,47 @@ span.cf-ft.ini{display:grid;place-items:center;font:400 20px Anton,Impact,sans-s
 .av-c b{font:400 13px/1.15 Anton,Impact,sans-serif;letter-spacing:-.02em}
 .av-c.a b:first-of-type{color:#ffd400}.av-c.b b:last-of-type{color:#ff6b6b}
 .av-c.a{border-color:#ffd400}.av-c.b{border-color:#d4121c}
+
+/* ===== confronto / ao vivo: menos espaço sobrando (Uxley, v2) ===== */
+.av-bar{position:relative;display:flex;align-items:center;gap:6px;margin:12px 0 6px;padding:9px 7px 5px;background:#0b0b0b;border:2.5px solid #000;border-radius:10px;box-shadow:inset 0 0 0 2px #d6b260,3px 3px 0 #000}
+.av-lv{position:absolute;top:-11px;left:10px;background:#d4121c;color:#fff;font:400 11px/1 Anton,Impact,sans-serif;letter-spacing:.06em;padding:3px 7px 2px;border:2px solid #000;transform:rotate(-2deg);box-shadow:1px 1px 0 #000;white-space:nowrap}
+.av-lv i{font-style:normal;color:#ffd400}
+.av-todos{all:unset;cursor:pointer;position:absolute;top:-11px;right:10px;background:#ffd400;color:#000;font:400 11px/1 Anton,Impact,sans-serif;letter-spacing:.06em;padding:3px 8px 2px;border:2px solid #000;transform:rotate(2deg);box-shadow:1px 1px 0 #000}
+.av-bar .av-cp b{font-size:28px}.av-bar .av-cp small{font-size:10px;margin-top:1px}
+.av-bar .av-ct img{width:28px;height:28px}.av-bar .av-ct b{font-size:17px}
+.av-cats{gap:3px;margin:0 0 6px;padding:0}
+.av-c{padding:2px 1px;border-radius:5px;border-width:1.5px}
+.av-c small{font-size:8.5px;line-height:1.1}.av-c b{font-size:12.5px;line-height:1.08}
+.av-ctg{all:unset;cursor:pointer;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0 6px;background:#ffd400;color:#000;border:1.5px solid #000;border-radius:5px;font:400 11px/1 Anton,Impact,sans-serif;letter-spacing:.04em}
+.av-ctg i{font-style:normal;font-size:12px}
+.av-top{margin:2px 0 6px;padding:4px 6px}
+.cf-tt{display:flex;gap:0;margin:4px 0 2px;border:2px solid #000;border-radius:8px;overflow:hidden;box-shadow:2px 2px 0 #000;background:#0b0b0b}
+.cf-tb{flex:1 1 0;display:flex;align-items:center;gap:5px;height:34px;padding:0 7px;border:0;border-radius:0;box-shadow:none}
+.cf-tb+.cf-tb{border-left:2px solid #000}
+.cf-tb img{width:22px;height:22px;border-width:1.5px;flex:none}
+.cf-tb b{font-size:14px;flex:0 0 auto;max-width:48%;min-width:0}
+.cf-tb small{font-size:10px;flex:1 1 auto;min-width:0}
+.cf-tb[aria-pressed="true"]{box-shadow:inset 0 -3px 0 #d4121c}
+.cf-sec{margin:7px 2px 5px;gap:6px}
+.cf-sec span{font-size:13px;padding:3px 8px 2px;border-width:1.5px}
+.cf-sec em{font-size:14px}
+.cf-j{padding:7px 9px 6px;margin:0 0 6px}
+.cf-jn b{font-size:18px}
+.cf-jn small{margin-top:1px;gap:3px 6px}
+.cf-st{margin-top:5px;padding-top:4px}
+.cf-st b{margin-top:2px}
+.cf-j.fora{padding:5px 9px;margin-bottom:5px}
+.cf-pl{margin:4px 0 5px;padding:6px 8px}
+.cf-pt img{width:28px;height:28px}.cf-pt b{font-size:15px}
+.cf-pc{display:flex;flex-direction:column;align-items:center;line-height:1}
+.cf-pc small{font:800 10px system-ui,sans-serif;color:#d6b260;margin-top:1px;white-space:nowrap}
+.cf-pp{font-size:28px}.cf-pp em{font-size:20px}
+.cf-cats{margin-top:5px;gap:2px}.cf-cats span{padding:3px 0;font-size:9px}
+.sub-wrap{margin:0 0 2px!important}
+.dnav{margin:4px 0!important}
+.jogo-nav.jn2{margin-bottom:2px}
+.cf-ft{width:54px;height:54px}
+.cf-st b{line-height:1.05}.cf-st span.pts b{font-size:24px;line-height:1}.cf-st span.pc b{line-height:1.3}.cf-st u{line-height:1.1}
 </style>
 </head><body>
 </style>
@@ -2763,7 +2804,7 @@ span.cf-ft.ini{display:grid;place-items:center;font:400 20px Anton,Impact,sans-s
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261129235900";
+const VERSAO_PAINEL="20261130003000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -3689,9 +3730,8 @@ function cfConta(t,sp){const G=cfGrupos(t,sp,true);const d=DADOS;if(sp!==d.cur)r
 function cfTimes(a,b,sel,attr,sp){const bt=t=>{const X=T(t);return `<button type="button" class="cf-tb" ${attr}="${t}" aria-pressed="${sel===t}"><img src="img/l/${X[1]}.webp" alt=""><b>${esc(t===11?"Luiz":X[0])}</b><small>${cfConta(t,sp)}</small></button>`};return `<div class="cf-tt">${bt(a)}${bt(b)}</div>`}
 function cfPlacar(a,b){const d=DADOS;const A=T(a),B=T(b);const sc=placar(EST.tot[a],EST.tot[b]);const nm=X=>esc(X===T(11)?"Luiz":X[0]);
   const hj=d.cur>=d.s0&&d.cur<=d.s1?placarDia(a,b,d.cur):null;
-  return `<div class="cf-pl"><div class="cf-plt"><span class="cf-pt"><img src="img/l/${A[1]}.webp" alt=""><b>${nm(A)}</b></span><span class="cf-pp"><i class="${sc.w>sc.l?"v":""}">${sc.w}</i><em>–</em><i class="${sc.l>sc.w?"v":""}">${sc.l}</i>${sc.t?`<u>-${sc.t}</u>`:""}</span><span class="cf-pt d"><b>${nm(B)}</b><img src="img/l/${B[1]}.webp" alt=""></span></div>
-  <button type="button" class="cf-cats" data-cfcat aria-label="ver o placar por categoria">${CATS.map((c,j)=>`<span class="${sc.r[j]>0?"a":sc.r[j]<0?"b":""}">${c.k}</span>`).join("")}</button>
-  <div class="cf-pls">${hj?`hoje ${hj.w}-${hj.l}${hj.t?"-"+hj.t:""} · `:""}faltam ${EST.jr[a]} x ${EST.jr[b]} jogos</div></div>`}
+  return `<div class="cf-pl"><div class="cf-plt"><span class="cf-pt"><img src="img/l/${A[1]}.webp" alt=""><b>${nm(A)}</b></span><span class="cf-pc"><span class="cf-pp"><i class="${sc.w>sc.l?"v":""}">${sc.w}</i><em>–</em><i class="${sc.l>sc.w?"v":""}">${sc.l}</i>${sc.t?`<u>-${sc.t}</u>`:""}</span><small>${hj?`hoje ${hj.w}-${hj.l}${hj.t?"-"+hj.t:""}`:`faltam ${EST.jr[a]}x${EST.jr[b]}`}</small></span><span class="cf-pt d"><b>${nm(B)}</b><img src="img/l/${B[1]}.webp" alt=""></span></div>
+  <button type="button" class="cf-cats" data-cfcat aria-label="ver o placar por categoria">${CATS.map((c,j)=>`<span class="${sc.r[j]>0?"a":sc.r[j]<0?"b":""}">${c.k}</span>`).join("")}</button></div>`}
 function cfJogadores(a,b,i,dsel){UI.cfTime=UI.cfTime||{};const meu=meuTime();let ts=UI.cfTime[i];if(ts!==a&&ts!==b)ts=[a,b].includes(meu)?meu:a;
   return cfTimes(a,b,ts,"data-cftm",dsel)+`<div class="cf-lista">${cfLista(ts,dsel,false)}</div><button type="button" class="cf-mais" data-cftab>${UI.cfTab?"esconder a tabela completa ▴":"ver a tabela completa (os dois times) ▾"}</button>${UI.cfTab?listaJuntos(a,b,dsel):""}`}
 function cfApostas(a,b){const w=lulas();const ab=w.ap.filter(x=>x.st==="aberta").slice().reverse();const re=a?new RegExp("^(j|dia)\\d+-("+a+"-"+b+"|"+b+"-"+a+"):"):null;
@@ -4774,22 +4814,22 @@ function vAoVivo(){
 function avDuelo(abas){
   const d=DADOS;const sp=d.cur;let me=UI.avDuelo||meuTime();
   const sel=`<select id="avDuelo" class="sel" aria-label="Seu time"><option value="">qual é o seu time?</option>${d.teams.map(t=>`<option value="${t.id}" ${t.id===me?"selected":""}>${esc(T(t.id)[0])}</option>`).join("")}</select>`;
-  const m=me&&d.mt.find(x=>x.includes(me));const topo=avTopo(abas);
-  if(!m)return topo+`<div class="card"><div class="vazio">Escolha o seu time: ${sel}</div></div>`;
+  const m=me&&d.mt.find(x=>x.includes(me));
+  if(!m)return avTopo(abas)+`<div class="card"><div class="vazio">Escolha o seu time: ${sel}</div></div>`;
   const a=me,b=m[0]===me?m[1]:m[0];const A=T(a),B=T(b);
   const tot=t=>{const z=zero();(EST.rost[t]||[]).concat(d.P.filter(p=>p.fora&&p.t===t)).forEach(p=>{const v=p.dl&&p.dl[sp];if(v&&v[11]<12)v.slice(0,11).forEach((x,i)=>z[i]+=x)});return z};
   const TA0=tot(a),TB0=tot(b);const dia=placar(TA0,TB0),sem=placar(EST.tot[a],EST.tot[b]);
   const cv=UI.duCat||"sem";const TA=cv==="sem"?EST.tot[a]:TA0,TB=cv==="sem"?EST.tot[b]:TB0,RR=cv==="sem"?sem.r:dia.r;
   const f1=(c,v)=>c.pct?(v?(v*100).toFixed(1):"–"):Math.round(v);
   const cats=CATS.map((c,i)=>`<span class="av-c ${RR[i]>0?"a":RR[i]<0?"b":""}"><small>${c.k}</small><b>${f1(c,c.f(TA))}</b><b>${f1(c,c.f(TB))}</b></span>`).join("");
-  const mi=d.mt.findIndex(x=>x.includes(me));const n=d.mt.length;const pv=d.mt[(mi+n-1)%n],nx=d.mt[(mi+1)%n];const meu=meuTime();
+  const mi=d.mt.findIndex(x=>x.includes(me));const n=d.mt.length;const pv=d.mt[(mi+n-1)%n],nx=d.mt[(mi+1)%n];
   const sg=X=>esc(X===T(11)?"LUZ":(X[3]||X[0]));
   let ts=UI.avTime;if(ts!==a&&ts!==b)ts=a;
-  return topo+`<div class="av-cab"><button type="button" class="jn-seta" data-avd="${pv[0]}" aria-label="confronto anterior">${CF_L}</button>
+  return `<div class="av-bar"><span class="av-lv"><i>●</i> AO VIVO · ${esc(spRot(sp))}</span><button type="button" class="av-todos" data-avm="todos">TODOS ›</button>
+   <button type="button" class="jn-seta" data-avd="${pv[0]}" aria-label="confronto anterior">${CF_L}</button>
    <div class="av-cm"><span class="av-ct"><img src="img/l/${A[1]}.webp" alt=""><b>${sg(A)}</b></span><span class="av-cp"><b><i class="${sem.w>sem.l?"v":""}">${sem.w}</i>-<i class="${sem.l>sem.w?"v":""}">${sem.l}</i>${sem.t?"-"+sem.t:""}</b><small>hoje ${dia.w}-${dia.l}${dia.t?"-"+dia.t:""}</small></span><span class="av-ct d"><b>${sg(B)}</b><img src="img/l/${B[1]}.webp" alt=""></span></div>
    <button type="button" class="jn-seta" data-avd="${nx[0]}" aria-label="próximo confronto">${CF_R}</button></div>
-  <div class="av-cs"><span>confronto ${mi+1}/${n}${meu&&m.includes(meu)?" · o seu":""}</span><button type="button" class="av-ctg" data-duc="${cv==="sem"?"hoje":"sem"}">${cv==="sem"?"CATEGORIAS: SEMANA":"CATEGORIAS: SÓ HOJE"} ⇄</button></div>
-  <div class="av-cats">${cats}</div>
+  <div class="av-cats"><button type="button" class="av-ctg" data-duc="${cv==="sem"?"hoje":"sem"}" aria-label="trocar semana / só hoje">${cv==="sem"?"SEM":"HOJE"}<i>⇄</i></button>${cats}</div>
   ${cfTimes(a,b,ts,"data-avtm",sp)}<div class="cf-lista">${cfLista(ts,sp,true)}</div>
   <p class="qd-leg">Placar grande = semana acumulada; "hoje" = só os titulares do dia. Toque no jogador para abrir a ficha.</p>`}
 function vAoVivoTodos(abas){
