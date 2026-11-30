@@ -3179,6 +3179,27 @@ body.cp-local #cupomG{display:none!important}
 /* seta desabilitada: amarela apagada, nunca vermelha */
 .jn-seta:disabled,.dn-b:disabled,.dnav .dn-b:disabled{opacity:1!important;background:#d8c98f!important;color:#8a7b45!important;border-color:#8a7b45!important;box-shadow:none!important;cursor:default!important}
 #btnEu .mk-badge{display:none!important}
+
+/* v22: cash out */
+.co{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:7px 0 6px}
+.co .co-b{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:5px;background:#ffd400;color:#000;border:2.5px solid #000;border-radius:7px;box-shadow:2px 2px 0 #000;padding:6px 11px;font:800 12.5px/1 system-ui,sans-serif;letter-spacing:.03em;white-space:nowrap}
+.co .co-b b{font:400 17px/1 Anton,Impact,sans-serif}
+.co .co-b:active{transform:translate(2px,2px);box-shadow:none}
+.co .co-b i{font-style:normal;font-size:11px}.co .co-up{color:#0d7a35}.co .co-dn{color:#c0121b}
+.co .co-b.off{cursor:default;background:#cfcabd;color:#555;border-color:#777;box-shadow:none;flex-direction:column;align-items:flex-start;gap:2px;padding:5px 10px}
+.co .co-b.off small{display:block;margin:0;font:600 10px system-ui,sans-serif;color:#666;letter-spacing:0}
+.co .co-l{display:inline-block;margin:0;font:800 12px system-ui,sans-serif}.co .co-l.pos{color:#0d7a35}.co .co-l.neg{color:#c0121b}
+.co.cf{background:#111;color:#fff;border:2.5px solid #ffd400;border-radius:8px;padding:8px 10px}
+.co.cf .co-q{flex:1 1 100%;font:700 13px/1.3 system-ui,sans-serif}.co.cf .co-q b{color:#ffd400}.co.cf .co-q em{color:#ffb4b4;font-style:normal}
+.co.cf .co-l.pos{color:#3ddc78}.co.cf .co-l.neg{color:#ff8a8a}
+.co.cf .co-ac{display:flex;gap:8px;width:100%}
+.co.cf button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;padding:8px 6px;border-radius:7px;font:800 13px system-ui,sans-serif;border:2px solid #000}
+.co.cf .co-ok{background:#ffd400;color:#000;box-shadow:2px 2px 0 #000}.co.cf .co-no{background:#2a2a2a;color:#eee;border-color:#555}
+.co-selo{background:#ffd400;color:#000;border:2px solid #000;border-radius:5px;padding:1px 6px;font:800 10.5px system-ui,sans-serif;letter-spacing:.03em;white-space:nowrap}
+.ap2.cashout .ap2-h small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ap2.cashout{box-shadow:inset 0 0 0 2px #c9a227,3px 3px 0 #000}.ap2.cashout .ap2-st{color:#8a6a00}
+.ap2-pe b.pos{color:#0d7a35}.ap2-pe b.neg{color:#c0121b}
+.cp-l b.cp-co{color:#ffd400}
 </style>
 </head><body>
 </style>
@@ -3213,7 +3234,7 @@ body.cp-local #cupomG{display:none!important}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261130150000";
+const VERSAO_PAINEL="20261130180000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -5826,8 +5847,8 @@ async function lulaSync(forca){const t=meuTime(),pin=t&&pinGuardado(t);if(!t||!p
       UI._lu=m;try{localStorage.setItem("wbs.lulas",JSON.stringify(m))}catch(e){}UI._luOk=1;if(mudouSv)lulaSobe(true);try{chipLula()}catch(e){}if(mudouLocal&&!document.querySelector("#app input:focus"))render()}
     else{UI._luOk=1;lulaSobe(true)}}catch(e){UI._luSync=null}}
 let _luT=null;function lulaSobe(ja){const t=meuTime(),pin=t&&pinGuardado(t);if(!t||!pin||!UI._lu)return;if(!UI._luOk&&!ja){try{lulaSync()}catch(e){}return}clearTimeout(_luT);_luT=setTimeout(async()=>{const w=UI._lu;w.time=t;
-  const ab=w.ap.filter(a=>a.st==="aberta");const maior=Math.max(0,...w.ap.filter(a=>a.st==="green").map(a=>a.ret-a.v));
-  try{await sbRpc("salvar_lulas",{p_team:t,p_pin:pin,p_saldo:Math.round(w.saldo),p_em_jogo:ab.reduce((x,a)=>x+a.v,0),p_green:w.ap.filter(a=>a.st==="green").length,p_red:w.ap.filter(a=>a.st==="red").length,p_aux:w.aux||0,p_maior:maior,p_dados:w});LU_RK.t=0;UI._luErr=0}catch(e){console.warn("lulas",e);UI._luErr=(UI._luErr||0)+1;if(UI._luErr<=5&&!/PIN errado|SEM_PIN/i.test(e.message||""))setTimeout(()=>lulaSobe(true),8000*UI._luErr);else if(/PIN errado|SEM_PIN/i.test(e.message||"")){pinSalvar(t,"");try{exigirLogin()}catch(x){}}}},ja?0:1500)}
+  const ab=w.ap.filter(a=>a.st==="aberta");const maior=Math.max(0,...w.ap.filter(a=>a.st==="green"||a.st==="cashout").map(a=>a.ret-a.v));
+  try{await sbRpc("salvar_lulas",{p_team:t,p_pin:pin,p_saldo:Math.round(w.saldo),p_em_jogo:ab.reduce((x,a)=>x+a.v,0),p_green:w.ap.filter(luGreen).length,p_red:w.ap.filter(luRed).length,p_aux:w.aux||0,p_maior:maior,p_dados:w});LU_RK.t=0;UI._luErr=0}catch(e){console.warn("lulas",e);UI._luErr=(UI._luErr||0)+1;if(UI._luErr<=5&&!/PIN errado|SEM_PIN/i.test(e.message||""))setTimeout(()=>lulaSobe(true),8000*UI._luErr);else if(/PIN errado|SEM_PIN/i.test(e.message||"")){pinSalvar(t,"");try{exigirLogin()}catch(x){}}}},ja?0:1500)}
 function odsRanking(){odsRkCarrega();const t=meuTime(),pin=t&&pinGuardado(t);
   const entrar=!t?`<div class="lula-av">Escolha o seu time (no topo, "Entrar") para aparecer no ranking.</div>`:!pin?`<div class="lula-av">Suas Lulas estão só neste aparelho. Entre com o PIN do ${esc(T(t)[0])} (o mesmo do Mercado) para aparecer no ranking e levar a carteira para qualquer celular.</div><div class="ods-acoes"><button type="button" class="lula-go" data-luentrar>Entrar no ranking</button></div>`:`<div class="lula-av ok">Carteira do ${esc(T(t)[0])} ligada ao ranking.</div>`;
   if(LU_RK.err)return `<div class="card ods-card"><div class="bloco-tit">🦑 RANKING DE LULAS</div>${entrar}<div class="lula-av ko">Ranking ainda desligado: falta criar a tabela de Lulas no banco do Mercado.</div><div class="ods-acoes"><button type="button" class="pil" data-lurk>Tentar de novo</button></div></div>`;
@@ -7083,8 +7104,8 @@ async function loginConfere(t,p){
   const meu=loc&&loc.ap&&(loc.time===t||!loc.time)?loc:null;
   let w=sv&&sv.ap&&sv.time===t&&(!meu||(sv.ts||0)>=(meu.ts||0)||!meu.ap.length)?Object.assign({},sv,{novo:[]}):(meu||carteiraNova());
   w.time=t;w.ap=w.ap||[];w.novo=w.novo||[];if(!w.ts)w.ts=Date.now();
-  const ab=w.ap.filter(a=>a.st==="aberta");const maior=Math.max(0,...w.ap.filter(a=>a.st==="green").map(a=>a.ret-a.v));
-  try{await sbRpc("salvar_lulas",{p_team:t,p_pin:p,p_saldo:Math.round(w.saldo),p_em_jogo:ab.reduce((x,a)=>x+a.v,0),p_green:w.ap.filter(a=>a.st==="green").length,p_red:w.ap.filter(a=>a.st==="red").length,p_aux:w.aux||0,p_maior:maior,p_dados:w})}
+  const ab=w.ap.filter(a=>a.st==="aberta");const maior=Math.max(0,...w.ap.filter(a=>a.st==="green"||a.st==="cashout").map(a=>a.ret-a.v));
+  try{await sbRpc("salvar_lulas",{p_team:t,p_pin:p,p_saldo:Math.round(w.saldo),p_em_jogo:ab.reduce((x,a)=>x+a.v,0),p_green:w.ap.filter(luGreen).length,p_red:w.ap.filter(luRed).length,p_aux:w.aux||0,p_maior:maior,p_dados:w})}
   catch(e){const m=e.message||"";if(/PIN errado|SEM_PIN/i.test(m))return {ok:false,m:/SEM_PIN/i.test(m)?"Esse time ainda não tem PIN.":"PIN errado. Tenta de novo."};return {ok:true}}
   return {ok:true,w};
 }
@@ -7192,5 +7213,81 @@ trocaNomes(document.body);
     document.getElementById("tbMais").innerHTML=mais.map(([k,n,ic])=>`<a href="#${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic||""}</svg>${n}</a>`).join("")}
   document.body.classList.add("tem-tabbar");pinta();addEventListener("hashchange",()=>{document.getElementById("tbMais").hidden=true;pinta()});
   document.addEventListener("click",e=>{const b=e.target.closest("#tbMaisBt");const m=document.getElementById("tbMais");if(b){m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden));return}if(!e.target.closest("#tbMais"))m.hidden=true})})();
+
+/* ---------- v22: CASH OUT ---------- */
+// cash out = aposta × (produto das odds originais) / (produto das odds atuais das pernas abertas) × (1 − margem)
+// perna já ganha: odd atual 1 · perna devolvida: fora da conta · perna perdida: sem cash out
+const CO={prev:{},dir:{},sig:null,t:0,oc:{},hs:{},tm:null};const CO_MARGEM=0.05,CO_RECALC=3000;
+function luGreen(a){return a.st==="green"||(a.st==="cashout"&&(a.ret||0)>a.v)}
+function luRed(a){return a.st==="red"||(a.st==="cashout"&&(a.ret||0)<a.v)}
+function coNum(o){const n=+o;return isFinite(n)&&n>=1.01?n:null}
+function coSemOddS(f){const sv=oddS;oddS=(k,p,pr)=>pr!=null?pr:odd(p);try{return f()}catch(e){return ""}finally{oddS=sv}}
+function coHtml(nome,f){const k=odsSig()+"|"+nome;if(CO.hs[k]==null){if(Object.keys(CO.hs).length>40)CO.hs={};CO.hs[k]=coSemOddS(f)||""}return CO.hs[k]}
+function coScan(h,it){const r=new RegExp('data-odsb="'+esc(it.k).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+'"[^>]*?data-o="([^"]+)"(?: data-spec="([^"]*)")?').exec(h);if(!r)return null;
+  if(it.s&&(r[2]||"")!==esc(JSON.stringify(it.s)))return null;return coNum(r[1])}
+function coOdd0(it){const d=DADOS,k=it.k;let m;if(/^red:/.test(k))return null;
+  if((m=/^p([pfd])(\d+)-(\d+)(?:-(\d+))?:(.+)$/.exec(k))){const tp=m[1],sp=+m[2];if(sp!==d.cur)return null;const p=d.P.find(q=>q.id===+m[3]);if(!p||!p.avx)return null;const g=(d.nba||{})[p.pro];if(!g||g.fim)return null;
+    const S=odsSimJ(p),V=S.V,N=S.N;const fr=f=>V.filter(f).length/N;const cu=S.cur||zero();
+    if(tp==="p"&&(+cu[+m[4]]||0)>+m[5].split(":")[1])return "D";
+    if(tp==="f"&&(+cu[+m[4]]||0)>+m[5].split("_")[1])return "D";
+    if(tp==="d"&&[0,1,2,3,4].filter(i=>(+cu[i]||0)>=10).length>=(/^dd/.test(m[5])?2:3))return "D";
+    if(tp==="p"){const j=+m[4];const [ou,lv]=m[5].split(":");const ln=+lv;const po=fr(o=>o[j]>ln);const o=precifica([po,1-po]);return o.susp?null:coNum(o[ou==="o"?0:1])}
+    if(tp==="f"){const j=+m[4];const row=ODS_ST.find(x=>x[0]===j);if(!row)return null;const [lo,hi]=m[5].split("_").map(Number);const fa=row[3];const i=fa.findIndex(r=>r[0]===lo&&r[1]===hi);if(i<0)return null;
+      const pf=fa.map(r=>fr(o=>o[j]>=r[0]&&o[j]<=r[1]));if(pf[i]<0.004||pf[i]>0.985)return null;const of=precifica(pf.map(x=>Math.max(x,1e-4)),1.18);return coNum(of[i])}
+    if(tp==="d"){const [q,sn]=m[5].split(":");const n10=o=>[0,1,2,3,4].filter(i=>o[i]>=10).length;const pp=fr(o=>n10(o)>=(q==="dd"?2:3));const o=precifica([pp,1-pp]);return o.susp?null:coNum(o[sn==="s"?0:1])}
+    return null}
+  if(/^dia\d/.test(k))return coNum(odsOddAgora(it));
+  if((m=/^(j|h|t|e|c)(\d+)-(\d+)-(\d+)/.exec(k))){if(+m[2]!==d.wk)return null;const a=+m[3],b=+m[4];
+    let h=coHtml("sem",()=>odsSemana())+coHtml("mm"+a+"-"+b,()=>maisMercados(a,b,simula(a,b)));
+    const mc=/^c\d+-\d+-\d+-(\d+):/.exec(k);if(mc)h+=coHtml("cat"+a+"-"+b+"-"+mc[1],()=>odsBloco(a,b,0,"cat:"+mc[1]).h);
+    return coScan(h,it)}
+  if((m=/^rod(\d+):/.exec(k))){if(+m[1]!==d.wk)return null;return coScan(coHtml("sem",()=>odsSemana())+coHtml("combo",()=>cfComboCard()),it)}
+  return coScan(coHtml("temp",()=>odsTemporada()),it)}
+function coOdd(it){const sig=odsSig(),ss=JSON.stringify(it.s||null);const c=CO.oc[it.k];if(c&&c.sig===sig&&c.ss===ss)return c.o;let o=null;try{o=coOdd0(it)}catch(e){o=null}CO.oc[it.k]={sig,ss,o};return o}
+function coAgenda(){clearTimeout(CO.tm);CO.tm=setTimeout(()=>{try{coRefresh()}catch(e){}},CO_RECALC+150)}
+function coCalc(a){if(!a||a.st!=="aberta"||!DADOS)return {susp:1,why:"decidida"};
+  const R=a.it.map(it=>{try{return odsAvalia(it)}catch(e){return null}});
+  if(R.includes("p")||R.every(x=>x==="g"||x==="v"))return {susp:1,why:"decidida"};
+  const sig=odsSig();if(CO.sig!==sig){if(CO.sig!=null){CO.t=Date.now();coAgenda()}CO.sig=sig}
+  if(Date.now()-CO.t<CO_RECALC)return {susp:1,why:"recalc"};
+  let num=1,den=1;for(let j=0;j<a.it.length;j++){const it=a.it[j];if(R[j]==="v")continue;num*=(+it.o||1);if(R[j]==="g")continue;const oa=coOdd(it);if(oa==="D")return {susp:1,why:"decidida"};if(oa==null)return {susp:1,why:"trava"};den*=oa}
+  if(!R.includes("v")&&+a.o)num=+a.o;
+  const val=Math.max(1,Math.round(a.v*num/den*(1-CO_MARGEM)));return {val,lucro:val-a.v}}
+function coLucro(l){return l>=0?`<small class="co-l pos">lucro +${fmtL(l)}</small>`:`<small class="co-l neg">prejuízo −${fmtL(-l)}</small>`}
+function coBox(a){const c=coCalc(a);const cf=UI.coConf&&UI.coConf.id===a.id?UI.coConf:null;
+  if(c.susp){if(cf)UI.coConf=null;return `<div class="co" data-coid="${esc(a.id)}"><span class="co-b off">🔒 cash out suspenso<small>${c.why==="recalc"?"recalculando a odd…":c.why==="decidida"?"aposta já decidida":"mercado travado"}</small></span></div>`}
+  const pv=CO.prev[a.id];if(pv!=null&&pv!==c.val)CO.dir[a.id]=c.val>pv?"up":"dn";CO.prev[a.id]=c.val;const dr=CO.dir[a.id];
+  const seta=dr==="up"?'<i class="co-up">▲</i>':dr==="dn"?'<i class="co-dn">▼</i>':"";
+  if(cf)return `<div class="co cf" data-coid="${esc(a.id)}"><span class="co-q">${cf.mudou?`<em>A odd mudou: era 🦑 ${fmtL(cf.ant)}.</em> `:""}Cash out por <b>🦑 ${fmtL(cf.val)}</b>? ${coLucro(cf.val-a.v)}</span><span class="co-ac"><button type="button" class="co-ok" data-cook="${esc(a.id)}">Confirmar</button><button type="button" class="co-no" data-cono="${esc(a.id)}">Cancelar</button></span></div>`;
+  return `<div class="co" data-coid="${esc(a.id)}"><button type="button" class="co-b" data-co="${esc(a.id)}">CASH OUT 🦑 <b>${fmtL(c.val)}</b>${seta}</button>${coLucro(c.lucro)}</div>`}
+function coRefresh(){const w=lulas();document.querySelectorAll("[data-coid]").forEach(el=>{const a=w.ap.find(q=>q.id===el.dataset.coid);if(a&&a.st==="aberta")el.outerHTML=coBox(a)})}
+function coExecuta(a,val){const w=lulas();a.st="cashout";a.ret=val;a.fim=Date.now();a.co={v:val,o:Math.round(val/a.v*100)/100};w.saldo+=val;UI.coConf=null;lulaSalva();
+  const l=val-a.v;try{mostrarAviso(`💰 Cash out feito: +${fmtL(val)} Lulas na carteira (${l>=0?"lucro +"+fmtL(l):"prejuízo −"+fmtL(-l)}). O Loydão agradece a covardia.`)}catch(e){}const y=scrollY;render();scrollTo(0,y)}
+document.addEventListener("click",e=>{const x=e.target.closest("[data-co],[data-cook],[data-cono]");if(!x)return;e.preventDefault();e.stopPropagation();
+  const id=x.dataset.co||x.dataset.cook||x.dataset.cono;if(x.dataset.cono!=null){UI.coConf=null;coRefresh();return}
+  const w=lulas();const a=w.ap.find(q=>q.id===id);if(!a||a.st!=="aberta"){UI.coConf=null;render();return}const c=coCalc(a);
+  if(x.dataset.co!=null){if(!c.susp)UI.coConf={id,val:c.val};coRefresh();return}
+  const cf=UI.coConf;if(!cf||cf.id!==id){coRefresh();return}
+  if(c.susp){UI.coConf=null;try{mostrarAviso("🔒 Cash out suspenso agora. Tenta de novo em instantes.")}catch(err){}coRefresh();return}
+  if(c.val!==cf.val){UI.coConf={id,val:c.val,ant:cf.val,mudou:1};coRefresh();return}
+  coExecuta(a,c.val)},true);
+/* onde a aposta aberta aparece: Início (Suas apostas abertas), Minhas apostas do confronto, cupom e Minhas apostas */
+{const _b=cfBetInfo;cfBetInfo=function(x){return _b.apply(this,arguments)+(x&&x.st==="aberta"?coBox(x):"")}}
+{const _c=odsCupom;odsCupom=function(){let h=_c.apply(this,arguments);try{const ab=lulas().ap.filter(a=>a.st==="aberta");let t=0,n=0;ab.forEach(a=>{const c=coCalc(a);if(!c.susp){t+=c.val;n++}});
+  if(n)h=h.replace(/· [\d.]+ em jogo · (pode ganhar <b>[^<]*<\/b>)/,`· cash out <b class="cp-co">🦑 ${fmtL(t)}</b> · $1`)}catch(e){}return h}}
+odsApostas=function(){const w=lulas();const ab=w.ap.filter(a=>a.st==="aberta"),fe=w.ap.filter(a=>a.st!=="aberta").slice(-30).reverse();
+  const ganho=w.ap.filter(a=>a.st==="green"||a.st==="cashout").reduce((x,a)=>x+(a.ret||0),0),perd=w.ap.filter(a=>a.st==="green"||a.st==="red"||a.st==="cashout").reduce((x,a)=>x+a.v,0);
+  const lucro=ganho-perd,g=w.ap.filter(luGreen).length,r=w.ap.filter(luRed).length,nco=w.ap.filter(a=>a.st==="cashout").length;
+  const rot={aberta:"ABERTA",green:"✅ GREEN",red:"❌ RED",devolvida:"↩️ DEVOLVIDA",cashout:""};
+  const card=a=>`<div class="ap2 ${a.st}"><div class="ap2-h">${a.st==="cashout"?`<span class="co-selo">💰 CASH OUT 🦑 ${fmtL(a.ret)}</span>`:`<span class="ap2-st">${rot[a.st]||a.st}</span>`}<small>${new Date(a.ts).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}${a.it.length>1?` · múltipla de ${a.it.length}`:""}</small><em>@${odsFmt(a.o)}</em></div>
+    ${a.it.map(it=>{const st=odsAvalia(it);return `<div class="ap2-it"><i>${a.st==="cashout"&&!st?"💰":apIcone(st)}</i><b>${esc(it.d)}</b>${a.it.length>1?`<span>${it.o}</span>`:""}</div>${a.st==="aberta"&&/^red:/.test(it.k)&&!st?`<small class="ap2-esp">aguardando o Loydão validar</small>`:""}${a.st==="aberta"?cfItInfo(it):""}`}).join("")}
+    ${a.st==="aberta"?coBox(a):""}
+    <div class="ap2-pe"><span>${fmtL(a.v)} 🦑 apostadas</span><span>${a.st==="cashout"?`cash out <b>${fmtL(a.ret)} 🦑</b> · <b class="${a.ret>=a.v?"pos":"neg"}">${a.ret>=a.v?"+":"−"}${fmtL(Math.abs(a.ret-a.v))}</b>`:`${a.st==="green"?"ganhou":a.st==="red"?"perdeu":a.st==="devolvida"?"voltou":"pode ganhar"} <b>${fmtL(a.st==="red"?a.v:a.st==="devolvida"?a.v:a.st==="green"?a.ret:a.v*a.o)} 🦑</b>`}</span></div></div>`;
+  const quebrado=w.saldo<10&&!ab.length;
+  return `<div class="lula-carteira"><span>Saldo <b>${fmtL(w.saldo)}</b></span><span>Em jogo <b>${fmtL(ab.reduce((x,a)=>x+a.v,0))}</b></span><span>Lucro <b class="${lucro>=0?"pos":"neg"}">${lucro>=0?"+":""}${fmtL(lucro)}</b></span><span>G×R <b>${g}×${r}</b></span>${nco?`<span>Cash out <b>${nco}</b></span>`:""}</div>
+   ${quebrado?`<div class="lula-av ko">Quebrou. O Loydão empresta ${LULA_AUX} Lulas (e conta pra todo mundo).</div><div class="ods-acoes"><button type="button" class="pil" data-luaux>Pedir auxílio (+${LULA_AUX})</button></div>`:""}
+   <div class="ob-sep">ABERTAS · ${ab.length}</div>${ab.length?ab.map(card).join(""):`<div class="cf-vz">Nenhuma aposta aberta. A casa está com saudade.</div>`}
+   ${fe.length?`<button type="button" class="ob-sep ap2-tg" data-ap2liq>LIQUIDADAS · ${fe.length} ${UI.apLiq?"▴":"▾"}</button>${UI.apLiq?fe.map(card).join(""):""}`:""}`};
+
 </script>
 <div style="position:fixed;left:6px;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:99999;background:#d4121c;color:#fff;font:700 10px/1 sans-serif;padding:3px 6px;border-radius:4px;opacity:.85;pointer-events:none">BETA</div></body></html>
