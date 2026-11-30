@@ -2914,6 +2914,9 @@ span.bn-ft.ini{display:grid;place-items:center;width:96px;height:96px;margin-bot
 
 .bn-fr{font:italic 700 11.5px/1.15 Georgia,serif;color:#ffe9a8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bn-t{gap:1px!important;padding-top:8px!important;padding-bottom:6px!important}.bn-n{font-size:20px!important}.bn-l{font-size:16.5px!important}
+
+.bn-ss{display:flex;gap:5px;flex-wrap:wrap}.bn-ss .bn-s+.bn-s{background:#000;color:#ffd400;border-color:#ffd400;transform:rotate(1.5deg)}
+.bn-t small.bn-sub{white-space:normal!important;font-size:10px!important;line-height:1.22!important;display:-webkit-box;-webkit-line-clamp:3;padding-right:14px;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head><body>
 </style>
@@ -2948,7 +2951,7 @@ span.bn-ft.ini{display:grid;place-items:center;width:96px;height:96px;margin-bot
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261130051500";
+const VERSAO_PAINEL="20261130053000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -3991,6 +3994,9 @@ function bnFeitos(v){const F=[];const fg=v[8]?v[7]/v[8]:0;
   if(v[8]>=10&&fg>=0.6)add(fg*12,`${v[7]}/${v[8]} FG`,"MÃO CALIBRADA",`acertou ${v[7]} de ${v[8]} arremessos`);
   return F.sort((a,b)=>b.sc-a.sc)}
 const bnValor=v=>valorJogo(v)+1.5*((bnFeitos(v)[0]||{}).sc||0);
+function bnSelos(v,k){const n10=[0,1,2,3,4].filter(i=>v[i]>=10).length;const F=bnFeitos(v);const L=[];
+  if(F.length&&F[0].sc>=9)L.push(F[0].selo);if(n10>=3)L.push("TRIPLO-DUPLO");else if(n10>=2)L.push("DUPLO-DUPLO");
+  if(!L.length)L.push(k===0?"MVP DO DIA":F.length?F[0].selo:"DESTAQUE");else if(k===0&&L.length<2)L.push("MVP DO DIA");return L.slice(0,2)}
 function bnSelo(v,k){const n10=[0,1,2,3,4].filter(i=>v[i]>=10).length;if(n10>=3)return "TRIPLO-DUPLO";const F=bnFeitos(v);if(F.length&&F[0].sc>=9)return F[0].selo;if(k===0)return "MVP DO DIA";if(n10>=2)return "DUPLO-DUPLO";return F.length?F[0].selo:"DESTAQUE"}
 function bnLinha(v){const F=bnFeitos(v).filter(f=>f.lab);const L=[`${v[0]} PTS`];F.forEach(f=>{if(L.length<4&&!L.includes(f.lab))L.push(f.lab)});
   [[1,"REB"],[2,"AST"],[4,"BLK"],[3,"STL"],[5,"3PM"]].sort((a,b)=>v[b[0]]*(b[0]>=3&&b[0]<=4?3:1)-v[a[0]]*(a[0]>=3&&a[0]<=4?3:1)).forEach(([i,n])=>{const t=`${v[i]} ${n}`;if(L.length<3&&v[i]>0&&!L.includes(t))L.push(t)});return L.join(" · ")}
@@ -4001,7 +4007,7 @@ function cfBanner(){const d=DADOS;let sp=d.cur;const tem=s=>d.P.some(p=>p.dl&&p.
   const L=d.P.filter(p=>p.dl&&p.dl[sp]).map(p=>({p,v:p.dl[sp]})).sort((a,b)=>bnValor(b.v)-bnValor(a.v)).slice(0,7);if(!L.length)return "";
   const G=sp===d.cur?(d.nba||{}):{};
   const cards=L.map(({p,v},k)=>{const X=T(p.t);const st=bnLinha(v);const g=G[p.pro];
-    return `<div class="bn-c" data-pj="${p.id}"><div class="bn-f">${face(p.id,p.n,"bn-ft")}</div><div class="bn-t"><span class="bn-s">${bnSelo(v,k)}</span><b class="bn-n">${esc(p.n)}</b><span class="bn-tm"><img src="img/l/${X[1]}.webp" alt="">${esc(p.t===11?"Luiz":X[0])}${v[11]>=12?" · no banco":""}</span><span class="bn-l">${st}</span><small>${v[7]}/${v[8]} FG · ${v[9]}/${v[10]} FT${v[12]?` · ${v[12]} min`:""}${g?" · "+(g.live?"● "+esc(g.st):g.fim?"final":esc(g.st)):""}</small><em class="bn-fr">“${esc(bnFrase(p,v))}”</em></div><i class="bn-k">${k+1}</i></div>`}).join("");
+    return `<div class="bn-c" data-pj="${p.id}"><div class="bn-f">${face(p.id,p.n,"bn-ft")}</div><div class="bn-t"><span class="bn-ss">${bnSelos(v,k).map(x=>`<span class="bn-s">${x}</span>`).join("")}</span><b class="bn-n">${esc(p.n)}</b><span class="bn-tm"><img src="img/l/${X[1]}.webp" alt="">${esc(p.t===11?"Luiz":X[0])}${v[11]>=12?" · no banco":""}</span><span class="bn-l">${st}</span><small class="bn-sub">${v[7]}/${v[8]} FG · ${v[9]}/${v[10]} FT · ${v[5]} 3PM · ${v[1]} REB · ${v[2]} AST · ${v[3]} STL · ${v[4]} BLK · ${v[6]} TO${v[12]?` · ${v[12]} min`:""}${g?" · "+(g.live?"● "+esc(g.st):g.fim?"final":esc(g.st)):""}</small></div><i class="bn-k">${k+1}</i></div>`}).join("");
   return `<div class="hn-h"><span class="hn-tag">OS CARAS DO DIA · ${sp===d.cur?"HOJE":esc(spRot(sp).toUpperCase())}</span></div><div class="bn" id="hnBan"><div class="bn-rolo">${cards}</div><div class="bn-dots">${L.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div></div>`}
 (function(){let pausa=0;setInterval(()=>{const b=document.querySelector("#hnBan .bn-rolo");if(!b||document.hidden||Date.now()<pausa||document.getElementById("popFicha"))return;const w=b.clientWidth;const n=b.children.length;if(!w||n<2)return;const i=Math.round(b.scrollLeft/w);b.scrollTo({left:((i+1)%n)*w,behavior:"smooth"})},4000);
   ["touchstart","pointerdown","wheel"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest("#hnBan"))pausa=Date.now()+9000},{passive:true}));
