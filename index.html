@@ -2825,6 +2825,10 @@ span.cf-ft.ini{display:grid;place-items:center;font:400 20px Anton,Impact,sans-s
 .cf-big .cf-oh{background-color:#000;color:#ffd400}
 .cf-tri .ods-b small{max-width:100%}
 @media (max-width:899px){body.tem-tabbar #fabLive{display:none!important}}
+
+.cf-sem2{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:2px 2px 4px;font:400 13px/1.1 Anton,Impact,sans-serif;letter-spacing:.05em;color:#ffd400;text-shadow:1px 1px 0 #000}
+.cf-sem2 span{background:#000;padding:4px 8px 3px;border:1.5px solid #ffd400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cf-sem2 .hn-lk{flex:none;font-size:12px}
 </style>
 </head><body>
 </style>
@@ -2859,7 +2863,7 @@ span.cf-ft.ini{display:grid;place-items:center;font:400 20px Anton,Impact,sans-s
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261130021500";
+const VERSAO_PAINEL="20261130030000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -3732,7 +3736,7 @@ function vJogo(i){
   }else if(sub==="jogadores"){
     // ordem: hoje, total da semana, dias passados do mais recente pro mais antigo, depois os futuros
     // igual ao app da ESPN: seta pra trás, a data no meio, seta pra frente; ACUMULADO = semana toda
-    const acum=dsel==="sem";const dn=acum?d.cur:dsel;const ant=dn-1>=d.s0?dn-1:null,prox=dn+1<=d.s1?dn+1:null;
+    const acum=dsel==="sem";const dn=acum?d.cur:dsel;const ant=dn-1>=d.s0?dn-1:null,limD=Math.max(d.s1,d.cur+1,...Object.keys(d.ag||{}).map(Number)),prox=dn+1<=limD?dn+1:null;
     const rot=acum?`SEMANA ${d.wk}`:(dn===d.cur?"HOJE · ":dn===d.cur-1?"ONTEM · ":dn===d.cur+1?"AMANHÃ · ":"")+spRot(dn).toUpperCase();
     const pd=acum?null:placarDia(a,b,dn);
     h+=`<div class="dnav"><button type="button" class="dn-b" ${ant==null||acum?"disabled":`data-dia="${ant}"`} aria-label="dia anterior">‹</button><div class="dn-mid"><b>${esc(rot)}</b><small>${acum?"soma de todos os dias":pd?`placar do dia ${pd.w}-${pd.l}${pd.t?"-"+pd.t:""}`:dn>d.cur?"projeção · média de quem joga":"sem jogos"}</small></div><button type="button" class="dn-b" ${prox==null||acum?"disabled":`data-dia="${prox}"`} aria-label="próximo dia">›</button><button type="button" class="dn-ac" data-dia="${acum?(d.cur>=d.s0&&d.cur<=d.s1?d.cur:d.s1):"sem"}" aria-pressed="${acum}">ACUMULADO</button></div>${cfJogadores(a,b,i,dsel)}`;
@@ -3771,7 +3775,10 @@ function cfGrupos(t,sp,aoVivo){const d=DADOS;const G=(sp===d.cur&&d.nba)||{};con
       else nao.push({p,fora:1,slot,mot:slot===13?"no IR":"sem jogo hoje"});return}
     if(sp<d.cur){if(v)joga.push({p,v,slot,min,val:valorJogo(v),ord:slot>=12?3:0});else if(!p.fora)nao.push({p,fora:1,slot,mot:"não jogou"});return}
     if(p.fora)return;
-    if((p.gd||[]).includes(sp)&&slot!==13)joga.push({p,v:p.av?p.av.slice(0,11):null,media:1,slot,ord:slot>=12?3:0,val:p.av?valorJogo(p.av):-1e5,esp:"sem média"});
+    const ag=d.ag&&d.ag[sp];const gj=ag?ag[p.pro]:null;const temJ=ag?!!gj:(p.gd||[]).includes(sp);
+    const sub=gj?`${gj[2]?"vs ":"@"}${NBA[gj[0]]||""} · ${gj[1]?new Date(gj[1]).toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"}):""}`:"";
+    if(temJ&&slot!==13&&p.inj==="OUT"){nao.push({p,fora:1,slot,mot:"fora (lesão)"+(sub?" · "+sub:"")});return}
+    if(temJ&&slot!==13)joga.push({p,v:p.av?p.av.slice(0,11):null,media:1,slot,sub,ord:slot>=12?3:0,val:p.av?valorJogo(p.av):-1e5,esp:"sem média"});
     else nao.push({p,fora:1,slot,mot:slot===13?"no IR":"sem jogo"})});
   const so=(a,b)=>(a.ord||0)-(b.ord||0)||b.val-a.val;joga.sort(so);ja.sort(so);return {joga,ja,nao}}
 function cfSecao(tit,arr){return arr.length?`<div class="cf-sec"><span>${tit}</span><em>${arr.length}</em></div>${arr.map(cfCard).join("")}`:""}
@@ -3786,8 +3793,15 @@ function cfPlacar(a,b){const d=DADOS;const A=T(a),B=T(b);const sc=placar(EST.tot
   const hj=d.cur>=d.s0&&d.cur<=d.s1?placarDia(a,b,d.cur):null;
   return `<div class="cf-pl"><div class="cf-plt"><span class="cf-pt"><img src="img/l/${A[1]}.webp" alt=""><b>${nm(A)}</b></span><span class="cf-pc"><span class="cf-pp"><i class="${sc.w>sc.l?"v":""}">${sc.w}</i><em>–</em><i class="${sc.l>sc.w?"v":""}">${sc.l}</i>${sc.t?`<u>-${sc.t}</u>`:""}</span><small>${hj?`hoje ${hj.w}-${hj.l}${hj.t?"-"+hj.t:""}`:`faltam ${EST.jr[a]}x${EST.jr[b]}`}</small></span><span class="cf-pt d"><b>${nm(B)}</b><img src="img/l/${B[1]}.webp" alt=""></span></div>
   <button type="button" class="cf-cats" data-cfcat aria-label="ver o placar por categoria">${CATS.map((c,j)=>`<span class="${sc.r[j]>0?"a":sc.r[j]<0?"b":""}">${c.k}</span>`).join("")}</button></div>`}
-function cfJogadores(a,b,i,dsel){UI.cfTime=UI.cfTime||{};const meu=meuTime();let ts=UI.cfTime[i];if(ts!==a&&ts!==b)ts=[a,b].includes(meu)?meu:a;
-  return cfTimes(a,b,ts,"data-cftm",dsel)+`<div class="cf-lista">${cfLista(ts,dsel,false)}</div><button type="button" class="cf-mais" data-cftab>${UI.cfTab?"esconder a tabela completa ▴":"ver a tabela completa (os dois times) ▾"}</button>${UI.cfTab?listaJuntos(a,b,dsel):""}`}
+function cfJogadores(a,b,i,dsel){const d=DADOS;UI.cfTime=UI.cfTime||{};const meu=meuTime();let ts=UI.cfTime[i];let topo="",tt="";
+  if(dsel!=="sem"&&dsel>d.s1){ // semana seguinte: o confronto novo de cada um (se a ESPN já tiver)
+    const wk2=d.wk+1;const par=t=>{const f=(d.fut||[]).find(x=>x[0]===wk2&&(x[1]===t||x[2]===t));return f?(f[1]===t?f[2]:f[1]):0};
+    const oa=par(a),ob=par(b);const ok=[a,b,oa,ob].filter(Boolean);if(!ok.includes(ts))ts=[a,b].includes(meu)?meu:a;
+    const base=[a,b].includes(ts)?ts:(ts===oa?a:b),opp=base===a?oa:ob,outro=base===a?b:a;const nm=t=>esc(t===11?"Luiz":T(t)[0]);
+    topo=`<div class="cf-sem2"><span>SEMANA ${wk2} · ${opp?`${nm(base)} x ${nm(opp)}`:`${nm(base)} · confronto ainda não definido`}</span><button type="button" class="hn-lk" data-cftm="${outro}">jogo do ${nm(outro)} ›</button></div>`;
+    tt=opp?cfTimes(base,opp,ts,"data-cftm",dsel):cfTimes(a,b,ts,"data-cftm",dsel)}
+  else{if(ts!==a&&ts!==b)ts=[a,b].includes(meu)?meu:a;tt=cfTimes(a,b,ts,"data-cftm",dsel)}
+  return topo+tt+`<div class="cf-lista">${cfLista(ts,dsel,false)}</div><button type="button" class="cf-mais" data-cftab>${UI.cfTab?"esconder a tabela completa ▴":"ver a tabela completa (os dois times) ▾"}</button>${UI.cfTab?listaJuntos(a,b,dsel):""}`}
 function cfApostas(a,b){const w=lulas();const ab=w.ap.filter(x=>x.st==="aberta").slice().reverse();const re=a?new RegExp("^(j|dia)\\d+-("+a+"-"+b+"|"+b+"-"+a+"):"):null;
   return `<div class="cf-h"><span class="hn-tag">MINHAS APOSTAS · ${ab.length} aberta${ab.length===1?"":"s"}</span><button type="button" class="hn-lk" data-cfbets>todas ›</button></div>`+(ab.length?ab.map(x=>{const t=(x.it||[]).map(it=>it.d).filter(Boolean).join(" + ")||"Aposta";const deste=re&&(x.it||[]).some(it=>re.test(it.k||""));
     return `<div class="hn-bet cf-bet${deste?" cf-deste":""}"><span class="hn-bt"><b>${esc(t)}</b><em class="hn-tk">@${(+x.o||0).toFixed(2)}</em></span><small>${deste?"<b>ESTE CONFRONTO</b> · ":""}${fmtL(x.v)} 🦑 em jogo · retorno ${fmtL(x.v*(+x.o||0))} 🦑</small></div>`}).join(""):`<div class="cf-vz">Nenhuma aposta aberta. Saldo: 🦑 ${fmtL(w.saldo)}. A casa está com saudade.</div>`)}
@@ -6021,7 +6035,8 @@ async function coletarAoVivo(){
   const agenda=q=>{let n=0;q.gd=[];for(let sp=cur;sp<=s1;sp++){const g=games[q.pro]&&games[q.pro][sp];if(g&&g.length){q.gd.push(sp);if(!(sp===cur&&q.dl&&q.dl[cur]))n++}}q.gl=n;const g=games[q.pro]&&games[q.pro][cur];q.hoje=g&&g.length?1:0;if(q.fora){q.gl=0;q.hoje=0}};
   Object.values(P).forEach(agenda);fa.forEach(agenda);
   const hist=sb.schedule.filter(m=>m.matchupPeriodId<wk&&((m.winner&&m.winner!=="UNDECIDED")||m.matchupPeriodId===wk-1)).map(m=>{const c=x=>[0,6,3,2,1,17,19,20,11].map(id=>{const s=x.cumulativeScore&&x.cumulativeScore.scoreByStat&&x.cumulativeScore.scoreByStat[id];return s?+(+s.score).toFixed(4):0});return [m.matchupPeriodId,m.home.teamId,m.away.teamId,[m.home.cumulativeScore.wins,m.home.cumulativeScore.losses,m.home.cumulativeScore.ties],(m.winner==="HOME"||(m.winner==="UNDECIDED"&&m.home.cumulativeScore.wins>m.home.cumulativeScore.losses))?m.home.teamId:(m.winner==="AWAY"||(m.winner==="UNDECIDED"&&m.home.cumulativeScore.wins<m.home.cumulativeScore.losses))?m.away.teamId:0,c(m.home),c(m.away)]});
-  return {v:9,gerado:Date.now(),cur,last,wk,s0,s1,teams,mt,fut,gw,D,hist,nba,tx,P:Object.values(P),fa};
+  const ag={};try{for(let sp=cur;sp<=cur+8;sp++){const o={};sch.settings.proTeams.forEach(pt=>{const g=(pt.proGamesByScoringPeriod||{})[sp];if(g&&g.length){const x=g[0];const em=x.homeProTeamId===pt.id;o[pt.id]=[em?x.awayProTeamId:x.homeProTeamId,x.date||0,em?1:0]}});if(Object.keys(o).length)ag[sp]=o}}catch(e){}
+  return {v:9,gerado:Date.now(),cur,last,wk,s0,s1,teams,mt,fut,gw,D,hist,nba,tx,P:Object.values(P),fa,ag};
 }
 function janelaDeJogos(){
   if(!AO.sch)return null;const sp=spHoje();let ini=Infinity,fim=0;
@@ -6183,7 +6198,7 @@ $("#btnAtualiza").onclick=async()=>{const b=$("#btnAtualiza");b.disabled=true;b.
   let nova=false;try{const t=await fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/VERSAO_PAINEL="([^"]+)"/);if(m&&m[1]!==VERSAO_PAINEL){nova=true;try{localStorage.removeItem("painel.cache")}catch(e){}
     try{if(window.caches)for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.replace(location.pathname+"?b="+m[1]+location.hash);return}}catch(e){}
   try{await atualizarAoVivo()}finally{b.disabled=false;b.innerHTML="&#x21bb; Atualizar"}};
-setInterval(()=>{if(!document.hidden)checarVersao()},5*60*1000);
+setInterval(()=>{if(!document.hidden)checarVersao()},5*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checarVersao()});addEventListener("pageshow",()=>checarVersao());setTimeout(checarVersao,1500);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checarVersao()});
 function tourAuto(){let visto=null;try{visto=localStorage.getItem("painel.tour")}catch(e){}if(!visto){const espera=setInterval(()=>{if(DADOS&&document.querySelector(".jogo")){clearInterval(espera);tourInicio()}},800);setTimeout(()=>clearInterval(espera),30000)}}
 (function(){const espera=setInterval(()=>{if(DADOS&&document.querySelector(".grade")){clearInterval(espera);if(precisaEscolher())escolherTime();else tourAuto()}},500);setTimeout(()=>clearInterval(espera),30000)})();
@@ -6366,7 +6381,7 @@ function aplicaPosLive(b){const p=livePos();b.style.translate=p?`${p.x}px ${p.y}
 function pintaLive(b,jg){const mn=liveMin();b.classList.toggle("bola",mn);b.setAttribute("aria-label",mn?`Ao vivo: ${jg.live} jogos. Toque pra abrir`:"Ao vivo");
   b.innerHTML=mn?`<i></i><b>${jg.live}</b>`:`<i></i>AO VIVO <small>${jg.live} jogo${jg.live>1?"s":""}</small><span class="fl-min" data-flmin title="minimizar" aria-label="minimizar">–</span>`;aplicaPosLive(b)}
 function montarLive(r){const dk=doca();let b=document.getElementById("fabLive");const jg=typeof jogosAoVivo==="function"?jogosAoVivo():{live:0};
-  if(!jg.live||r==="aovivo"){if(b)b.remove();return}
+  if(b)b.remove();return; // botão flutuante AO VIVO aposentado (pedido do Lucas, 29/11)
   if(!b){b=document.createElement("a");b.id="fabLive";b.className="fab-live";b.href="#aovivo";dk.appendChild(b);
     let x0=0,y0=0,p0=null,arr=false,id=null;
     const mv=e=>{if(id!==e.pointerId||!p0)return;const dx=e.clientX-x0,dy=e.clientY-y0;if(!arr&&Math.hypot(dx,dy)<8)return;arr=true;b.classList.add("arrastando");b.style.translate=`${p0.x+dx}px ${p0.y+dy}px`;e.preventDefault()};
