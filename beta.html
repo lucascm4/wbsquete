@@ -2941,11 +2941,11 @@ span.bn-ft.ini{display:grid;place-items:center;width:96px;height:96px;margin-bot
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261130043000";
+const VERSAO_PAINEL="20261130045000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
-const TIMES={1:["Tubas","tubas","Arthur","TUB","#6d7a12"],2:["Baianas","baianas","Leozão","BAI","#5a2d82"],3:["Panam Bay","panambay","Cantaux","PAN","#8c1020"],4:["Seridó","serido","Barreto","SER","#8a5a12"],5:["Icers","icers","Guigi","ICE","#2f5d78"],6:["Necks","necks","Deco","NEC","#2b2b2b"],7:["Judazz","judazz","Michel","JUD","#6b2737"],8:["Verdes","verdes","Gusta","VER","#135e36"],9:["Osasco","osasco","Osasco","OSA","#6b4f2a"],10:["Iguana","iguana","Lucas","IGU","#b01030"],11:["Diabo","diabo","Della","DIA","#2f6f9a"],12:["Pompeia","pompeia","Pedro","POM","#1a6fae"]};
+const TIMES={1:["Tubas","tubas","Arthur","TUB","#6d7a12"],2:["Baianas","baianas","Leozão","BAI","#5a2d82"],3:["Panam Bay","panambay","Cantaux","PAN","#8c1020"],4:["Seridó","serido","Barreto","SER","#8a5a12"],5:["Icers","icers","Guigi","ICE","#2f5d78"],6:["Necks","necks","Deco","NEC","#2b2b2b"],7:["Judazz","judazz","Michel","JUD","#6b2737"],8:["Verdes","verdes","Gusta","VER","#135e36"],9:["Osasco","osasco","Osasco","OSA","#6b4f2a"],10:["Iguana","iguana","Lucas","IGU","#b01030"],11:["Diabo","diabo","Della","LUZ","#2f6f9a"],12:["Pompeia","pompeia","Pedro","POM","#1a6fae"]};
 const SLUG={},IDN={};Object.entries(TIMES).forEach(([id,t])=>{SLUG[t[0]]=t[1];IDN[t[0]]=+id});
 const NBA={1:"ATL",2:"BOS",3:"NOP",4:"CHI",5:"CLE",6:"DAL",7:"DEN",8:"DET",9:"GSW",10:"HOU",11:"IND",12:"LAC",13:"LAL",14:"MIA",15:"MIL",16:"MIN",17:"BKN",18:"NYK",19:"ORL",20:"PHI",21:"PHX",22:"POR",23:"SAC",24:"SAS",25:"OKC",26:"UTA",27:"WAS",28:"TOR",29:"MEM",30:"CHA"};
 const POS={1:"PG",2:"SG",3:"SF",4:"PF",5:"C"};
@@ -3513,11 +3513,12 @@ function homeNova(ordem,meu,d,dia,mais){
   const fim=dia>7;
   const mini=ordem.map(({m,i,sc})=>{const A=T(m[0]),B=T(m[1]);const dec=fim;
     return `<button type="button" class="hn-j ${meu&&m.includes(meu)?"eu":""}" data-ir="jogo-${i}"><span class="hn-t"><img src="img/l/${A[1]}.webp" alt=""><em>${nome(A)}</em><b class="${sc.w>sc.l?"v":""}">${sc.w}</b></span><span class="hn-t"><img src="img/l/${B[1]}.webp" alt=""><em>${nome(B)}</em><b class="${sc.l>sc.w?"v":""}">${sc.l}</b></span><small>${dec?"FINAL":"AO VIVO"}</small></button>`}).join("");
-  let h=`<section class="hn"><div class="hn-h"><span class="hn-tag">Semana ${d.wk} · dia ${Math.min(dia,7)} de 7</span><button type="button" class="hn-lk" data-hntudo>${UI.hnTudo?"esconder ‹":"ver tudo ›"}</button></div><div class="hn-rolo">${mini}</div>`;try{h+=cfBanner()}catch(e){console.error(e)}
+  let h=`<section class="hn"><div class="hn-h"><span class="hn-tag">Semana ${d.wk} · dia ${Math.min(dia,7)} de 7</span><button type="button" class="hn-lk" data-hntudo>${UI.hnTudo?"esconder ‹":"ver tudo ›"}</button></div><div class="hn-rolo">${mini}</div>`;
   const mo=meu&&ordem.find(o=>o.m.includes(meu));
   if(mo){const eu=mo.m[0]===meu;const A=T(meu),B=T(eu?mo.m[1]:mo.m[0]);const w=eu?mo.sc.w:mo.sc.l,l=eu?mo.sc.l:mo.sc.w;
     const r=(mo.sc.r||[]).map(x=>eu?x:-x);
     h+=`<div class="hn-h"><span class="hn-tag">Seu confronto</span></div><button type="button" class="hn-meu" data-ir="jogo-${mo.i}"><img src="img/l/${A[1]}.webp" alt=""><span class="hn-pl"><b>${w} – ${l}</b><small>${nome(A)} x ${nome(B)}</small></span><img src="img/l/${B[1]}.webp" alt=""><span class="hn-bar">${CATS.map((c,j)=>`<i class="${r[j]>0?"v":r[j]<0?"p":""}" title="${esc(c.k)}"></i>`).join("")}</span></button>`}
+  try{h+=cfBanner()}catch(e){console.error(e)}
   let ab=[];try{ab=((lulas()||{}).ap||[]).filter(x=>x.st==="aberta").slice(-3).reverse()}catch(e){}
   if(ab.length){h+=`<div class="hn-h"><span class="hn-tag">Suas apostas abertas</span><button type="button" class="hn-lk" data-hnbets>Minhas apostas ›</button></div>`+ab.map(x=>{const t=(x.it||[]).map(i=>i.d).filter(Boolean).join(" + ")||"Aposta";return `<div class="hn-bet"><span class="hn-bt"><b>${esc(t)}</b><em class="hn-tk">@${(+x.o||0).toFixed(2)}</em></span><small>${Math.round(x.v)} 🦑 em jogo · retorno ${Math.round(x.v*(+x.o||0))} 🦑</small>${cfBetInfo(x)}</div>`}).join("")}
   try{h+=cfRoloHome(ordem,mais)}catch(e){console.error(e)}
@@ -5329,7 +5330,7 @@ function odsHoje(){const d=DADOS;const G=d.nba||{};const sp=d.cur;
   const filtro=`<div class="ods-escolhe"><select id="odsTimeJ" class="sel" aria-label="Time"><option value="0">Todos os times (os 15 melhores)</option>${d.teams.map(t=>`<option value="${t.id}" ${t.id===ft?"selected":""}>${esc(T(t.id)[0])}</option>`).join("")}</select></div>`;
   const mais=!ft&&!UI.odsTodosJ&&total>15?`<button type="button" class="ods-mais" data-odstodosj>ver os ${total} que jogam hoje →</button>`:"";
   return `<div class="ods-grade">
-   <div class="card ods-card"><div class="bloco-tit">📅 QUEM GANHA O DIA <small>só as categorias de hoje</small></div>${cards}<p class="mk-nota">O número pequeno é quantos titulares cada um tem hoje. Conta só o dia, como se o confronto fosse um dia só. Não fecha com jogo rolando: a odd muda ao vivo com o que cada um já fez e o que ainda falta. Liquida no dia seguinte.</p></div>
+   <div class="card ods-card"><div class="bloco-tit">📅 QUEM GANHA O DIA <small>só as categorias de hoje</small></div>${cards}</div>
    <div class="card ods-card"><div class="bloco-tit">🎯 JOGADOR DO DIA <small>toque no jogador · vale até o jogo acabar</small></div>${filtro}${props||'<div class="vazio">Ninguém desse filtro joga mais hoje. Volta amanhã.</div>'}${mais}<p class="mk-nota">Pontos, rebotes, assistências, bolas de 3, roubos, tocos e turnovers (mais/menos e faixa exata), duplo-duplo e triplo-duplo. Linha e chance saem de 2.000 simulações do jogo de cada um (média da temporada + variância medida nos boxes da liga). Faixa exata paga mais e tem margem maior, como placar exato. Com jogo rolando, a linha e a odd partem do que ele já fez e simulam só o que falta. Vale o jogo da NBA, mesmo se ele estiver no banco do fantasy. Não entrou em quadra: aposta devolvida.</p></div></div>`}
 
 /* ---------- RANKING DE LULAS (Supabase: tabela lulas, função salvar_lulas) ---------- */
