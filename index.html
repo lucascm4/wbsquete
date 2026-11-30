@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="WBSQUETE">
-<title>Painel WBSQUETE</title>
+<meta name="apple-mobile-web-app-title" content="BETLOYDE">
+<title>BETLOYDE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo+Narrow:wght@500;600;700&display=swap">
 <style>
@@ -3079,20 +3079,114 @@ html.rolou .topo img.belt{height:auto}
 .cp-vz{cursor:default;justify-content:center;color:#cfc6b0}
 .od-pad.alto{height:150px}
 body:has(#cupomG) main{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))!important}
+
+/* v20: telas secundárias no padrão novo */
+.hd-marca{font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:.03em;color:#ffd400;-webkit-text-stroke:1.2px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #000;margin:0 6px 0 6px;white-space:nowrap;cursor:pointer;user-select:none}
+.btn-atualiza .at-tx{margin-left:4px}
+@keyframes gira{to{transform:rotate(360deg)}}
+.btn-atualiza.gira .at-ic{display:inline-block;animation:gira .8s linear infinite}
+@media (max-width:899px){
+ body.tem-tabbar .topo img.belt{margin-right:0!important}
+ body.tem-tabbar .hd-marca{margin-right:0}
+ body.fora-inicio.tem-tabbar .hd-marca{font-size:19px;margin-left:4px}
+ body.tem-tabbar #btnAtualiza{display:grid!important;place-items:center;width:34px;height:34px;padding:0!important;margin-left:6px;border-radius:8px;background:#ffd400!important;color:#000!important;border:2px solid #000!important;box-shadow:2px 2px 0 #000;font:900 19px/1 system-ui,sans-serif!important;flex:none}
+ body.tem-tabbar #btnAtualiza .at-tx{display:none}
+ body.tem-tabbar #btnEu img{width:34px!important;height:34px!important}
+ body.tem-tabbar #btnLula{margin-left:6px!important}
+}
+@media (max-width:370px){.hd-marca{font-size:17px!important}}
+/* cartões creme nas abas da BETLOYDE */
+#app .od-chips~.ods-card,#app .od-chips~.ods-grade .ods-card{background:#fbf6e8;color:#111;border:2.5px solid #000;border-radius:10px;box-shadow:inset 0 0 0 2px #d6b260,3px 3px 0 #000;margin:0 0 10px;overflow:hidden}
+#app .od-chips~.ods-card .bloco-tit,#app .od-chips~.ods-grade .ods-card .bloco-tit{background:transparent;color:#111;font:400 15px/1.1 Anton,Impact,sans-serif;letter-spacing:.03em;padding:8px 10px 6px;border-bottom:1.5px solid #e2d3a8;align-items:center}
+#app .od-chips~.ods-card .bloco-tit,#app .od-chips~.ods-grade .ods-card .bloco-tit{flex-wrap:wrap;justify-content:flex-start;gap:2px 6px}
+#app .od-chips~.ods-card .bloco-tit small,#app .od-chips~.ods-grade .ods-card .bloco-tit small{color:#6b5e45!important;opacity:1;font:700 10.5px system-ui,sans-serif!important;flex:0 1 auto!important}
+#app .od-chips~* .ods-row,#app .od-chips~.ods-card .ods-row{border-bottom:1px solid #eadfc0;padding:6px 8px}
+#app .od-chips~* .ods-tm b,#app .od-chips~.ods-card .ods-tm b{color:#111}
+#app .od-chips~* .ods-tm small,#app .od-chips~.ods-card .ods-tm small,#app .od-chips~* .ods-sec,#app .od-chips~.ods-card .ods-sec{color:#6b5e45}
+#app .od-chips~* .ods-q,#app .od-chips~.ods-card .ods-q{color:#111;font-weight:700}
+#app .od-chips~* .ods-ln{color:#111}
+#app .od-chips~* .ods-duelo,#app .od-chips~* .ods-dn{color:#111;border-color:#eadfc0}
+#app .od-chips~* .ods-escolhe select,#app .od-chips~* .ods-escolhe .sel{height:30px;background:#ffd400;color:#000;border:2px solid #000;border-radius:6px;font:800 13px system-ui,sans-serif;box-shadow:2px 2px 0 #000}
+#app .od-chips~* .lula-pos{color:#111}#app .od-chips~* .lula-val b{color:#111}#app .od-chips~* .lula-val small{color:#6b5e45}
+#app .od-chips~* .lula-rk.eu,#app .od-chips~.ods-card .lula-rk.eu{background:#fff1b8}
+#app .od-chips~* .lula-av,#app .od-chips~.ods-card .lula-av{margin:6px 8px;font-size:12px}
+#app .od-chips~.ods-card .ods-acoes{padding:0 8px 8px}
+.ods-grade{display:block!important}
+/* Minhas apostas */
+.ap2{background:#fbf6e8;color:#111;border:2.5px solid #000;border-radius:10px;box-shadow:inset 0 0 0 2px #d6b260,3px 3px 0 #000;padding:7px 9px 0;margin:0 0 8px;overflow:hidden}
+.ap2.green{box-shadow:inset 0 0 0 2px #1f9d4c,3px 3px 0 #000}.ap2.red{box-shadow:inset 0 0 0 2px #d4121c,3px 3px 0 #000;opacity:.9}.ap2.devolvida{opacity:.85}
+.ap2-h{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.ap2-st{font:800 10.5px system-ui,sans-serif;letter-spacing:.04em;color:#6b5e45}.ap2.aberta .ap2-st{color:#8a1a14}.ap2.green .ap2-st{color:#1f9d4c}.ap2.red .ap2-st{color:#d4121c}
+.ap2-h small{font:600 10.5px system-ui,sans-serif;color:#8a7d62}
+.ap2-h em{margin-left:auto;font:400 15px/1 Anton,Impact,sans-serif;font-style:normal;background:#ffd400;border:2px solid #000;border-radius:5px;padding:2px 6px;box-shadow:2px 2px 0 #000}
+.ap2-it{display:flex;align-items:flex-start;gap:6px;padding:2px 0}
+.ap2-it i{font-style:normal;font-size:12px;flex:none;margin-top:1px}.ap2-it b{flex:1;min-width:0;font:700 14px/1.2 "Archivo Narrow",system-ui,sans-serif}.ap2-it span{font:400 14px Anton,Impact,sans-serif;color:#8a1a14}
+.ap2-esp{display:block;font:600 10.5px system-ui,sans-serif;color:#8a7d62;margin:0 0 2px 20px}
+.ap2 .pb,.ap2 .pb-pl{margin:3px 0 4px}
+.ap2-pe{display:flex;justify-content:space-between;gap:6px;border-top:1.5px solid #e2d3a8;margin-top:5px;padding:5px 0 6px;font:700 11.5px system-ui,sans-serif;color:#6b5e45}.ap2-pe b{color:#111}
+button.ob-sep{all:unset;cursor:pointer;display:block;margin:12px 2px 6px;font:400 13px Anton,Impact,sans-serif;letter-spacing:.06em;color:#ffd400;text-shadow:1px 1px 0 #000}
+/* ⓘ: nota recolhida */
+.rc-off{display:none!important}
+#cpSheet .mk-nota{display:none}
+body.cp-local #cupomG{display:none!important}
+.info-i{all:unset;cursor:pointer;flex:none;width:18px;height:18px;border-radius:50%;background:#ffd400;color:#000;border:2px solid #000;display:inline-grid;place-items:center;font:italic 900 12px Georgia,serif;margin-left:6px;vertical-align:middle;-webkit-text-stroke:0;text-shadow:none}
+.cf-ope2{font:600 12px system-ui,sans-serif;color:#3a3122;margin:6px 2px 0;display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+/* mercados do confronto em creme */
+.bet:has(>details.mk){background:#fbf6e8;color:#111;border:2.5px solid #000;border-radius:10px;box-shadow:inset 0 0 0 2px #d6b260,3px 3px 0 #000;padding:8px 9px}
+.bet>details.mk>summary{color:#111;font:400 16px Anton,Impact,sans-serif;letter-spacing:.03em;display:flex;align-items:center;gap:6px}
+.bet>details.mk .mk-sec{color:#6b5e45}.bet>details.mk .mk2-r{color:#111;font-weight:800}
+.bet>details.mk .mk-nota{color:#3a3122}
+/* Início: ver tudo = grade dos placares */
+.hn-rolo.tudo{display:grid;grid-template-columns:1fr 1fr;overflow:visible;scroll-snap-type:none}
+.hn-rolo.tudo .hn-j{width:auto}
+/* páginas do menu Mais: cabeçalho compacto, abas em chips com rolagem */
+@media (max-width:899px){
+ body.tem-tabbar #app .cab-secao{flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:0 0 6px}
+ body.tem-tabbar #app .cab-secao .sobre{font-size:10px!important;padding:2px 7px;transform:none;flex:1 1 100%;align-self:flex-start;max-width:max-content}
+ body.tem-tabbar #app .cab-secao .manchete{font-size:19px!important;line-height:1.05;-webkit-text-stroke:1.2px #000;text-shadow:2px 2px 0 #000;margin:0;flex:1 1 auto}
+ body.tem-tabbar #app .lf-q{width:18px;height:18px;font:italic 900 12px Georgia,serif;background:#ffd400;color:#000;border-color:#000}
+ body.tem-tabbar #app .pilulas:not(.mini):not(.vis),body.tem-tabbar #app .pilulas.sel-c,body.tem-tabbar #app .mk-abas,body.tem-tabbar #app .dias{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px;margin:0 -2px 8px;padding:2px 2px 4px;grid-template-columns:none}
+ body.tem-tabbar #app .pilulas::-webkit-scrollbar,body.tem-tabbar #app .mk-abas::-webkit-scrollbar,body.tem-tabbar #app .dias::-webkit-scrollbar{display:none}
+ body.tem-tabbar #app .pilulas:not(.mini):not(.vis)>.pil,body.tem-tabbar #app .pilulas.sel-c>.pil,body.tem-tabbar #app .mk-abas>.mk-aba,body.tem-tabbar #app .dias>.dia{all:unset;cursor:pointer;box-sizing:border-box;flex:none!important;height:28px;display:inline-flex;align-items:center;gap:4px;padding:0 11px!important;border-radius:999px;background:#0b0b0b;color:#fff;border:2px solid #000;font:700 12.5px system-ui,sans-serif!important;white-space:nowrap;box-shadow:2px 2px 0 #000;min-width:0!important;width:auto!important;letter-spacing:0}
+ body.tem-tabbar #app .pilulas>.pil[aria-pressed="true"],body.tem-tabbar #app .mk-abas>.mk-aba.on,body.tem-tabbar #app .dias>.dia[aria-pressed="true"],body.tem-tabbar #app .dias>.dia.on{background:#ffd400!important;color:#000!important}
+ body.tem-tabbar.fora-inicio main{min-height:100vh}
+ body.tem-tabbar #app .dias>.dia small{display:inline!important;font:600 10px system-ui,sans-serif!important;opacity:.7;margin:0}
+ body.tem-tabbar #app .dias>.dia.esc{padding-right:4px!important}
+ body.tem-tabbar #app .dias>.dia.esc select{height:20px;border-radius:999px;font:700 11px system-ui,sans-serif;padding:0 4px;max-width:96px}
+ body.tem-tabbar #app .dias .rg{flex:none!important;margin:0}
+ body.tem-tabbar #app .pilulas.sel-c>select,body.tem-tabbar #app .pilulas.sel-c>.sel{flex:none!important;height:28px;border-radius:999px;background:#ffd400;color:#000;border:2px solid #000;font:800 12px system-ui,sans-serif;padding:0 8px;box-shadow:2px 2px 0 #000;max-width:150px}
+ body.tem-tabbar #app .rk-sel{font:400 12px Anton,Impact,sans-serif;letter-spacing:.06em}
+ body.tem-tabbar #app .rk-sel select{height:30px;background:#ffd400;color:#000;border:2px solid #000;border-radius:6px;font:800 13px system-ui,sans-serif;padding:0 8px;box-shadow:2px 2px 0 #000}
+ body.tem-tabbar #app .busca{height:36px;padding:0 12px;font-size:14px;border-radius:999px;box-sizing:border-box}
+ body.tem-tabbar #app .busca-box{margin:0 0 8px}
+ body.tem-tabbar #app .mk-topo{padding:0 2px 6px;align-items:center}
+ body.tem-tabbar #app .mk-topo .mk-hero-t{font-size:22px!important;text-shadow:2px 2px 0 #000}
+ body.tem-tabbar #app .mk-topo .mk-hero-t span{font-size:12px!important}
+ body.tem-tabbar #app .mk-sino{font-size:11px;padding:4px 9px}
+ body.tem-tabbar #app .mk-aba{font-family:system-ui,sans-serif}
+ body.tem-tabbar #app .pastas{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body.tem-tabbar #app .pasta{min-height:0!important;padding:9px 10px!important;gap:3px;border-width:2.5px;box-shadow:3px 3px 0 #000;border-radius:10px}
+ body.tem-tabbar #app .pasta svg{width:22px!important;height:22px!important}
+ body.tem-tabbar #app .pasta .pt{font-size:16px!important;line-height:1.05}
+ body.tem-tabbar #app .pasta .pd{display:none}
+ body.tem-tabbar #app .pasta .pn{font-size:10px}
+ body.tem-tabbar.fora-inicio .rod{display:none}
+ body.tem-tabbar #app .bloco-tit{padding:7px 10px;font-size:15px}
+}
 </style>
 </head><body>
 </style>
 
 <header class="topo">
   <div class="topo-in">
-    <img class="belt" src="img/cinturao.webp" alt="Cinturão da WBSQUETE">
+    <img class="belt" src="img/cinturao.webp" alt="Cinturão da WBSQUETE"><span class="hd-marca" aria-hidden="true">BETLOYDE</span>
     <a class="hd-home" href="#confrontos" aria-label="Início">⌂</a>
     <div class="meio">
-      <div class="mast">PAINEL DO LOYDÃO</div>
+      <div class="mast">BETLOYDE</div>
       <div class="mast-sub" id="status">carregando…</div>
     </div>
     <nav class="nav-top" id="navTop" aria-label="Seções"></nav>
-    <button class="btn-atualiza" id="btnAtualiza" type="button" title="Buscar dados novos e a versão mais nova do app">&#x21bb; Atualizar</button>
+    <button class="btn-atualiza" id="btnAtualiza" type="button" title="Atualizar: dados novos e a versão mais nova do app" aria-label="Atualizar"><span class="at-ic">&#x21bb;</span><span class="at-tx">Atualizar</span></button>
   </div>
 </header>
 <div id="ticker" class="ticker" hidden></div>
@@ -3113,7 +3207,7 @@ body:has(#cupomG) main{padding-bottom:calc(140px + env(safe-area-inset-bottom,0p
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261130104500";
+const VERSAO_PAINEL="20261130120000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -3522,7 +3616,7 @@ function doLado(m,nome){const eu=m.a===nome;const [w,l,t]=m.r;return {op:eu?m.b:
 function h2hEntre(A,B){const l=confrontosDe(A).filter(m=>m.a===B||m.b===B);let va=0,vb=0,e=0;l.forEach(m=>{const o=doLado(m,A);o.res==="v"?va++:o.res==="d"?vb++:e++});return {l,va,vb,e}}
 
 /* ---------- views ---------- */
-function vazio(){return `<div class="cab-secao"><span class="sobre">PAINEL DO LOYDÃO</span><h1 class="manchete">BUSCANDO A ESPN…</h1><p class="linha-fina">Se não carregar em alguns segundos, toque em Atualizar. O Museu já funciona.</p></div>`}
+function vazio(){return `<div class="cab-secao"><span class="sobre">BETLOYDE</span><h1 class="manchete">BUSCANDO A ESPN…</h1><p class="linha-fina">Se não carregar em alguns segundos, toque em Atualizar. O Museu já funciona.</p></div>`}
 
 const ZOE={
  mamar:["colocou o {mop} pra mamar","o {mop} tá sentado no colo","mandou o {mop} pro chuveiro mais cedo","o {mop} já pode ir pagando a pizza","aula grátis pro {mop}","o {mop} saiu de fininho do grupo","sem dó nem piedade do {mop}","o {mop} vai precisar de terapia","o {mop} tá procurando o controle remoto","CPF do {mop} cancelado","o {mop} pediu pra sair","o {mop} assistiu de camarote"],
@@ -3628,7 +3722,7 @@ function ticker(){
 function escolherTime(){
   if(document.getElementById("popTime"))return;
   const el=document.createElement("div");el.className="pop-fundo";el.id="popTime";
-  el.innerHTML=`<div class="pop-time" role="dialog" aria-label="Qual é o seu time?"><h2>QUAL É O SEU TIME?</h2><p>O painel vai abrir sempre com o seu confronto em primeiro.</p>
+  el.innerHTML=`<div class="pop-time" role="dialog" aria-label="Qual é o seu time?"><h2>QUAL É O SEU TIME?</h2><p>A BETLOYDE vai abrir sempre com o seu confronto em primeiro.</p>
    <div class="pt-grade">${Object.keys(TIMES).map(id=>`<button type="button" data-escolhe="${id}" style="--cor:${T(+id)[4]}"><img src="img/l/${T(+id)[1]}.webp" alt=""><b>${esc(T(+id)[0])}</b><small>${esc(T(+id)[2])}</small></button>`).join("")}</div>
    <button type="button" class="pt-pula" data-escolhe="0">Só tô olhando</button></div>`;
   el.addEventListener("click",e=>{const b=e.target.closest("[data-escolhe]");if(!b)return;const v=b.dataset.escolhe;
@@ -3658,7 +3752,7 @@ function vConfrontos(){
   const dia=d.cur-d.s0+1;
   let h=`<div class="cab-secao cab-min">
   <div class="atalhos"><button type="button" class="atalho" data-ir="preparo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M8 14l2 2 4-4"/></svg> <span>Preparo</span></button><button type="button" class="atalho" data-sel="sem">${ICS.sel} <span>Seleção</span></button><button type="button" class="atalho" data-ir="times">${ICS.rk} <span>Ranking</span></button><button type="button" class="atalho mk-at" data-ir="mercado">${ICS.mk} <span>Mercado</span></button><button type="button" class="atalho" data-ir="odds"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4z"/><path d="M8 10h3M8 14h3"/></svg> <span>Odds</span></button><button type="button" class="atalho" data-ir="radar">${ICS.radar} <span>Radar</span></button><button type="button" class="atalho" data-ir="museu">${ICS.museu} <span>Museu</span></button><button type="button" class="atalho" data-ir="feedback"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg> <span>Feedback</span></button>${typeof jaInstalado==="function"&&!jaInstalado()?`<button type="button" class="baixar" data-instalar>📲 Baixar o app</button>`:""}</div></div><div class="grade">`;
-  try{const hn=homeNova(ordem,meu,d,dia,mais);if(!UI.hnTudo)return hn;h=hn+h}catch(e){console.error(e)}
+  try{const hn=homeNova(ordem,meu,d,dia,mais);return hn}catch(e){console.error(e)}
   UI.abre=UI.abre||{};const todas=ordem.every(o=>UI.abre[o.i]);
   h=h.replace(/<div class="grade">$/,`<div class="jg2-bar"><span>CONFRONTOS · SEM ${d.wk} · DIA ${Math.min(dia,7)}/7</span><button type="button" class="pil" data-abre="all" aria-pressed="${todas}">${todas?"fechar stats":"abrir stats de todos"}</button></div><div class="grade g2">`);
   ordem.forEach(({m,i,sc,s})=>{
@@ -3682,7 +3776,7 @@ function homeNova(ordem,meu,d,dia,mais){
   const fim=dia>7;
   const mini=ordem.map(({m,i,sc})=>{const A=T(m[0]),B=T(m[1]);const dec=fim;
     return `<button type="button" class="hn-j ${meu&&m.includes(meu)?"eu":""}" data-ir="jogo-${i}"><span class="hn-t"><img src="img/l/${A[1]}.webp" alt=""><em>${nome(A)}</em><b class="${sc.w>sc.l?"v":""}">${sc.w}</b></span><span class="hn-t"><img src="img/l/${B[1]}.webp" alt=""><em>${nome(B)}</em><b class="${sc.l>sc.w?"v":""}">${sc.l}</b></span><small>${dec?"FINAL":"AO VIVO"}</small></button>`}).join("");
-  let h=`<section class="hn"><div class="hn-h"><span class="hn-tag">Semana ${d.wk} · dia ${Math.min(dia,7)} de 7</span><button type="button" class="hn-lk" data-hntudo>${UI.hnTudo?"esconder ‹":"ver tudo ›"}</button></div><div class="hn-rolo">${mini}</div>`;
+  let h=`<section class="hn"><div class="hn-h"><span class="hn-tag">Semana ${d.wk} · dia ${Math.min(dia,7)} de 7</span><button type="button" class="hn-lk" data-hntudo>${UI.hnTudo?"esconder ‹":"ver tudo ›"}</button></div><div class="hn-rolo${UI.hnTudo?" tudo":""}">${mini}</div>`;
   const mo=meu&&ordem.find(o=>o.m.includes(meu));
   if(mo){const eu=mo.m[0]===meu;const A=T(meu),B=T(eu?mo.m[1]:mo.m[0]);const w=eu?mo.sc.w:mo.sc.l,l=eu?mo.sc.l:mo.sc.w;
     const r=(mo.sc.r||[]).map(x=>eu?x:-x);
@@ -4304,6 +4398,42 @@ function topoEu(){const b=document.getElementById("btnEu"),l=document.getElement
 {const _ce=chipEu;chipEu=function(){_ce.apply(this,arguments);try{topoEu()}catch(e){}}}
 {const _cl=chipLula;chipLula=function(){_cl.apply(this,arguments);try{topoEu()}catch(e){}}}
 {const _r3=render;render=function(){_r3.apply(this,arguments);try{topoEu()}catch(e){}}}
+
+
+/* v20: telas secundárias no padrão novo */
+function apIcone(st){return st==="g"?"✅":st==="p"?"❌":st==="v"?"↩️":"⏳"}
+odsApostas=function(){const w=lulas();const ab=w.ap.filter(a=>a.st==="aberta"),fe=w.ap.filter(a=>a.st!=="aberta").slice(-30).reverse();
+  const ganho=w.ap.filter(a=>a.st==="green").reduce((x,a)=>x+a.ret,0),perd=w.ap.filter(a=>a.st==="green"||a.st==="red").reduce((x,a)=>x+a.v,0);
+  const lucro=ganho-perd,g=w.ap.filter(a=>a.st==="green").length,r=w.ap.filter(a=>a.st==="red").length;
+  const rot={aberta:"ABERTA",green:"✅ GREEN",red:"❌ RED",devolvida:"↩️ DEVOLVIDA"};
+  const card=a=>`<div class="ap2 ${a.st}"><div class="ap2-h"><span class="ap2-st">${rot[a.st]||a.st}</span><small>${new Date(a.ts).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}${a.it.length>1?` · múltipla de ${a.it.length}`:""}</small><em>@${odsFmt(a.o)}</em></div>
+    ${a.it.map(it=>{const st=odsAvalia(it);return `<div class="ap2-it"><i>${apIcone(st)}</i><b>${esc(it.d)}</b>${a.it.length>1?`<span>${it.o}</span>`:""}</div>${a.st==="aberta"&&/^red:/.test(it.k)&&!st?`<small class="ap2-esp">aguardando o Loydão validar</small>`:""}${a.st==="aberta"?cfItInfo(it):""}`}).join("")}
+    <div class="ap2-pe"><span>${fmtL(a.v)} 🦑 apostadas</span><span>${a.st==="green"?"ganhou":a.st==="red"?"perdeu":a.st==="devolvida"?"voltou":"pode ganhar"} <b>${fmtL(a.st==="red"?a.v:a.st==="devolvida"?a.v:a.st==="green"?a.ret:a.v*a.o)} 🦑</b></span></div></div>`;
+  const quebrado=w.saldo<10&&!ab.length;
+  return `<div class="lula-carteira"><span>Saldo <b>${fmtL(w.saldo)}</b></span><span>Em jogo <b>${fmtL(ab.reduce((x,a)=>x+a.v,0))}</b></span><span>Lucro <b class="${lucro>=0?"pos":"neg"}">${lucro>=0?"+":""}${fmtL(lucro)}</b></span><span>G×R <b>${g}×${r}</b></span></div>
+   ${quebrado?`<div class="lula-av ko">Quebrou. O Loydão empresta ${LULA_AUX} Lulas (e conta pra todo mundo).</div><div class="ods-acoes"><button type="button" class="pil" data-luaux>Pedir auxílio (+${LULA_AUX})</button></div>`:""}
+   <div class="ob-sep">ABERTAS · ${ab.length}</div>${ab.length?ab.map(card).join(""):`<div class="cf-vz">Nenhuma aposta aberta. A casa está com saudade.</div>`}
+   ${fe.length?`<button type="button" class="ob-sep ap2-tg" data-ap2liq>LIQUIDADAS · ${fe.length} ${UI.apLiq?"▴":"▾"}</button>${UI.apLiq?fe.map(card).join(""):""}`:""}`};
+document.addEventListener("click",e=>{if(e.target.closest("[data-ap2liq]")){UI.apLiq=!UI.apLiq;const y=scrollY;render();scrollTo(0,y)}});
+/* notas longas recolhidas num ⓘ */
+function recolheNotas(){document.querySelectorAll("#app .mk-nota,#app .cf-ope").forEach(n=>{if(n.dataset.rc)return;n.dataset.rc="1";if(/Modo admin/.test(n.textContent))return;
+  const box=n.closest(".card,.bet,.cf-o,.ob,details")||n.parentNode;const alvo=box.querySelector(".bloco-tit,summary")||null;
+  const b=document.createElement("button");b.type="button";b.className="info-i";b.textContent="i";b.setAttribute("aria-label","como funciona");n.classList.add("rc-off");
+  b.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();n.classList.toggle("rc-off")});
+  if(n.classList.contains("cf-ope")){const bb=n.querySelector("b");if(bb){const t=document.createElement("div");t.className="cf-ope2";t.innerHTML="Palpite do Loydão: <b>"+bb.innerHTML+"</b>";t.appendChild(b);n.parentNode.insertBefore(t,n)}else n.parentNode.insertBefore(b,n)}
+  else if(alvo)alvo.appendChild(b);else n.parentNode.insertBefore(b,n)})}
+/* cupom flutuante também nos mercados do confronto */
+function cupomTelas(){const r=rota();const app=document.getElementById("app");if(!app)return;let loc=!!app.querySelector(".cupom");
+  if(!loc&&r.startsWith("jogo-")&&UI.subJogo==="odds"){const c=odsCupom();if(c){app.insertAdjacentHTML("beforeend",`<div class="od-pad${odsBil().length?" alto":""}"></div>`+c);loc=true}}
+  document.body.classList.toggle("cp-local",loc&&r!=="odds")}
+document.addEventListener("click",e=>{const a=e.target.closest(".cupom [data-odsa]");if(!a||rota()==="odds")return;e.preventDefault();e.stopPropagation();UI.odsAba=a.dataset.odsa;ir("odds")},true);
+/* topo: marca BETLOYDE + ↻ depois das Lulas */
+function topoMarca(){const ti=document.querySelector(".topo .topo-in");if(!ti)return;const bt=document.getElementById("btnAtualiza");if(bt&&bt.parentNode===ti&&ti.lastElementChild!==bt)ti.appendChild(bt)}
+/* Mais: revista mais nova */
+document.addEventListener("click",e=>{const b=e.target.closest("#tbMaisBt");if(!b)return;setTimeout(()=>{const m=document.getElementById("tbMais");const R=window.REVISTA;if(!m||!R||!R.n||m.querySelector("[data-rev]"))return;
+  m.insertAdjacentHTML("afterbegin",`<a href="${R.link}" target="_blank" rel="noopener" data-rev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v15H6a2 2 0 0 1-2-2zM15 8h5v10a2 2 0 0 1-2 2h-3"/><path d="M7 9h5M7 12h5M7 15h3"/></svg>Revista nº ${R.n}</a>`);
+  m.querySelector("[data-rev]").addEventListener("click",()=>{try{lss("wbs.revistaLida",R.n)}catch(x){}})},0)});
+{const _r5=render;render=function(){_r5.apply(this,arguments);try{recolheNotas()}catch(e){}try{cupomTelas()}catch(e){}try{topoMarca()}catch(e){}}}
 
 /* ---------- jogadores da noite ---------- */
 function vDesempenhos(){return vNoite()}
@@ -5494,7 +5624,7 @@ function odsSemana(){
    ${mult("Noite das zebras","as 3 zebras mais vivas viram",zebV,kr+":mzeb")}</div>`;
   return `<div class="ods-grade">${rodada}${cards}</div>`}
 function odsRedacao(){redAdmCarrega();
-  return `<div class="card ods-card"><div class="bloco-tit">🗞️ ODDS DA REDAÇÃO <small>não saem do modelo · saem da cabeça do Loydão</small></div>
+  return `<div class="card ods-card"><div class="bloco-tit">🗞️ ODDS DA REDAÇÃO <small>chute do Loydão</small></div>
   <div class="ods-lista">${ODS_RED.map(([id,txt,o],j)=>`<div class="ods-row"><span class="ods-lg">${id?logo(T(id)[0]):`<span class="ods-liga">🏀</span>`}</span><span class="ods-q">${esc(txt)}</span>${odsBtn("red:"+j,"red:"+j,"Sim",txt,o,null,1)}${(()=>{const v=redVer("red:"+j);const adm=ehAdmin();return (v||adm)?`<span class="red-adm">${v?`<b class="${v.r==="g"?"ok":"ko"}">${v.r==="g"?"✅ ACONTECEU":"❌ NÃO ROLOU"}</b>`:""}${adm?`<button type="button" data-redadm="red:${j}:g">✅</button><button type="button" data-redadm="red:${j}:p">❌</button>${v?`<button type="button" data-redadm="red:${j}:">↩</button>`:""}`:""}</span>`:""})()}</div>`).join("")}</div>${ehAdmin()?`<p class="mk-nota"><b>Modo admin (Iguana):</b> ✅ paga quem apostou, ❌ dá red, ↩ desfaz. Vale pra liga toda em até 1 minuto.</p>`:""}
   <p class="mk-nota">Odd de chute, sem modelo. Se acontecer, a redação vai lembrar. Se não acontecer, a redação vai fingir que não ofereceu.</p></div>`}
 
@@ -5918,7 +6048,7 @@ function mkCampos(){const t=MK.tipo,meu=meuTime();
     return `<label class="mk-lab">Quem você desafia<select id="mkDesB">${Object.keys(TIMES).map(Number).filter(i=>i!==meu).map(i=>`<option value="${i}" ${i===adv?"selected":""}>${esc(T(i)[0])} (${esc(T(i)[2])})</option>`).join("")}</select></label>
     <div class="mk-lab">Em qual categoria (essa semana)</div><div class="mk-ax-sub">${CATS.map(c=>`<button type="button" class="mk-mini ${MK.des.cat===c.k?"on":""}" data-mkdescat="${c.k}">${c.k}</button>`).join("")}</div>
     <textarea id="mkTxt" maxlength="300" rows="2" placeholder="Provoca (opcional). Ex.: quem perder paga a pizza."></textarea>
-    <div class="mk-rod"><small>Ele aceita ou arrega. O painel mostra o placar ao vivo e cobra no domingo.</small><button type="button" class="mk-bt amarelo" data-mkpub>Desafiar</button></div>`}
+    <div class="mk-rod"><small>Ele aceita ou arrega. A BETLOYDE mostra o placar ao vivo e cobra no domingo.</small><button type="button" class="mk-bt amarelo" data-mkpub>Desafiar</button></div>`}
   if(t==="enquete")return `${refBox}<textarea id="mkTxt" maxlength="300" rows="2" placeholder="A pergunta. Ex.: Quem é o pior manager da semana?"></textarea>
     <div class="mk-ops">${[0,1,2,3].map(i=>`<div class="mk-opr" data-i="${i}"><input class="mk-op" maxlength="60" placeholder="Opção ${i+1}${i>1?" (opcional)":""}"><button type="button" class="mk-opj" data-mkopj title="colocar jogador">👤</button></div>`).join("")}</div>
     <div class="mk-rod"><small>👤 põe jogador com foto. Cada time vota uma vez.</small><button type="button" class="mk-bt amarelo" data-mkpub>Publicar</button></div>`;
@@ -6503,7 +6633,7 @@ async function checarVersao(){
 /* ---------- roteador ---------- */
 
 /* ---------- FEEDBACK PRA REDAÇÃO (vai na carteira do time, a redação lê no turno) ---------- */
-const FB_AREAS=[["revista","Revista do Loydão"],["app","App / painel"],["odds","Odds e BETLOYDE"],["recap","Recap"],["outro","Outra coisa"]];
+const FB_AREAS=[["revista","Revista do Loydão"],["app","App BETLOYDE"],["odds","Odds e BETLOYDE"],["recap","Recap"],["outro","Outra coisa"]];
 function vFeedback(){const t=meuTime(),w=UI._lu||{},meus=(w.fb||[]).slice().reverse();
  return `<div class="cab-secao"><h1 class="manchete">Fala com a redação</h1><p class="linha-fina">Elogio, reclamação, ideia, pauta. A equipe lê duas vezes por dia, o Josh decide o que entra e a redação faz.</p></div>
  <div class="card fb-card">${t?`<form id="fbForm"><label class="fb-l">Sobre o quê?<select id="fbArea">${FB_AREAS.map(([v,n])=>`<option value="${v}">${n}</option>`).join("")}</select></label>
@@ -6535,7 +6665,7 @@ function render(){
   try{montarAtalhos(r)}catch(e){console.error(e)}
   try{montarLive(r)}catch(e){console.error(e)}
   try{montarPubli(r)}catch(e){console.error(e)}
-  try{document.querySelectorAll("#app .cab-secao .linha-fina").forEach(lf=>{if(lf.dataset.c)return;lf.dataset.c="1";lf.hidden=true;const h1=lf.parentNode.querySelector(".manchete");if(!h1)return;const q=document.createElement("button");q.type="button";q.className="lf-q";q.textContent="?";q.setAttribute("aria-label","o que é isso");q.onclick=e=>{e.stopPropagation();lf.hidden=!lf.hidden};h1.appendChild(q)})}catch(e){}
+  try{document.querySelectorAll("#app .cab-secao .linha-fina").forEach(lf=>{if(lf.dataset.c)return;lf.dataset.c="1";lf.hidden=true;const h1=lf.parentNode.querySelector(".manchete");if(!h1)return;const q=document.createElement("button");q.type="button";q.className="lf-q";q.textContent="i";q.setAttribute("aria-label","o que é isso");q.onclick=e=>{e.stopPropagation();lf.hidden=!lf.hidden};h1.appendChild(q)})}catch(e){}
   try{document.querySelectorAll("#app .rd .tmini").forEach(t=>t.classList.add("rec"))}catch(e){}
   try{if(r==="mercado"){document.getElementById("mkSheet")?.remove();mkContador();mkPintar()}montarChat(r);mkBadge();if(r==="confrontos"||!r){mkDestHome();mkLiveHome()}try{requestAnimationFrame(topoAltura)}catch(e){}}catch(e){console.error(e)}
   if(UI._fichaMuseu&&window.MUSEU&&document.getElementById("popFicha")){const i=UI._fichaMuseu;UI._fichaMuseu=null;const pop=document.querySelector("#popFicha .pop-full");const sc=pop?pop.scrollTop:0;abrirJogador(i,UI.fichaPer);const n2=document.querySelector("#popFicha .pop-full");if(n2)n2.scrollTop=sc}
@@ -6564,7 +6694,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-rkc]")){const t2=e.target.closest("[data-rkc]");UI.rkCat=UI.rkCat===t2.dataset.rkc?null:t2.dataset.rkc;render();return}
   if(e.target.closest("[data-h2hlista]")&&UI._h2h){const el=document.createElement("div");el.className="pop-fundo";el.id="popLista";el.innerHTML=`<div class="inst"><button type="button" class="pop-x" data-fecha aria-label="fechar">✕</button><div class="inst-cab"><div><b>HISTÓRICO DIRETO</b><small>${esc(UI._h2h.t)} · toque para abrir o box</small></div></div>${UI._h2h.h}</div>`;
     el.addEventListener("click",ev=>{if(ev.target===el||ev.target.closest("[data-fecha]")){el.remove();return}if(ev.target.closest("[data-mj]"))el.remove()},true);document.body.appendChild(el);return}
-  if(e.target.closest(".topo .belt,.topo .mast,.topo .mast-sub")){e.preventDefault();e.stopPropagation();["popFicha","popMk","popLista","popRev","popCad","menuEu"].forEach(x=>document.getElementById(x)?.remove());document.querySelectorAll(".pop-fundo").forEach(x=>x.remove());document.body.style.overflow="";document.documentElement.classList.remove("trava");if(location.hash&&location.hash!=="#confrontos")location.hash="confrontos";else render();scrollTo(0,0);return}
+  if(e.target.closest(".topo .belt,.topo .hd-marca,.topo .mast,.topo .mast-sub")){e.preventDefault();e.stopPropagation();["popFicha","popMk","popLista","popRev","popCad","menuEu"].forEach(x=>document.getElementById(x)?.remove());document.querySelectorAll(".pop-fundo").forEach(x=>x.remove());document.body.style.overflow="";document.documentElement.classList.remove("trava");if(location.hash&&location.hash!=="#confrontos")location.hash="confrontos";else render();scrollTo(0,0);return}
   {const fn=e.target.closest("[data-fnav]");if(fn){irFicha(+fn.dataset.fnav);return}}
   {const bu=e.target.closest("[data-burro]");if(bu){e.preventDefault();e.stopPropagation();mostrarAviso("🫏 "+bu.dataset.burro);return}}
   if(e.target.closest("[data-publix]")){e.stopPropagation();const p=e.target.closest(".publi");if(p)p.remove();return}
@@ -6621,11 +6751,11 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{if(e.target.id==="rkVis"){UI.rkVis=e.target.value;UI.rkCat=null;render();return}if(e.target.id==="noiteTime"){UI.noiteTime=+e.target.value;render()}if(e.target.id==="perSel"&&e.target.value){const v=e.target.value;UI.noiteDia=v==="range"?"r:1-"+DADOS.last:(isNaN(+v)?v:+v);render()}if(e.target.id==="rgA"||e.target.id==="rgB"){const A=document.getElementById("rgA").value,B=document.getElementById("rgB").value;UI.noiteDia="r:"+A+"-"+B;render()}if(e.target.id==="rkModo"){UI.rkModo=e.target.value;try{localStorage.setItem("painel.rk",e.target.value)}catch(x){}render()}if(e.target.id==="meuTime"){try{localStorage.setItem("painel.meu",e.target.value)}catch(x){}render()}if(e.target.id==="cfTime"){UI.cfTime=e.target.value;render()}if(e.target.id==="drTime"){UI.drTime=e.target.value;render()}if(e.target.id==="h2hA"){UI.h2hA=e.target.value;render()}if(e.target.id==="h2hB"){UI.h2hB=e.target.value;render()}});
 window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
-$("#btnAtualiza").onclick=async()=>{const b=$("#btnAtualiza");b.disabled=true;b.textContent="Atualizando…";
+$("#btnAtualiza").onclick=async()=>{const b=$("#btnAtualiza");b.disabled=true;b.classList.add("gira");
   // 1) tem versão nova do app? recarrega já (features novas); 2) senão, busca os dados na ESPN
   let nova=false;try{const t=await fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/VERSAO_PAINEL="([^"]+)"/);if(m&&m[1]!==VERSAO_PAINEL){nova=true;try{localStorage.removeItem("painel.cache")}catch(e){}
     try{if(window.caches)for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.replace(location.pathname+"?b="+m[1]+location.hash);return}}catch(e){}
-  try{await atualizarAoVivo()}finally{b.disabled=false;b.innerHTML="&#x21bb; Atualizar"}};
+  try{await atualizarAoVivo()}finally{b.disabled=false;b.classList.remove("gira")}};
 setInterval(()=>{if(!document.hidden)checarVersao()},5*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checarVersao()});addEventListener("pageshow",()=>checarVersao());setTimeout(checarVersao,1500);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checarVersao()});
 function tourAuto(){let visto=null;try{visto=localStorage.getItem("painel.tour")}catch(e){}if(!visto){const espera=setInterval(()=>{if(DADOS&&document.querySelector(".jogo")){clearInterval(espera);tourInicio()}},800);setTimeout(()=>clearInterval(espera),30000)}}
@@ -6645,7 +6775,7 @@ const PASSOS=[
  {sel:'[data-nav="preparo"]',t:"Preparo",p:"As suas próximas semanas: quem vem pela frente, a média de cada time por categoria (elenco fixo + waiver), a chance pelas médias e quem joga 4 vezes na semana."},
  {sel:'[data-nav="radar"]',t:"Radar",p:"Quem está quente, quem está frio, quem pegar no waiver, quem subiu e quem afundou em relação ao draft, e a Página do Lixo."},
  {sel:'[data-nav="museu"]',t:"Museu",p:"A história da liga desde 22/23: campeões, todos os confrontos com box, trocas, drafts, recordes."},
- {sel:"#btnAtualiza",t:"Atualizar",p:"O painel se atualiza sozinho a cada 5 minutos com jogo rolando. Este botão força agora e, se tiver versão nova do app, já carrega ela."}];
+ {sel:"#btnAtualiza",t:"Atualizar",p:"A BETLOYDE se atualiza sozinha a cada 5 minutos com jogo rolando. Este botão força agora e, se tiver versão nova do app, já carrega ela."}];
 let tourI=0,tourEls=null;
 function tourMostrar(){
   const p=PASSOS[tourI];if(!p){tourFim();return}
