@@ -2806,6 +2806,25 @@ span.cf-ft.ini{display:grid;place-items:center;font:400 20px Anton,Impact,sans-s
  html.rolou .topo .mast-sub{display:none}
  html.rolou .topo img.belt{height:24px}
 }
+
+/* Início: carrossel da BETLOYDE */
+.cf-rolo .cf-oc{display:flex;flex-direction:column}
+.cf-rolo .cf-oc .cf-tri{margin-top:auto;padding-top:6px}
+.hn-bet-rolo .cf-oc{flex:0 0 72%}
+.cf-oc.dest{box-shadow:inset 0 0 0 3px #ffd400,3px 3px 0 #000}
+.cf-oc.dest .cf-oh{background-color:#d4121c;color:#fff}
+.cf-ml{padding:5px 10px 0;font:800 9.5px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:#8a6a1c}
+.cf-tri.dois{grid-template-columns:repeat(2,minmax(0,1fr))}.cf-tri.um{grid-template-columns:1fr}
+.cf-prj{display:flex;align-items:center;gap:8px;padding:2px 10px}
+.cf-prj .cf-ft{width:46px;height:46px}
+.cf-prj b{display:block;font:700 16px/1.1 "Archivo Narrow",sans-serif}
+.cf-prj small{font:600 11px/1.2 system-ui,sans-serif}
+.cf-bgl{display:flex;gap:3px;flex-wrap:wrap;padding:2px 10px}
+.cf-bgl img{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #d6b260;box-shadow:0 0 0 1px #000}
+.cf-bgs{display:block;padding:2px 10px 0;font:700 11px/1.3 system-ui,sans-serif;color:#3a3326}
+.cf-big .cf-oh{background-color:#000;color:#ffd400}
+.cf-tri .ods-b small{max-width:100%}
+@media (max-width:899px){body.tem-tabbar #fabLive{display:none!important}}
 </style>
 </head><body>
 </style>
@@ -2840,7 +2859,7 @@ span.cf-ft.ini{display:grid;place-items:center;font:400 20px Anton,Impact,sans-s
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261130013000";
+const VERSAO_PAINEL="20261130021500";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -3419,8 +3438,7 @@ function homeNova(ordem,meu,d,dia,mais){
     h+=`<div class="hn-h"><span class="hn-tag">Seu confronto</span></div><button type="button" class="hn-meu" data-ir="jogo-${mo.i}"><img src="img/l/${A[1]}.webp" alt=""><span class="hn-pl"><b>${w} – ${l}</b><small>${nome(A)} x ${nome(B)}</small></span><img src="img/l/${B[1]}.webp" alt=""><span class="hn-bar">${CATS.map((c,j)=>`<i class="${r[j]>0?"v":r[j]<0?"p":""}" title="${esc(c.k)}"></i>`).join("")}</span></button>`}
   let ab=[];try{ab=((lulas()||{}).ap||[]).filter(x=>x.st==="aberta").slice(-3).reverse()}catch(e){}
   if(ab.length){h+=`<div class="hn-h"><span class="hn-tag">Suas apostas abertas</span><button type="button" class="hn-lk" data-hnbets>Minhas apostas ›</button></div>`+ab.map(x=>{const t=(x.it||[]).map(i=>i.d).filter(Boolean).join(" + ")||"Aposta";return `<div class="hn-bet"><span class="hn-bt"><b>${esc(t)}</b><em class="hn-tk">@${(+x.o||0).toFixed(2)}</em></span><small>${Math.round(x.v)} 🦑 em jogo · retorno ${Math.round(x.v*(+x.o||0))} 🦑</small></div>`}).join("")}
-  try{if(mais&&!suspenso(mais.m[0],mais.m[1],mais.s)){const [x,y]=mais.m,X=T(x),Y=T(y),cs=casa(x,y,mais.s);
-    h+=`<div class="hn-h"><span class="hn-tag">BETLOYDE · ${nome(X)} x ${nome(Y)}</span><button type="button" class="hn-lk" data-ir="odds">todas ›</button></div><button type="button" class="hn-odds" data-ir="jogo-${mais.i}"><span><small>${nome(X)}</small>${oddS(x+"-"+y+"-1",mais.s.pa,cs[0])}</span><span><small>EMPATE</small>${oddS(x+"-"+y+"-x",mais.s.pe,cs[1])}</span><span><small>${nome(Y)}</small>${oddS(x+"-"+y+"-2",mais.s.pb,cs[2])}</span></button>`}}catch(e){}
+  try{h+=cfRoloHome(ordem,mais)}catch(e){console.error(e)}
   return h+`</section>`;
 }
 document.addEventListener("click",e=>{if(e.target.closest("[data-hntudo]")){UI.hnTudo=!UI.hnTudo;render();return}if(e.target.closest("[data-hnbets]")){const b=document.getElementById("btnLula");if(b)b.click()}});
@@ -3813,6 +3831,33 @@ function cfNav(a,b,i){const d=DADOS;const A=T(a),B=T(b);const sc=placar(EST.tot[
   return `<div class="cf-nv"><span class="cf-pt"><img src="img/l/${A[1]}.webp" alt=""><b>${sg(A)}</b></span><span class="cf-pc"><span class="cf-pp"><i class="${sc.w>sc.l?"v":""}">${sc.w}</i><em>–</em><i class="${sc.l>sc.w?"v":""}">${sc.l}</i>${sc.t?`<u>-${sc.t}</u>`:""}</span><small>${hj?`hoje ${hj.w}-${hj.l}${hj.t?"-"+hj.t:""} · `:""}${i+1}/${d.mt.length}</small></span><span class="cf-pt d"><b>${sg(B)}</b><img src="img/l/${B[1]}.webp" alt=""></span></div>`}
 /* cabeçalho global compacto ao rolar (só celular): some o letreiro e o subtítulo */
 (function(){let on=false;addEventListener("scroll",()=>{if(document.getElementById("popFicha"))return;const y=scrollY;const n=on?y>10:y>90;if(n!==on){on=n;document.documentElement.classList.toggle("rolou",on);try{topoAltura()}catch(e){}}},{passive:true})})();
+
+
+/* Início: carrossel da BETLOYDE (cartões estilo casa de aposta, na nossa identidade) */
+function cfOddCard(m,j,lbl){const d=DADOS;const [x,y]=m,X=T(x),Y=T(y);const ss=simula(x,y);const oo=casa(x,y,ss);const kk="j"+d.wk+"-"+x+"-"+y;const p=placar(EST.tot[x],EST.tot[y]);const lv=momento(x,y).vivo;
+  return `<div class="cf-oc${lbl?" dest":""}"><button type="button" class="cf-oh" data-jogo="${j}"><span>${lbl?lbl+" · ":""}${lv?"● AO VIVO":"SEMANA "+d.wk}</span><em>abrir ›</em></button>
+  <div class="cf-or"><img src="img/l/${X[1]}.webp" alt=""><b>${esc(X[0])}</b><i class="${p.w>p.l?"v":""}">${p.w}</i></div><div class="cf-or"><img src="img/l/${Y[1]}.webp" alt=""><b>${esc(Y[0])}</b><i class="${p.l>p.w?"v":""}">${p.l}</i></div>
+  <div class="cf-ml">RESULTADO DA SEMANA</div>
+  <div class="cf-tri">${odsBtn(kk+":1",kk,"1",`${X[0]} vence ${Y[0]}`,oo[0],null)}${odsBtn(kk+":x",kk,"X",`${X[0]} x ${Y[0]}: empate`,oo[1],null)}${odsBtn(kk+":2",kk,"2",`${Y[0]} vence ${X[0]}`,oo[2],null)}</div></div>`}
+function cfComboCard(){const d=DADOS;const L=d.mt.map(([a,b])=>({a,b,s:simula(a,b)})).filter(x=>Math.max(x.s.pa,x.s.pb)<0.995);if(L.length<2)return "";
+  const fav=L.map(x=>x.s.pa>=x.s.pb?{t:x.a,o:x.b,p:x.s.pa}:{t:x.b,o:x.a,p:x.s.pb});const p=fav.reduce((x,y)=>x*y.p,1);const od=odsSim(p);const key="rod"+d.wk+":mfav";
+  return `<div class="cf-oc cf-big"><div class="cf-oh"><span>💥 BIG ODD · COMBINADA</span><em>semana ${d.wk}</em></div><div class="cf-bgl">${fav.map(f=>`<img src="img/l/${T(f.t)[1]}.webp" alt="" title="${esc(T(f.t)[0])}">`).join("")}</div>
+  <div class="cf-ml">TODOS OS FAVORITOS VENCEM</div><small class="cf-bgs">${fav.map(f=>esc(T(f.t)[3]||T(f.t)[0])).join(" + ")}</small>
+  <div class="cf-tri um">${odsBtn(key,key,"Múltipla de "+fav.length,`Todos os favoritos: ${fav.map(f=>T(f.t)[0]).join(" + ")}`,od,p,0,{sel:fav.map(f=>[f.t,f.o])})}</div></div>`}
+function cfPropCards(){const d=DADOS;const G=d.nba||{};const sp=d.cur;if(!Object.keys(G).length)return "";
+  const L=d.P.filter(p=>!p.fora&&p.slot!==13&&p.avx&&(p.gd||[]).includes(sp)&&!(G[p.pro]&&G[p.pro].fim)&&p.inj!=="OUT"&&!(noticia(p)&&noticia(p).st==="OUT")).sort((a,b)=>(b.nota||0)-(a.nota||0)).slice(0,4);
+  return L.map(p=>{const S=odsSimJ(p),V=S.V,N=S.N;const mu=V.reduce((x,o)=>x+o[0],0)/N;const ln=Math.max(0.5,(S.cur[0]||0)+0.5,Math.round(mu)-0.5);const po=V.filter(o=>o[0]>ln).length/N;const o=precifica([po,1-po]);if(o.susp)return "";
+    const l=String(ln).replace(".",",");const k=`pp${sp}-${p.id}-0`;const nm=p.n;const g=G[p.pro];
+    return `<div class="cf-oc cf-pr"><div class="cf-oh"><span>🎯 JOGADOR DO DIA${S.live?" · ● AO VIVO":""}</span><em>${esc(T(p.t)[3]||"")}</em></div>
+    <div class="cf-prj">${face(p.id,p.n,"cf-ft")}<div><b>${esc(p.n)}</b><small>${g?cfSit(g):""}</small></div></div>
+    <div class="cf-ml">PONTOS HOJE · LINHA ${l}${S.cur[0]?` · já tem ${S.cur[0]}`:""}</div>
+    <div class="cf-tri dois">${odsBtn(k+":o:"+ln,k,"Mais de "+l,`${nm} mais de ${l} pts hoje`,o[0],po)}${odsBtn(k+":u:"+ln,k,"Menos de "+l,`${nm} menos de ${l} pts hoje`,o[1],1-po)}</div></div>`}).join("")}
+function cfRoloHome(ordem,mais){const d=DADOS;const L=[];
+  if(mais)L.push(cfOddCard(mais.m,mais.i,"DESTAQUE"));
+  ordem.filter(o=>!mais||o.i!==mais.i).forEach(o=>L.push(cfOddCard(o.m,o.i,"")));
+  let c="";try{c=cfComboCard()}catch(e){}let pr="";try{pr=cfPropCards()}catch(e){}
+  L.splice(Math.min(2,L.length),0,c);L.push(pr);
+  return `<div class="hn-h"><span class="hn-tag">BETLOYDE · O QUE TEM NA CASA</span><button type="button" class="hn-lk" data-ir="odds">todas ›</button></div><div class="cf-rolo hn-bet-rolo">${L.join("")}</div>${odsBil().length?odsBilhete():""}`}
 
 /* ---------- jogadores da noite ---------- */
 function vDesempenhos(){return vNoite()}
