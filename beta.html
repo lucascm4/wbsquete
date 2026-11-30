@@ -3173,6 +3173,12 @@ body.cp-local #cupomG{display:none!important}
  body.tem-tabbar.fora-inicio .rod{display:none}
  body.tem-tabbar #app .bloco-tit{padding:7px 10px;font-size:15px}
 }
+
+/* v21: faixa da escalação no fluxo, colada no topo */
+.crono{margin-top:0!important}
+/* seta desabilitada: amarela apagada, nunca vermelha */
+.jn-seta:disabled,.dn-b:disabled,.dnav .dn-b:disabled{opacity:1!important;background:#d8c98f!important;color:#8a7b45!important;border-color:#8a7b45!important;box-shadow:none!important;cursor:default!important}
+#btnEu .mk-badge{display:none!important}
 </style>
 </head><body>
 </style>
@@ -3207,7 +3213,7 @@ body.cp-local #cupomG{display:none!important}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261130120000";
+const VERSAO_PAINEL="20261130150000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -4076,10 +4082,10 @@ function vJogo(i){
   }else if(sub==="jogadores"){
     // ordem: hoje, total da semana, dias passados do mais recente pro mais antigo, depois os futuros
     // igual ao app da ESPN: seta pra trás, a data no meio, seta pra frente; ACUMULADO = semana toda
-    const acum=dsel==="sem";const dn=acum?d.cur:dsel;const ant=dn-1>=d.s0?dn-1:null,limD=Math.max(d.s1,d.cur+1,...Object.keys(d.ag||{}).map(Number)),prox=dn+1<=limD?dn+1:null;
+    const acum=dsel==="sem";const dn=acum?d.cur:dsel;const ant=dn-1>=1?dn-1:null,limD=Math.max(d.s1,d.cur+1,...Object.keys(d.ag||{}).map(Number)),prox=dn+1<=limD?dn+1:null;
     const rot=acum?`SEMANA ${d.wk}`:(dn===d.cur?"HOJE":dn===d.cur-1?"ONTEM":dn===d.cur+1?"AMANHÃ":spRot(dn).toUpperCase());
     const pd=acum?null:placarDia(a,b,dn);
-    h=h.replace("<!--DNAV-->",`<div class="dnav"><button type="button" class="dn-b" ${ant==null||acum?"disabled":`data-dia="${ant}"`} aria-label="dia anterior">‹</button><div class="dn-mid"><b>${esc(rot)}</b><small>${acum?"soma de todos os dias":pd?`placar do dia ${pd.w}-${pd.l}${pd.t?"-"+pd.t:""}`:dn>d.cur?"projeção · média de quem joga":"sem jogos"}</small></div><button type="button" class="dn-b" ${prox==null||acum?"disabled":`data-dia="${prox}"`} aria-label="próximo dia">›</button><button type="button" class="dn-ac" data-dia="${acum?(d.cur>=d.s0&&d.cur<=d.s1?d.cur:d.s1):"sem"}" aria-pressed="${acum}">ACUM.</button></div>`);h+=cfJogadores(a,b,i,dsel);
+    h=h.replace("<!--DNAV-->",`<div class="dnav"><button type="button" class="dn-b" ${ant==null||acum?"disabled":`data-dia="${ant}"`} aria-label="dia anterior">‹</button><div class="dn-mid"><b>${esc(rot)}</b><small>${acum?"soma de todos os dias":pd?`placar do dia ${pd.w}-${pd.l}${pd.t?"-"+pd.t:""}`:dn>d.cur?"projeção · média de quem joga":dn<d.s0&&!BOX.dias[dn]?"carregando…":"sem jogos"}</small></div><button type="button" class="dn-b" ${prox==null||acum?"disabled":`data-dia="${prox}"`} aria-label="próximo dia">›</button><button type="button" class="dn-ac" data-dia="${acum?(d.cur>=d.s0&&d.cur<=d.s1?d.cur:d.s1):"sem"}" aria-pressed="${acum}">ACUM.</button></div>`);h+=cfJogadores(a,b,i,dsel);
   }else if(sub==="odds"){h+=cfOdds(a,b,i,s)
   }else if(sub==="destaques"){h+=destaques(a,b)||'<div class="card"><div class="vazio">Ainda sem jogos na semana.</div></div>'}
   else{const pr=(cardPremios(a,b)||"")+(destaques(a,b)||"");h+=pr||'<div class="card"><div class="vazio">Prêmios saem depois do primeiro jogo da semana.</div></div>'}
@@ -4134,8 +4140,8 @@ function cfPlacar(a,b){const d=DADOS;const A=T(a),B=T(b);const sc=placar(EST.tot
   return `<div class="cf-pl"><div class="cf-plt"><span class="cf-pt"><img src="img/l/${A[1]}.webp" alt=""><b>${nm(A)}</b></span><span class="cf-pc"><span class="cf-pp"><i class="${sc.w>sc.l?"v":""}">${sc.w}</i><em>–</em><i class="${sc.l>sc.w?"v":""}">${sc.l}</i>${sc.t?`<u>-${sc.t}</u>`:""}</span><small>${hj?`hoje ${hj.w}-${hj.l}${hj.t?"-"+hj.t:""}`:`faltam ${EST.jr[a]}x${EST.jr[b]}`}</small></span><span class="cf-pt d"><b>${nm(B)}</b><img src="img/l/${B[1]}.webp" alt=""></span></div>
   <button type="button" class="cf-cats" data-cfcat aria-label="ver o placar por categoria">${CATS.map((c,j)=>`<span class="${sc.r[j]>0?"a":sc.r[j]<0?"b":""}">${c.k}</span>`).join("")}</button></div>`}
 function cfJogadores(a,b,i,dsel){const d=DADOS;UI.cfTime=UI.cfTime||{};const meu=meuTime();let ts=UI.cfTime[i];let topo="",tt="";
-  if(dsel!=="sem"&&dsel>d.s1){ // semana seguinte: o confronto novo de cada um (se a ESPN já tiver)
-    const wk2=d.wk+1;const par=t=>{const f=(d.fut||[]).find(x=>x[0]===wk2&&(x[1]===t||x[2]===t));return f?(f[1]===t?f[2]:f[1]):0};
+  if(dsel!=="sem"&&(dsel>d.s1||dsel<d.s0)){ // semana seguinte ou anterior: o confronto novo de cada um (se a ESPN já tiver)
+    const wk2=dsel>d.s1?d.wk+1:wkDe(dsel);const par=t=>{const f=(dsel>d.s1?(d.fut||[]):(d.hist||[])).find(x=>x[0]===wk2&&(x[1]===t||x[2]===t));return f?(f[1]===t?f[2]:f[1]):0};
     const oa=par(a),ob=par(b);const ok=[a,b,oa,ob].filter(Boolean);if(!ok.includes(ts))ts=[a,b].includes(meu)?meu:a;
     const base=[a,b].includes(ts)?ts:(ts===oa?a:b),opp=base===a?oa:ob,outro=base===a?b:a;const nm=t=>esc(t===11?"Luiz":T(t)[0]);
     topo=`<div class="cf-sem2"><span>SEMANA ${wk2} · ${opp?`${nm(base)} x ${nm(opp)}`:`${nm(base)} · confronto ainda não definido`}</span><button type="button" class="hn-lk" data-cftm="${outro}">jogo do ${nm(outro)} ›</button></div>`;
@@ -4434,6 +4440,34 @@ document.addEventListener("click",e=>{const b=e.target.closest("#tbMaisBt");if(!
   m.insertAdjacentHTML("afterbegin",`<a href="${R.link}" target="_blank" rel="noopener" data-rev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v15H6a2 2 0 0 1-2-2zM15 8h5v10a2 2 0 0 1-2 2h-3"/><path d="M7 9h5M7 12h5M7 15h3"/></svg>Revista nº ${R.n}</a>`);
   m.querySelector("[data-rev]").addEventListener("click",()=>{try{lss("wbs.revistaLida",R.n)}catch(x){}})},0)});
 {const _r5=render;render=function(){_r5.apply(this,arguments);try{recolheNotas()}catch(e){}try{cupomTelas()}catch(e){}try{topoMarca()}catch(e){}}}
+
+
+/* v21: dias da semana anterior no confronto (box do dia da ESPN, guardado no aparelho) */
+const BOX21={vai:{}};
+function wkDe(sp){return sp<=6?1:Math.floor((sp-7)/7)+2}
+function box21(sp){if(BOX.dias[sp])return BOX.dias[sp];const c=lerCache("wbs.box."+sp);if(c&&c.linhas){BOX.dias[sp]=c.linhas;Object.assign(BOX.meta,c.meta||{});return c.linhas}
+  if(!BOX21.vai[sp]){BOX21.vai[sp]=1;baixarDia(sp).then(r=>{const m={};r.linhas.forEach(l=>{const x=r.meta[l[0]];if(x)m[l[0]]={n:x.n,pos:x.pos,pro:x.pro,el:x.el}});
+    BOX.dias[sp]=r.linhas;Object.assign(BOX.meta,m);if(diaFechado(sp,r.quando))gravarCache("wbs.box."+sp,{quando:r.quando,linhas:r.linhas,meta:m});render()}).catch(()=>{BOX21.vai[sp]=2;render()})}
+  return null}
+function cfGruposPass(t,sp){const L=box21(sp);const joga=[];if(!L)return {joga,ja:[],nao:[],carregando:BOX21.vai[sp]===2?2:1};const d=DADOS;
+  L.filter(l=>l[1]===t).forEach(l=>{const id=l[0],slot=l[2],v=l.slice(3,14),min=l[14]||0;
+    let p=d.P.find(q=>q.id===id&&q.t===t)||d.P.find(q=>q.id===id)||(d.fa||[]).find(q=>q.id===id);
+    if(!p){const m=BOX.meta[id]||{};p={id,n:m.n||"jogador "+id,pos:m.pos||0,pro:m.pro||0,t,slot,inj:"ACTIVE"}}
+    joga.push({p,v,slot,min,val:valorJogo(v),ord:slot>=12?3:0})});
+  joga.sort((a,b)=>(a.ord||0)-(b.ord||0)||b.val-a.val);return {joga,ja:[],nao:[]}}
+{const _g=cfGrupos;cfGrupos=function(t,sp){return (typeof sp==="number"&&DADOS&&sp<DADOS.s0)?cfGruposPass(t,sp):_g.apply(this,arguments)}}
+{const _l=cfLista;cfLista=function(t,sp){if(typeof sp==="number"&&DADOS&&sp<DADOS.s0){const G=cfGruposPass(t,sp);if(G.carregando)return `<div class="cf-vz">${G.carregando===2?"Não deu para buscar esse dia na ESPN agora. Toque no ↻ e tente de novo.":"Buscando esse dia na ESPN…"}</div>`}return _l.apply(this,arguments)}}
+{const _p=placarDia;placarDia=function(a,b,sp){const d=DADOS;if(typeof sp==="number"&&d&&sp<d.s0){const L=box21(sp);if(!L)return null;const A=zero(),B=zero();
+  L.forEach(l=>{if(l[2]>=12)return;const v=l.slice(3,14);if(l[1]===a)v.forEach((x,i)=>A[i]+=x);else if(l[1]===b)v.forEach((x,i)=>B[i]+=x)});if(!A[8]&&!B[8]&&!A[0]&&!B[0])return null;return placar(A,B)}return _p.apply(this,arguments)}}
+{const _j=cfJogadores;cfJogadores=function(a,b,i,dsel){let h=_j.apply(this,arguments);if(typeof dsel==="number"&&DADOS&&dsel<DADOS.s0)h=h.replace(/<button type="button" class="cf-mais"[\s\S]*$/,"");return h}}
+/* faixa da escalação logo abaixo do topo, na altura real do topo */
+function crono21(){const hd=document.querySelector("header.topo"),c=document.getElementById("crono");if(!hd||!c)return;const h=Math.round(hd.getBoundingClientRect().height);if(c.style.top!==h+"px")c.style.top=h+"px"}
+{const _t=topoAltura;topoAltura=function(){try{crono21()}catch(e){}return _t.apply(this,arguments)}}
+{const _c=cronometro;cronometro=function(){const r=_c.apply(this,arguments);try{topoAltura()}catch(e){}return r}}
+try{new ResizeObserver(()=>{try{topoAltura()}catch(e){}}).observe(document.querySelector("header.topo"))}catch(e){}
+/* o escudo do topo não leva bolinha (a do Mercado fica no atalho do Mercado e no chat; a das apostas fica nas Lulas) */
+function semBadgeEu(){const b=document.querySelector("#btnEu .mk-badge");if(b)b.remove()}
+try{new MutationObserver(semBadgeEu).observe(document.querySelector(".topo-in")||document.body,{childList:true,subtree:true})}catch(e){}
 
 /* ---------- jogadores da noite ---------- */
 function vDesempenhos(){return vNoite()}
@@ -7149,7 +7183,7 @@ new MutationObserver(ms=>{for(const m of ms){m.addedNodes.forEach(n=>{if(n.nodeT
 trocaNomes(document.body);
 
 /* ---------- tabbar fixa ---------- */
-(function(){const TB=[["confrontos","Início"],["aovivo","Ao vivo"],["odds","Odds"],["preparo","Preparo"]];
+(function(){const TB=[["confrontos","Início"],["odds","Odds"],["preparo","Preparo"],["aovivo","Ao vivo"]];
   const icone=k=>{const n=(NAVS.find(x=>x[0]===k)||[])[2];if(n)return n;if(k==="aovivo")return '<circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a4.5 4.5 0 0 0 0 7M15.5 8.5a4.5 4.5 0 0 1 0 7"/>';return ""};
   const mais=NAVS.filter(x=>!TB.find(t=>t[0]===x[0])).concat([["feedback","Feedback",'<path d="M4 5h16v11H9l-5 4z"/>']]);
   function pinta(){const r=(location.hash||"#confrontos").slice(1);const base=(r.startsWith("jogo-")||r==="noite"||r==="desempenhos")?"confrontos":(r.startsWith("museu")||r.startsWith("acervo"))?"museu":(r.startsWith("time")||r==="perfis")?"times":r;
