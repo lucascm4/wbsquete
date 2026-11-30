@@ -3004,6 +3004,50 @@ span.oj-ft.ini{display:grid;place-items:center;font:400 15px Anton,Impact,sans-s
 .hm-tri .ods-b.on{background:#ffd400!important}
 .hm-ch{display:block;width:fit-content;margin:8px auto 0;padding:4px 12px!important;border-radius:999px!important;font-size:11.5px!important;border-width:1px!important}
 .hm-dots{margin-top:7px}
+
+.hm-car{position:relative;margin:0 0 4px}
+.hm-rolo{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;gap:0}
+.hm-rolo::-webkit-scrollbar{display:none}
+.hm-rolo .hm-sl{flex:0 0 100%;box-sizing:border-box;scroll-snap-align:center;scroll-snap-stop:always;margin:0}
+.hm-sl .hm-mid{display:grid;width:100%}
+.hm-car .hm-dots{margin-top:6px}.hm-car .hm-dots i{background:rgba(0,0,0,.45);border:1px solid #000}.hm-car .hm-dots i.on{background:#ffd400}
+.hm-rolo{padding-bottom:4px}.hm-rolo .hm-sl{box-shadow:inset 0 0 0 3px #d6b260!important}
+
+.mk2-l{display:flex;align-items:center;gap:6px;margin:0 0 5px}
+.mk2-r{flex:0 0 22%;font:800 11.5px system-ui,sans-serif;color:#e8dcbc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk2-b{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.mk2-b.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mk2-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.mk2-x{flex:1;text-align:center;font:italic 600 11px system-ui,sans-serif;color:#9a8a64}
+.mk2-b .ods-b,.mk2-g .ods-b{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#111;border:1.5px solid #000;border-radius:6px;box-shadow:inset 0 0 0 1px #d6b260;text-align:center}
+.mk2-b .ods-b small,.mk2-g .ods-b small{font:800 9px/1.1 system-ui,sans-serif;color:#bfae86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mk2-b .ods-b b,.mk2-g .ods-b b{font:400 16px/1.05 Anton,Impact,sans-serif;color:#ffd400}
+.mk2-b .ods-b em,.mk2-g .ods-b em{display:none}
+.mk2-b .ods-b.on,.mk2-g .ods-b.on{background:#ffd400}.mk2-b .ods-b.on b,.mk2-b .ods-b.on small,.mk2-g .ods-b.on b,.mk2-g .ods-b.on small{color:#000}
+.mk2-b .ods-b.off,.mk2-g .ods-b.off{background:#2a2222;cursor:default}
+.vm-lk{all:unset;cursor:pointer;font:800 10.5px system-ui,sans-serif;letter-spacing:.02em;color:#8a1a14;white-space:nowrap}
+.hm-sl{position:relative}.hm-sl .vm-lk{position:absolute;top:6px;right:10px;color:#d6b260;z-index:2}
+.cf-oh .vm-lk{color:#ffd400}.cf-oc.dest .cf-oh .vm-lk{color:#fff}
+.cf-h .vm-lk,.hn-h .vm-lk{color:#fff;text-shadow:1px 1px 0 #000}
+.bf{position:relative}.bf .vm-lk{color:#d6b260;margin-left:auto;padding-left:6px}
+.ob.foco,.oj.foco{box-shadow:inset 0 0 0 3px #d4121c,0 0 0 3px #ffd400,3px 3px 0 #000!important;transition:box-shadow .3s}
+#cupomG .cupom{z-index:45}
+.cp-fundo{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.cp-folha{width:100%;max-width:560px;max-height:82vh;overflow:auto;background:#1a0f0f;border-top:3px solid #ffd400;border-radius:14px 14px 0 0;padding:10px 10px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.6)}
+.cp-cab{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 8px}
+.cp-x{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;background:#ffd400;color:#000;border:2px solid #000;border-radius:7px;font:900 15px system-ui;box-shadow:2px 2px 0 #000}
+
+/* v17: sem o letreiro do topo (o banner virou a barra de notícias); cartões de lesão */
+#ticker,.ticker{display:none!important}
+.bn-les.out{background:radial-gradient(circle at 22% 70%,#3a3a3a 0,#1a1a1a 55%,#050505 100%)}
+.bn-les.dtd{background:radial-gradient(circle at 22% 70%,#7a5a10 0,#4a3406 55%,#1a1203 100%)}
+.bn-les.ok{background:radial-gradient(circle at 22% 70%,#1f8a45 0,#0f5a2a 55%,#05250f 100%)}
+.bn-les.out img.bn-ft{filter:grayscale(.85) drop-shadow(3px 0 0 #000)}
+.bn-les.out .bn-ss .bn-s:first-child{background:#d4121c;color:#fff}
+.bn-les .bn-lf{font:700 13px/1.2 system-ui,sans-serif!important;color:#fff!important;text-shadow:none!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+.hm-rolo{scroll-snap-type:x mandatory!important;overscroll-behavior-x:auto!important;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.hm-rolo .hm-sl{scroll-snap-align:start!important;scroll-snap-stop:normal!important;flex:0 0 100%!important;width:100%}
+.bn-cnt{font:800 10px system-ui,sans-serif;color:#000;background:#ffd400;border:1px solid #000;border-radius:999px;padding:2px 7px}
 </style>
 </head><body>
 </style>
@@ -3038,7 +3082,7 @@ span.oj-ft.ini{display:grid;place-items:center;font:400 15px Anton,Impact,sans-s
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261130075000";
+const VERSAO_PAINEL="20261130093000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -3146,26 +3190,23 @@ function casa0(a,b,sm){const k="c"+a+"-"+b;const M=momento(a,b);
   if(o.susp){const P=[sm.pa,sm.pe,sm.pb];const i=P.indexOf(Math.max(...P));const r=o.slice();r[i]="🔒";return r}
   return o}
 function suspenso(a,b,s){return false}
-function maisMercados(a,b,s){const A=T(a),B=T(b);const M=momento(a,b);if(!M.rem)return "";const a3=A[3]||A[0],b3=B[3]||B[0];
-  const R=Object.entries(s.res).map(([k,p])=>{const [w,l,t]=k.split("-").map(Number);return {w,l,t,p}});
-  const soma=f=>R.filter(f).reduce((x,r)=>x+r.p,0);
-  const linha=(rot,ops)=>{const fechado=ops.some(x=>x[2]!=null&&x[2]<0.006);return `<div class="mk-l ${fechado?"fech":""}"><span class="mk-r">${rot}</span>${fechado?'<span class="mk-o mk-x">mercado fechado · já está decidido</span>':ops.map(([n,o,pp])=>`<span class="mk-o"><small>${n}</small><b>${o}</b>${pp!=null?`<em>${pct(pp)}</em>`:""}</span>`).join("")}</div>`};
-  // escadas de linhas, como o Mais/Menos de gols da Sportingbet
-  const escada=(tit,col1,col2,linhas,f)=>{const rows=linhas.map(h=>{const p1=f(h);const o=precifica([p1,1-p1],M.margem,1,M.mx,M.mn);if(o.susp)return "";return `<tr><th>${h}</th><td>${o[0]}</td><td>${o[1]}</td></tr>`}).join("");return rows?`<div class="mk-sec">${tit}</div><table class="mk-t"><thead><tr><th></th><th>${col1}</th><th>${col2}</th></tr></thead><tbody>${rows}</tbody></table>`:""};
-  const hc=escada(`HANDICAP DE CATEGORIAS · ${esc(a3)}`,`${esc(a3)} cobre`,`${esc(b3)} cobre`,[-2.5,-1.5,-0.5,0.5,1.5,2.5],h=>soma(r=>r.w-r.l+h>0));
-  const tt=escada(`CATEGORIAS DO ${esc(a3)}: MAIS/MENOS`,"Mais","Menos",[2.5,3.5,4.5,5.5,6.5],h=>soma(r=>r.w>h))+escada(`CATEGORIAS DO ${esc(b3)}: MAIS/MENOS`,"Mais","Menos",[2.5,3.5,4.5,5.5,6.5],h=>soma(r=>r.l>h));
-  // categoria a categoria
-  const cats=CATS.map((c,j)=>{const pa=s.cat[j],pe=s.catE[j],pb=Math.max(0,1-pa-pe);const P=pe>0.02?[pa,pe,pb]:[pa+pe/2,pb+pe/2];const o=precifica(P,M.margem,M.T,M.mx,M.mn);
-    if(o.susp)return `<div class="mk-l fech"><span class="mk-r">${c.k}</span><span class="mk-o mk-x">🔒 decidida</span></div>`;
-    return linha(c.k,P.length===3?[[a3,o[0],pa],["X",o[1],pe],[b3,o[2],pb]]:[[a3,o[0],P[0]],[b3,o[1],P[1]]])}).join("");
-  // placar exato: margem alta, como nas casas
+function maisMercados(a,b,s){const d=DADOS;const A=T(a),B=T(b);const M=momento(a,b);if(!M.rem)return "";const a3=A[3]||A[0],b3=B[3]||B[0];const wk=d.wk,base=`${wk}-${a}-${b}`;
+  const R=Object.entries(s.res).map(([k,p])=>{const [w,l,t]=k.split("-").map(Number);return {w,l,t,p}});const soma=f=>R.filter(f).reduce((x,r)=>x+r.p,0);
+  const par=(rot,b1,b2)=>`<div class="mk2-l"><span class="mk2-r">${rot}</span><span class="mk2-b">${b1}${b2}</span></div>`;
+  const escada=(tit,c1,c2,linhas,f,kf,df)=>{const rows=linhas.map(h=>{const p1=f(h);const o=precifica([p1,1-p1],M.margem,1,M.mx,M.mn);if(o.susp)return "";const [k1,k2,mk]=kf(h);const [d1,d2]=df(h);
+      return par(String(h).replace(".",","),odsBtn(k1,mk,c1,d1,o[0],p1),odsBtn(k2,mk,c2,d2,o[1],1-p1))}).join("");return rows?`<div class="mk-sec">${tit}</div>${rows}`:""};
+  const hl=h=>(h>0?"+":"")+String(h).replace(".",",");
+  const hc=escada(`HANDICAP DE CATEGORIAS · ${esc(a3)}`,`${a3} cobre`,`${b3} cobre`,[-2.5,-1.5,-0.5,0.5,1.5,2.5],h=>soma(r=>r.w-r.l+h>0),h=>[`h${base}:${h}:1`,`h${base}:${h}:2`,`h${base}:${h}`],h=>[`${A[0]} ${hl(h)} categorias (x ${B[0]})`,`${B[0]} ${hl(-h)} categorias (x ${A[0]})`]);
+  const tt=[["a",a3,A[0],r=>r.w],["b",b3,B[0],r=>r.l]].map(([lado,sg,nmx,f])=>escada(`CATEGORIAS DO ${esc(sg)}: MAIS/MENOS`,"Mais","Menos",[2.5,3.5,4.5,5.5,6.5],h=>soma(r=>f(r)>h),h=>[`t${base}:${lado}:${h}:o`,`t${base}:${lado}:${h}:u`,`t${base}:${lado}:${h}`],h=>[`${nmx} mais de ${String(h).replace(".",",")} categorias`,`${nmx} menos de ${String(h).replace(".",",")} categorias`])).join("");
+  const cats=CATS.map((c,j)=>{const pa=s.cat[j],pe=s.catE[j],pb=Math.max(0,1-pa-pe);const tres=pe>0.02;const P=tres?[pa,pe,pb]:[pa+pe/2,pb+pe/2];const o=precifica(P,M.margem,M.T,M.mx,M.mn);
+    if(o.susp)return `<div class="mk2-l"><span class="mk2-r">${c.k}</span><span class="mk2-x">🔒 decidida</span></div>`;const k=`c${base}-${j}`;
+    return `<div class="mk2-l"><span class="mk2-r">${c.k}</span><span class="mk2-b ${tres?"tres":""}">${odsBtn(k+":1",k,a3,`${A[0]} leva ${c.k} (x ${B[0]})`,o[0],P[0])}${tres?odsBtn(k+":x",k,"X",`${A[0]} x ${B[0]}: ${c.k} empatado`,o[1],pe):""}${odsBtn(k+":2",k,b3,`${B[0]} leva ${c.k} (x ${A[0]})`,tres?o[2]:o[1],tres?pb:P[1])}</span></div>`}).join("");
   const top=R.slice().sort((x,y)=>y.p-x.p).slice(0,8);const oE=precifica(top.map(r=>r.p).concat([Math.max(0.001,1-top.reduce((x,r)=>x+r.p,0))]),1.2,M.T,1000,1.5);
-  const exato=`<div class="mk-g">${top.map((r,i)=>`<span class="mk-o"><small>${r.w}-${r.l}${r.t?"-"+r.t:""}</small><b>${oE[i]}</b></span>`).join("")}</div>`;
-  return `<details class="mk"><summary>Mais mercados ${M.vivo?'<span class="mk-live">● AO VIVO</span>':""}</summary>
-   ${tt}${hc}
-   <div class="mk-sec">CATEGORIA A CATEGORIA</div>${cats}
-   <div class="mk-sec">PLACAR EXATO <small>(${esc(a3)} primeiro · margem de 20%, como nas casas)</small></div>${exato}
-   <p class="mk-nota">Margem da casa: até ${Math.round((M.margem+0.01-1)*100)}% nos mercados equilibrados, menos quando um lado é muito favorito${M.vivo?" · jogo rolando, ao vivo a casa cobra mais":M.pre?" · pré-semana":""}. Linha decidida some da escada, como na Sportingbet.</p></details>`}
+  const exato=`<div class="mk2-g">${top.map((r,i)=>{const sc=`${r.w}-${r.l}${r.t?"-"+r.t:""}`;return odsBtn(`e${base}:${r.w}_${r.l}_${r.t}`,`e${base}`,sc,`${A[0]} x ${B[0]}: placar exato ${sc}`,oE[i],r.p)}).join("")}</div>`;
+  return `<details class="mk" open><summary>Mais mercados ${M.vivo?'<span class="mk-live">● AO VIVO</span>':""}</summary>
+   <div class="mk-sec">CATEGORIA A CATEGORIA</div>${cats}${tt}${hc}
+   <div class="mk-sec">PLACAR EXATO <small>(${esc(a3)} primeiro)</small></div>${exato}
+   <p class="mk-nota">Toque numa odd para pôr no bilhete. Liquida quando a semana fecha na ESPN.</p></details>`}
 let _ODM=null;function oddS(k,p,pronto){const v=pronto!=null?pronto:odd(p);if(v==="🔒")return '<svg class="cad" viewBox="0 0 16 16" aria-label="fechado"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="#c9a227"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="#c9a227" stroke-width="1.7"/><circle cx="8" cy="10.6" r="1.1" fill="#1a1205"/></svg>';if(v==="—"||v==="✓"||v==="✗")return v;if(typeof v==="string"&&isNaN(+v))return `<span class="odz">${v}</span>`;const dk="wbs.odds."+(DADOS?DADOS.cur:0);
   if(!_ODM||_ODM._k!==dk){_ODM=null;try{_ODM=JSON.parse(localStorage.getItem(dk)||"null")}catch(e){}_ODM=_ODM||{};_ODM._k=dk}
   let m=_ODM[k];if(!m){m=_ODM[k]={v,prev:v}}else if(m.v!==v){m.prev=m.v;m.v=v}try{localStorage.setItem(dk,JSON.stringify(_ODM))}catch(e){}
@@ -3614,7 +3655,7 @@ function homeNova(ordem,meu,d,dia,mais){
   const mo=meu&&ordem.find(o=>o.m.includes(meu));
   if(mo){const eu=mo.m[0]===meu;const A=T(meu),B=T(eu?mo.m[1]:mo.m[0]);const w=eu?mo.sc.w:mo.sc.l,l=eu?mo.sc.l:mo.sc.w;
     const r=(mo.sc.r||[]).map(x=>eu?x:-x);
-    }try{const n=ordem.length;let k=UI.hmI;if(k==null||!d.mt[k])k=mo?mo.i:(ordem[0]&&ordem[0].i);const oo=ordem.find(o=>o.i===k);if(oo)h+=hnMeuCard(oo,oo.m.includes(meu)?meu:oo.m[0],!!(mo&&oo.i===mo.i))}catch(e){console.error(e)}
+    }try{h+=hnRoloConf(ordem,mo,meu)}catch(e){console.error(e)}
   try{h+=cfBanner()}catch(e){console.error(e)}
   let ab=[];try{ab=((lulas()||{}).ap||[]).filter(x=>x.st==="aberta").slice(-3).reverse()}catch(e){}
   if(ab.length){h+=`<div class="hn-h"><span class="hn-tag">Suas apostas abertas</span><button type="button" class="hn-lk" data-hnbets>Minhas apostas ›</button></div>`+ab.map(x=>{const t=(x.it||[]).map(i=>i.d).filter(Boolean).join(" + ")||"Aposta";return `<div class="hn-bet"><span class="hn-bt"><b>${esc(t)}</b><em class="hn-tk">@${(+x.o||0).toFixed(2)}</em></span><small>${Math.round(x.v)} 🦑 em jogo · retorno ${Math.round(x.v*(+x.o||0))} 🦑</small>${cfBetInfo(x)}</div>`}).join("")}
@@ -3628,11 +3669,9 @@ function miniTabela(a,b,sc){
   <img class="mt-l" src="img/l/${A[1]}.webp" alt="${esc(A[0])}">${CATS.map((c,j)=>`<span class="mt-v ${sc.r[j]>0?"g":""}">${fmt(c,c.f(ta))}</span>`).join("")}
   <img class="mt-l" src="img/l/${B[1]}.webp" alt="${esc(B[0])}">${CATS.map((c,j)=>`<span class="mt-v ${sc.r[j]<0?"g":""}">${fmt(c,c.f(tb))}</span>`).join("")}</div>`;
 }
-function betFaixa(a,b,s){
-  const A=T(a),B=T(b);const fav=s.pa>s.pb?1:s.pb>s.pa?2:0;
-  if(suspenso(a,b,s)){const fv=s.pa>s.pb?A:B;return `<div class="bf bf-susp"><span class="bf-m"><b>BET</b>LOYDE</span><span class="bf-s">🔒 Mercado suspenso · ${esc(fv[3]||fv[0])} com ${pct(Math.max(s.pa,s.pb))}, praticamente decidido</span></div>`}
-  return `<div class="bf"><span class="bf-m"><b>BET</b>LOYDE</span><span class="bq ${fav===1?"fav":""}"><small>1</small><b>${oddS(a+"-"+b+"-1",s.pa,casa(a,b,s)[0])}</b></span><span class="bq ${fav===0?"fav":""}"><small>X</small><b>${oddS(a+"-"+b+"-x",s.pe,casa(a,b,s)[1])}</b></span><span class="bq ${fav===2?"fav":""}"><small>2</small><b>${oddS(a+"-"+b+"-2",s.pb,casa(a,b,s)[2])}</b></span></div>`;
-}
+function betFaixa(a,b,s){const A=T(a),B=T(b);const o=casa(a,b,s);const k="j"+DADOS.wk+"-"+a+"-"+b;const i=DADOS.mt.findIndex(m=>m[0]===a&&m[1]===b);
+  return `<div class="bf cf-tri"><span class="bf-m"><b>BET</b>LOYDE</span>${odsBtn(k+":1",k,"1",`${A[0]} vence ${B[0]}`,o[0],null)}${odsBtn(k+":x",k,"X",`${A[0]} x ${B[0]}: empate`,o[1],null)}${odsBtn(k+":2",k,"2",`${B[0]} vence ${A[0]}`,o[2],null)}${odsVerMais("semana:"+i)}</div>`}
+
 function jogoNBA(p,sp){ // "@OKC 55-84 · 2:28 3ºQ"
   const d=DADOS;if(sp!==d.cur||!d.nba)return "";const g=d.nba[p.pro];if(!g)return "";
   return `<span class="nbag ${g.live?"live":g.fim?"fim":""}">${esc(g.op)}${g.sc?" "+esc(g.sc):""} · ${esc(g.st)}</span>`;
@@ -3758,7 +3797,7 @@ function betLoyde(a,b,s){
   if(suspenso(a,b,s)){const fv=s.pa>s.pb?A:B;return `<div class="bet"><div class="marca"><span class="logo"><b>BET</b>LOYDE<i>COMO FECHA</i></span><small>${tip("odd","")}</small></div><div class="bf-s grande">🔒 MERCADO SUSPENSO<small>${esc(fv[0])} tem ${pct(Math.max(s.pa,s.pb))} de chance: está praticamente decidido. Regra da casa: quando a odd do favorito cairia abaixo de 1.02, o mercado sai do ar.</small></div></div>`}
   return `<div class="bet"><div class="marca"><span class="logo"><b>BET</b>LOYDE<i>COMO FECHA</i></span><small>${tip("odd","")}</small></div>
   <div class="bet-jogo"><div class="bet-times"><span><img src="img/l/${A[1]}.webp" alt="">${esc(A[0])}</span><span><img src="img/l/${B[1]}.webp" alt="">${esc(B[0])}</span></div>
-  <div class="bet-odds"><span class="bq ${fav===1?"fav":""}"><small>1</small><b>${oddS(a+"-"+b+"-1",s.pa,casa(a,b,s)[0])}</b><em>${pct(s.pa)}</em></span><span class="bq ${fav===0?"fav":""}"><small>X</small><b>${oddS(a+"-"+b+"-x",s.pe,casa(a,b,s)[1])}</b><em>${pct(s.pe)}</em></span><span class="bq ${fav===2?"fav":""}"><small>2</small><b>${oddS(a+"-"+b+"-2",s.pb,casa(a,b,s)[2])}</b><em>${pct(s.pb)}</em></span></div></div>
+  <div class="cf-tri">${(()=>{const o=casa(a,b,s),k="j"+DADOS.wk+"-"+a+"-"+b;return odsBtn(k+":1",k,"1",`${A[0]} vence ${B[0]}`,o[0],s.pa)+odsBtn(k+":x",k,"X",`${A[0]} x ${B[0]}: empate`,o[1],s.pe)+odsBtn(k+":2",k,"2",`${B[0]} vence ${A[0]}`,o[2],s.pb)})()}</div></div>
   <div class="pe">Palpite do Loydão: <b>${esc(fav===2?B[0]:A[0])} ${placarProvavel(s,fav===2?"b":"a")}</b>${momento(a,b).vivo?' · <span class="mk-live">● AO VIVO</span>':""}</div>${maisMercados(a,b,s)}</div>`;
 }
 function placarProvavel(s,lado){const e=Object.entries(s.res).filter(([k])=>{const [w,l]=k.split("-").map(Number);return lado==="a"?w>l:l>w}).sort((x,y)=>y[1]-x[1])[0];if(!e)return "";const [w,l,t]=e[0].split("-").map(Number);return lado==="a"?rtxt(w,l,t):rtxt(l,w,t)}
@@ -3983,15 +4022,15 @@ function cfApostas(a,b){const w=lulas();const ab=w.ap.filter(x=>x.st==="aberta")
     return `<div class="hn-bet cf-bet${deste?" cf-deste":""}"><span class="hn-bt"><b>${esc(t)}</b><em class="hn-tk">@${(+x.o||0).toFixed(2)}</em></span><small>${deste?"<b>ESTE CONFRONTO</b> · ":""}${fmtL(x.v)} 🦑 em jogo · retorno ${fmtL(x.v*(+x.o||0))} 🦑</small>${cfBetInfo(x)}</div>`}).join(""):`<div class="cf-vz">Nenhuma aposta aberta. Saldo: 🦑 ${fmtL(w.saldo)}. A casa está com saudade.</div>`)}
 function cfOdds(a,b,i,s){const d=DADOS;UI._cfOdds=1;let h="";try{
   const A=T(a),B=T(b);const o=casa(a,b,s);const k="j"+d.wk+"-"+a+"-"+b;const vivo=momento(a,b).vivo;
-  h+=`<div class="cf-h"><span class="hn-tag">BETLOYDE · ESTE CONFRONTO</span>${vivo?'<span class="cf-live">● AO VIVO</span>':""}</div>
+  h+=`<div class="cf-h"><span class="hn-tag">BETLOYDE · ESTE CONFRONTO</span>${vivo?'<span class="cf-live">● AO VIVO</span>':""}${odsVerMais("semana:"+i)}</div>
   <div class="cf-oc grande"><div class="cf-ot"><span><img src="img/l/${A[1]}.webp" alt=""><b>${esc(A[0])}</b></span><span class="x">x</span><span><b>${esc(B[0])}</b><img src="img/l/${B[1]}.webp" alt=""></span></div>
   <div class="cf-tri">${odsBtn(k+":1",k,"1 · "+(A[3]||A[0]),`${A[0]} vence ${B[0]}`,o[0],s.pa)}${odsBtn(k+":x",k,"X · empate",`${A[0]} x ${B[0]}: empate`,o[1],s.pe)}${odsBtn(k+":2",k,"2 · "+(B[3]||B[0]),`${B[0]} vence ${A[0]}`,o[2],s.pb)}</div>
   <div class="cf-ope">Palpite do Loydão: <b>${esc(s.pb>s.pa?B[0]:A[0])} ${placarProvavel(s,s.pb>s.pa?"b":"a")}</b>. Toque na odd: entra no bilhete${vivo?" · aposta aberta com o jogo rolando":""}.</div></div>`;
-  if(odsBil().length)h+=odsBilhete();
+  
   h+=cfApostas(a,b);
   const outros=d.mt.map((m,j)=>({m,j})).filter(x=>x.j!==i);
   h+=`<div class="cf-h"><span class="hn-tag">OUTROS CONFRONTOS</span><button type="button" class="hn-lk" data-ir="odds">todas ›</button></div><div class="cf-rolo">${outros.map(({m,j})=>{const [x,y]=m,X=T(x),Y=T(y);const ss=simula(x,y);const oo=casa(x,y,ss);const kk="j"+d.wk+"-"+x+"-"+y;const p=placar(EST.tot[x],EST.tot[y]);const lv=momento(x,y).vivo;
-    return `<div class="cf-oc"><button type="button" class="cf-oh" data-jogo="${j}"><span>${lv?"● AO VIVO":"SEMANA "+d.wk} · ${p.w}-${p.l}${p.t?"-"+p.t:""}</span><em>abrir ›</em></button>
+    return `<div class="cf-oc"><div class="cf-oh"><span>${lv?"● AO VIVO":"SEMANA "+d.wk} · ${p.w}-${p.l}${p.t?"-"+p.t:""}</span>${odsVerMais("semana:"+j)}</div>
     <div class="cf-or"><img src="img/l/${X[1]}.webp" alt=""><b>${esc(X[0])}</b><i class="${p.w>p.l?"v":""}">${p.w}</i></div><div class="cf-or"><img src="img/l/${Y[1]}.webp" alt=""><b>${esc(Y[0])}</b><i class="${p.l>p.w?"v":""}">${p.l}</i></div>
     <div class="cf-tri">${odsBtn(kk+":1",kk,"1",`${X[0]} vence ${Y[0]}`,oo[0],null)}${odsBtn(kk+":x",kk,"X",`${X[0]} x ${Y[0]}: empate`,oo[1],null)}${odsBtn(kk+":2",kk,"2",`${Y[0]} vence ${X[0]}`,oo[2],null)}</div></div>`}).join("")}</div>`;
   h+=abaOdds(a,b,EST.tot[a],EST.tot[b],EST.proj[a],EST.proj[b],s);
@@ -4025,20 +4064,20 @@ function cfNav(a,b,i){const d=DADOS;const A=T(a),B=T(b);const sc=placar(EST.tot[
 
 /* Início: carrossel da BETLOYDE (cartões estilo casa de aposta, na nossa identidade) */
 function cfOddCard(m,j,lbl){const d=DADOS;const [x,y]=m,X=T(x),Y=T(y);const ss=simula(x,y);const oo=casa(x,y,ss);const kk="j"+d.wk+"-"+x+"-"+y;const p=placar(EST.tot[x],EST.tot[y]);const lv=momento(x,y).vivo;
-  return `<div class="cf-oc${lbl?" dest":""}"><button type="button" class="cf-oh" data-jogo="${j}"><span>${lbl?lbl+" · ":""}${lv?"● AO VIVO":"SEMANA "+d.wk}</span><em>abrir ›</em></button>
+  return `<div class="cf-oc${lbl?" dest":""}"><div class="cf-oh"><span>${lbl?lbl+" · ":""}${lv?"● AO VIVO":"SEMANA "+d.wk}</span>${odsVerMais("semana:"+j)}</div>
   <div class="cf-or"><img src="img/l/${X[1]}.webp" alt=""><b>${esc(X[0])}</b><i class="${p.w>p.l?"v":""}">${p.w}</i></div><div class="cf-or"><img src="img/l/${Y[1]}.webp" alt=""><b>${esc(Y[0])}</b><i class="${p.l>p.w?"v":""}">${p.l}</i></div>
   <div class="cf-ml">RESULTADO DA SEMANA</div>
   <div class="cf-tri">${odsBtn(kk+":1",kk,"1",`${X[0]} vence ${Y[0]}`,oo[0],null)}${odsBtn(kk+":x",kk,"X",`${X[0]} x ${Y[0]}: empate`,oo[1],null)}${odsBtn(kk+":2",kk,"2",`${Y[0]} vence ${X[0]}`,oo[2],null)}</div></div>`}
 function cfComboCard(){const d=DADOS;const L=d.mt.map(([a,b])=>({a,b,s:simula(a,b)})).filter(x=>Math.max(x.s.pa,x.s.pb)<0.995);if(L.length<2)return "";
   const fav=L.map(x=>x.s.pa>=x.s.pb?{t:x.a,o:x.b,p:x.s.pa}:{t:x.b,o:x.a,p:x.s.pb});const p=fav.reduce((x,y)=>x*y.p,1);const od=odsSim(p);const key="rod"+d.wk+":mfav";
-  return `<div class="cf-oc cf-big"><div class="cf-oh"><span>💥 BIG ODD · COMBINADA</span><em>semana ${d.wk}</em></div><div class="cf-bgl">${fav.map(f=>`<img src="img/l/${T(f.t)[1]}.webp" alt="" title="${esc(T(f.t)[0])}">`).join("")}</div>
+  return `<div class="cf-oc cf-big"><div class="cf-oh"><span>💥 BIG ODD · COMBINADA</span>${odsVerMais("semana")}</div><div class="cf-bgl">${fav.map(f=>`<img src="img/l/${T(f.t)[1]}.webp" alt="" title="${esc(T(f.t)[0])}">`).join("")}</div>
   <div class="cf-ml">TODOS OS FAVORITOS VENCEM</div><small class="cf-bgs">${fav.map(f=>esc(T(f.t)[3]||T(f.t)[0])).join(" + ")}</small>
   <div class="cf-tri um">${odsBtn(key,key,"Múltipla de "+fav.length,`Todos os favoritos: ${fav.map(f=>T(f.t)[0]).join(" + ")}`,od,p,0,{sel:fav.map(f=>[f.t,f.o])})}</div></div>`}
 function cfPropCards(n){const d=DADOS;const G=d.nba||{};const sp=d.cur;if(!Object.keys(G).length)return "";
   const L=d.P.filter(p=>!p.fora&&p.slot!==13&&p.avx&&(p.gd||[]).includes(sp)&&!(G[p.pro]&&G[p.pro].fim)&&p.inj!=="OUT"&&!(noticia(p)&&noticia(p).st==="OUT")).sort((a,b)=>(b.nota||0)-(a.nota||0)).slice(0,n||4);
   return L.map(p=>{const S=odsSimJ(p),V=S.V,N=S.N;const mu=V.reduce((x,o)=>x+o[0],0)/N;const ln=Math.max(0.5,(S.cur[0]||0)+0.5,Math.round(mu)-0.5);const po=V.filter(o=>o[0]>ln).length/N;const o=precifica([po,1-po]);if(o.susp)return "";
     const l=String(ln).replace(".",",");const k=`pp${sp}-${p.id}-0`;const nm=p.n;const g=G[p.pro];
-    return `<div class="cf-oc cf-pr"><div class="cf-oh"><span>🎯 JOGADOR DO DIA${S.live?" · ● AO VIVO":""}</span><em>${esc(T(p.t)[3]||"")}</em></div>
+    return `<div class="cf-oc cf-pr"><div class="cf-oh"><span>🎯 JOGADOR DO DIA${S.live?" · ● AO VIVO":""}</span>${odsVerMais("jogadores:"+p.id)}</div>
     <div class="cf-prj">${face(p.id,p.n,"cf-ft")}<div><b>${esc(p.n)}</b><small>${g?cfSit(g):""}</small></div></div>
     <div class="cf-ml">PONTOS HOJE · LINHA ${l}</div>${cfBarra(p,sp,0,ln,"o","pts")}
     <div class="cf-tri dois">${odsBtn(k+":o:"+ln,k,"Mais de "+l,`${nm} mais de ${l} pts hoje`,o[0],po)}${odsBtn(k+":u:"+ln,k,"Menos de "+l,`${nm} menos de ${l} pts hoje`,o[1],1-po)}</div></div>`}).join("")}
@@ -4047,7 +4086,7 @@ function cfRoloHome(ordem,mais){const d=DADOS;const L=[];
   ordem.filter(o=>!mais||o.i!==mais.i).forEach(o=>L.push(cfOddCard(o.m,o.i,"")));
   let c="";try{c=cfComboCard()}catch(e){}let pr="";try{pr=cfPropCards()}catch(e){}
   L.splice(Math.min(2,L.length),0,c);L.push(pr);
-  return `<div class="hn-h"><span class="hn-tag">BETLOYDE · O QUE TEM NA CASA</span><button type="button" class="hn-lk" data-ir="odds">todas ›</button></div><div class="cf-rolo hn-bet-rolo">${L.join("")}</div>${odsBil().length?odsBilhete():""}`}
+  return `<div class="hn-h"><span class="hn-tag">BETLOYDE · O QUE TEM NA CASA</span><button type="button" class="hn-lk" data-ir="odds">todas ›</button></div><div class="cf-rolo hn-bet-rolo">${L.join("")}</div>`}
 
 
 /* v6 (Uxley): barra de progresso ao vivo, andamento das apostas, totais do time, banner dos caras do dia */
@@ -4090,15 +4129,23 @@ function bnLinha(v){const F=bnFeitos(v).filter(f=>f.lab);const L=[`${v[0]} PTS`]
 function bnFrase(p,v){const nm=p.n.split(" ").slice(-1)[0];const n10=[0,1,2,3,4].filter(i=>v[i]>=10).length;
   if(n10>=3)return `${nm} fez triplo-duplo: ${v[0]} pts, ${v[1]} reb, ${v[2]} ast.`;const F=bnFeitos(v);
   if(F.length)return `${nm} ${F[0].fr}${F[1]?` e ${F[1].fr.split(": ").pop()}`:""}.`;return `${nm}: ${v[0]} pontos em ${v[12]||"?"} minutos.`}
+function bnLesoes(){const d=DADOS;const G=d.nba||{};const out=[];
+  d.P.filter(p=>!p.fora&&TIMES[p.t]).forEach(p=>{const nw=noticia(p);let tipo=null,fato="";
+    if(nw){tipo=nw.st==="OUT"?"FORA":nw.st==="IN"?"VOLTOU":"DÚVIDA";fato=nw.nota||""}
+    else if(p.inj==="OUT"&&p.slot!==13){tipo="FORA";fato="status OUT na ESPN"}
+    else if(p.inj==="DAY_TO_DAY"){tipo="DÚVIDA";fato="dia a dia (DTD) na ESPN"}
+    if(!tipo)return;const g=G[p.pro];const jogo=g?`${g.live?"● ":""}${esc(g.op)} · ${esc(g.st)}`:"sem jogo hoje";
+    out.push({ord:(nw?0:10)+(tipo==="FORA"?0:tipo==="DÚVIDA"?1:2)-(p.slot<12?0.5:0)-((p.nota||0)/100),h:`<div class="bn-c bn-les ${tipo==="VOLTOU"?"ok":tipo==="FORA"?"out":"dtd"}" data-pj="${p.id}"><div class="bn-f">${face(p.id,p.n,"bn-ft")}</div><div class="bn-t"><span class="bn-ss"><span class="bn-s">${tipo}</span>${p.slot<12?'<span class="bn-s">TITULAR</span>':""}</span><b class="bn-n">${esc(p.n)}</b><span class="bn-tm"><img src="img/l/${T(p.t)[1]}.webp" alt="">${esc(p.t===11?"Luiz":T(p.t)[0])}${p.slot>=12&&p.slot!==13?" · banco":p.slot===13?" · IR":""}</span><span class="bn-l bn-lf">${esc(fato)}</span><small class="bn-sub">${jogo}</small></div><i class="bn-k">LESÕES</i></div>`})});
+  return out.sort((a,b)=>a.ord-b.ord).slice(0,6).map(x=>x.h)}
 function cfBanner(){const d=DADOS;let sp=d.cur;const tem=s=>d.P.some(p=>p.dl&&p.dl[s]);if(!tem(sp))sp=d.last;if(!tem(sp))return "";
-  const L=d.P.filter(p=>p.dl&&p.dl[sp]).map(p=>({p,v:p.dl[sp]})).sort((a,b)=>bnValor(b.v)-bnValor(a.v)).slice(0,7);if(!L.length)return "";
+  const L=d.P.filter(p=>p.dl&&p.dl[sp]).map(p=>({p,v:p.dl[sp]})).sort((a,b)=>bnValor(b.v)-bnValor(a.v)).slice(0,10);if(!L.length)return "";
   const G=sp===d.cur?(d.nba||{}):{};
   const cards=L.map(({p,v},k)=>{const X=T(p.t);const st=bnLinha(v);const sub=[[`${v[7]}/${v[8]} FG`,"FG"],[`${v[9]}/${v[10]} FT`,"FT"],[`${v[5]} 3PM`,"3PM"],[`${v[1]} REB`,"REB"],[`${v[2]} AST`,"AST"],[`${v[3]} STL`,"STL"],[`${v[4]} BLK`,"BLK"],[`${v[6]} TO`,"TO"]].filter(([t,kk])=>!st.split(" · ").some(z=>z.endsWith(" "+kk))).map(z=>z[0]).concat(v[12]?[`${v[12]} min`]:[]).join(" · ");const g=G[p.pro];
-    return `<div class="bn-c" data-pj="${p.id}"><div class="bn-f">${face(p.id,p.n,"bn-ft")}</div><div class="bn-t"><span class="bn-ss">${bnSelos(v,k).map(x=>`<span class="bn-s">${x}</span>`).join("")}</span><b class="bn-n">${esc(p.n)}</b><span class="bn-tm"><img src="img/l/${X[1]}.webp" alt="">${esc(p.t===11?"Luiz":X[0])}${v[11]>=12?" · no banco":""}</span><span class="bn-l">${st}</span><small class="bn-sub">${sub}${g?" · "+(g.live?"● "+esc(g.st):g.fim?"final":esc(g.st)):""}</small></div><i class="bn-k">${k+1}º DO DIA</i></div>`}).join("");
-  return `<div class="hn-h"><span class="hn-tag">OS CARAS DO DIA · ${sp===d.cur?"HOJE":esc(spRot(sp).toUpperCase())}</span></div><div class="bn" id="hnBan"><div class="bn-rolo">${cards}</div><div class="bn-dots">${L.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div></div>`}
+    return `<div class="bn-c" data-pj="${p.id}"><div class="bn-f">${face(p.id,p.n,"bn-ft")}</div><div class="bn-t"><span class="bn-ss">${bnSelos(v,k).concat(v[11]>=12&&v[11]!==13?["NO BANCO 🤡"]:[]).slice(0,2).map(x=>`<span class="bn-s">${x}</span>`).join("")}</span><b class="bn-n">${esc(p.n)}</b><span class="bn-tm"><img src="img/l/${X[1]}.webp" alt="">${esc(p.t===11?"Luiz":X[0])}${v[11]>=12?" · no banco":""}</span><span class="bn-l">${st}</span><small class="bn-sub">${sub}${g?" · "+(g.live?"● "+esc(g.st):g.fim?"final":esc(g.st)):""}</small></div><i class="bn-k">${k+1}º DO DIA</i></div>`});const Ls=bnLesoes();const mix=[];let li=0;cards.forEach((c,k)=>{mix.push(c);if(k%3===2&&li<Ls.length)mix.push(Ls[li++])});while(li<Ls.length&&mix.length<12)mix.push(Ls[li++]);
+  return `<div class="hn-h"><span class="hn-tag">OS CARAS DO DIA · ${sp===d.cur?"HOJE":esc(spRot(sp).toUpperCase())}</span></div><div class="bn" id="hnBan"><div class="bn-rolo">${mix.join("")}</div>${mix.length>10?`<div class="bn-dots"><span class="bn-cnt">1/${mix.length}</span></div>`:`<div class="bn-dots">${mix.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div>`}</div>`}
 (function(){let pausa=0;setInterval(()=>{const b=document.querySelector("#hnBan .bn-rolo");if(!b||document.hidden||Date.now()<pausa||document.getElementById("popFicha"))return;const w=b.clientWidth;const n=b.children.length;if(!w||n<2)return;const i=Math.round(b.scrollLeft/w);b.scrollTo({left:((i+1)%n)*w,behavior:"smooth"})},4000);
   ["touchstart","pointerdown","wheel"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest("#hnBan"))pausa=Date.now()+9000},{passive:true}));
-  document.addEventListener("scroll",e=>{const b=e.target;if(!b.classList||!b.classList.contains("bn-rolo"))return;const i=Math.round(b.scrollLeft/b.clientWidth);b.parentNode.querySelectorAll(".bn-dots i").forEach((x,k)=>x.classList.toggle("on",k===i))},true)})();
+  document.addEventListener("scroll",e=>{const b=e.target;if(!b.classList||!b.classList.contains("bn-rolo"))return;const i=Math.round(b.scrollLeft/b.clientWidth);b.parentNode.querySelectorAll(".bn-dots i").forEach((x,k)=>x.classList.toggle("on",k===i));const cn=b.parentNode.querySelector(".bn-cnt");if(cn)cn.textContent=(i+1)+"/"+b.children.length},true)})();
 
 
 function hnMeuCard(mo,meu,ehMeu){const d=DADOS;const [x,y]=mo.m;const eu=x===meu;const a=meu,b=eu?y:x;const A=T(a),B=T(b);const nm=X=>esc(X===T(11)?"Luiz ☀️":X[0]);
@@ -4113,16 +4160,21 @@ function hnMeuCard(mo,meu,ehMeu){const d=DADOS;const [x,y]=mo.m;const eu=x===meu
   const o=casa(x,y,s);const k="j"+d.wk+"-"+x+"-"+y;const X=T(x),Y=T(y);let odd;
   if(o.some(z=>z==="🔒"||z==="✓"||z==="✗"||isNaN(+z))){const pa=eu?s.pa:s.pb,pb=eu?s.pb:s.pa;const fav=pa>=pb?A:B;odd=`<div class="hm-ch">Chance de vitória: <b>${nm(fav)} ${Math.max(pa,pb)>0.995?"+99%":pct(Math.max(pa,pb))}</b> · mercado decidido</div>`}
   else odd=`<div class="cf-tri hm-tri">${odsBtn(k+":1",k,"1 · "+(X[3]||X[0]),`${X[0]} vence ${Y[0]}`,o[0],s.pa)}${odsBtn(k+":x",k,"X · empate",`${X[0]} x ${Y[0]}: empate`,o[1],s.pe)}${odsBtn(k+":2",k,"2 · "+(Y[3]||Y[0]),`${Y[0]} vence ${X[0]}`,o[2],s.pb)}</div>`;
-  const n=d.mt.length;const pos=mo.i;
-  return `<div class="hn-h"><span class="hn-tag">${ehMeu?"Seu confronto":`Confronto ${pos+1}/${n}`}</span><button type="button" class="hn-lk" data-ir="jogo-${mo.i}">abrir ›</button></div>
-  <div class="hn-meu hm2" id="hmCard"><div class="hm-top"><button type="button" class="jn-seta" data-hmnav="${(pos+n-1)%n}" aria-label="confronto anterior">${CF_L}</button>
-   <button type="button" class="hm-mid" data-ir="jogo-${mo.i}"><img src="img/l/${A[1]}.webp" alt=""><span class="hn-pl"><b>${sc.w} – ${sc.l}</b>${sc.t?`<em>${sc.t} empate${sc.t>1?"s":""}</em>`:""}<small>${nm(A)} x ${nm(B)} · semana ${d.wk}</small></span><img src="img/l/${B[1]}.webp" alt=""></button>
-   <button type="button" class="jn-seta" data-hmnav="${(pos+1)%n}" aria-label="próximo confronto">${CF_R}</button></div>
-  ${odd}<div class="hm-dots">${d.mt.map((_,j)=>`<i class="${j===pos?"on":""}"></i>`).join("")}</div></div>`}
+  return `<div class="hn-meu hm2 hm-sl" data-ehmeu="${ehMeu?1:0}" data-pos="${mo.i}">${odsVerMais("semana:"+mo.i)}<button type="button" class="hm-mid" data-ir="jogo-${mo.i}"><img src="img/l/${A[1]}.webp" alt=""><span class="hn-pl"><b>${sc.w} – ${sc.l}</b>${sc.t?`<em>${sc.t} empate${sc.t>1?"s":""}</em>`:""}<small>${nm(A)} x ${nm(B)} · semana ${d.wk}</small></span><img src="img/l/${B[1]}.webp" alt=""></button>${odd}</div>`}
+function hnRoloConf(ordem,mo,meu){const d=DADOS;const n=d.mt.length;const L=d.mt.map((m,i)=>({m,i,sc:placar(EST.tot[m[0]],EST.tot[m[1]]),s:simula(m[0],m[1])}));
+  const ini=mo?mo.i:0;
+  return `<div class="hn-h"><span class="hn-tag" id="hmTit">${mo?"Seu confronto":`Confronto 1/${n}`}</span><button type="button" class="hn-lk" id="hmAbre" data-ir="jogo-${ini}">abrir ›</button></div>
+  <div class="hm-car" id="hmCar" data-ini="${ini}" data-n="${n}"><div class="hm-rolo">${L.map(o=>hnMeuCard(o,o.m.includes(meu)?meu:o.m[0],!!(mo&&o.i===mo.i))).join("")}</div><div class="hm-dots">${L.map((_,j)=>`<i class="${j===ini?"on":""}"></i>`).join("")}</div></div>`}
+function hmPinta(r){const c=r.closest("#hmCar");if(!c)return;const w=r.clientWidth;if(!w)return;const i=Math.round(r.scrollLeft/w);const sl=r.children[i];if(!sl)return;
+  c.querySelectorAll(".hm-dots i").forEach((x,k)=>x.classList.toggle("on",k===i));const t=document.getElementById("hmTit"),ab=document.getElementById("hmAbre");const p=+sl.dataset.pos;
+  if(t)t.textContent=sl.dataset.ehmeu==="1"?"Seu confronto":`Confronto ${p+1}/${c.dataset.n}`;if(ab)ab.dataset.ir="jogo-"+p;UI.hmI=p}
+document.addEventListener("scroll",e=>{const r=e.target;if(!r.classList||!r.classList.contains("hm-rolo"))return;const i=Math.round(r.scrollLeft/(r.clientWidth||1));if(r._i===i)return;r._i=i;hmPinta(r)},true);
+new MutationObserver(()=>{const c=document.getElementById("hmCar");if(!c||c.dataset.ok)return;c.dataset.ok=1;const r=c.querySelector(".hm-rolo");let i=+c.dataset.ini;
+  if(UI.hmI!=null){const k=[...r.children].findIndex(x=>+x.dataset.pos===UI.hmI);if(k>=0)i=k}
+  requestAnimationFrame(()=>{r.style.scrollBehavior="auto";r.scrollLeft=i*r.clientWidth;r.style.scrollBehavior="";hmPinta(r)})}).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});
 document.addEventListener("click",e=>{const x=e.target.closest("[data-hmnav],[data-hmi]");if(!x)return;e.preventDefault();e.stopPropagation();
   if(x.dataset.hmnav!=null){UI.hmI=+x.dataset.hmnav;const y=scrollY;render();scrollTo(0,y)}else mostrarAviso("● = jogadores em quadra agora · ⏳ = titulares que ainda vão jogar hoje")},true);
-(function(){let x0=null,y0=0;document.addEventListener("touchstart",e=>{const c=e.target.closest&&e.target.closest("#hmCard");x0=c?e.touches[0].clientX:null;y0=c?e.touches[0].clientY:0},{passive:true});
-  document.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<50||Math.abs(dy)>Math.abs(dx))return;const b=document.querySelectorAll("#hmCard [data-hmnav]")[dx<0?1:0];if(b)b.click()},{passive:true})})();
+
 const hmNav=1;
 
 
@@ -4143,7 +4195,7 @@ function odsBloco(a,b,i,mk){const d=DADOS;const A=T(a),B=T(b);const nmT=X=>esc(X
   else{const s=simula(a,b);o=casa(a,b,s);p=[s.pa,s.pe,s.pb];k="j"+d.wk+"-"+a+"-"+b;const sc=placar(EST.tot[a],EST.tot[b]);sa=sc.w;sb=sc.l;dec=o.some(x=>x==="🔒")||o.every(x=>x==="✓"||x==="✗");stx="semana "+d.wk+" · dia "+dia+"/7"}
   if(dec){const fa=p[0]>=p[2];return {dec:true,h:`<button type="button" class="ob-dec" data-cfodds="${i}"><img src="img/l/${A[1]}.webp" alt=""><b>${esc(A[3]||A[0])} ${sa} x ${sb} ${esc(B[3]||B[0])}</b><img src="img/l/${B[1]}.webp" alt=""><span>🔒 decidido · ${nmT(fa?A:B)} ${Math.max(p[0],p[2])>0.995?"+99%":pct(Math.max(p[0],p[2]))}</span></button>`}}
   const vs=(+sa)>(+sb)?1:(+sb)>(+sa)?2:0;
-  return {dec:false,h:`<div class="ob"><div class="ob-st">${M.vivo?'<i class="lv">●</i> AO VIVO · ':""}${stx}</div><div class="ob-row"><button type="button" class="ob-tm" data-cfodds="${i}"><span class="ob-t"><img src="img/l/${A[1]}.webp" alt=""><b>${nmT(A)}</b><i class="${vs===1?"v":""}">${sa}</i></span><span class="ob-t"><img src="img/l/${B[1]}.webp" alt=""><b>${nmT(B)}</b><i class="${vs===2?"v":""}">${sb}</i></span></button>
+  return {dec:false,h:`<div class="ob" id="ob-${i}"><div class="ob-st">${M.vivo?'<i class="lv">●</i> AO VIVO · ':""}${stx}</div><div class="ob-row"><button type="button" class="ob-tm" data-cfodds="${i}"><span class="ob-t"><img src="img/l/${A[1]}.webp" alt=""><b>${nmT(A)}</b><i class="${vs===1?"v":""}">${sa}</i></span><span class="ob-t"><img src="img/l/${B[1]}.webp" alt=""><b>${nmT(B)}</b><i class="${vs===2?"v":""}">${sb}</i></span></button>
    <div class="ob-od"><div class="ob-h"><span>1</span><span>X</span><span>2</span></div><div class="ob-b">${odsBtn(k+":1",k,"",desc[0],o[0],p[0])}${odsBtn(k+":x",k,"",desc[1],o[1],p[1])}${odsBtn(k+":2",k,"",desc[2],o[2],p[2])}</div></div></div>
    <button type="button" class="ob-all" data-cfodds="${i}">Todas as apostas deste confronto ›</button></div>`}}
 function odsLista(mk,soVivo){const d=DADOS;const L=d.mt.map((m,i)=>({m,i})).filter(({m})=>!soVivo||momento(m[0],m[1]).vivo).map(({m,i})=>odsBloco(m[0],m[1],i,mk));
@@ -4153,7 +4205,7 @@ function odsListaPag(pag){const mk=odsMkPad(pag);if(mk==="dia"&&!Object.keys(DAD
   return odsDestaques()+odsMkSel(odsMkPad(pag))+odsLista(odsMkPad(pag),false)}
 function odsJogLinha(p){const d=DADOS;const sp=d.cur;const S=odsSimJ(p),V=S.V,N=S.N;const mu=V.reduce((x,o)=>x+o[0],0)/N;const ln=Math.max(0.5,(S.cur[0]||0)+0.5,Math.round(mu)-0.5);const po=V.filter(o=>o[0]>ln).length/N;const o=precifica([po,1-po]);
   const l=String(ln).replace(".",",");const k=`pp${sp}-${p.id}-0`;const g=(d.nba||{})[p.pro];const ab=UI.odsAbreJ&&UI.odsAbreJ[p.id];
-  return `<div class="oj"><div class="oj-row">${face(p.id,p.n,"oj-ft")}<div class="oj-n"><b>${esc(p.n)}</b><small>${esc(T(p.t)[3]||T(p.t)[0])}${p.slot>=12?" · banco":""} · pts ${l}</small></div>
+  return `<div class="oj" id="oj-${p.id}"><div class="oj-row">${face(p.id,p.n,"oj-ft")}<div class="oj-n"><b>${esc(p.n)}</b><small>${esc(T(p.t)[3]||T(p.t)[0])}${p.slot>=12?" · banco":""} · pts ${l}</small></div>
    <div class="ob-b dois">${o.susp?'<span class="ods-b off"><b>🔒</b></span>':odsBtn(k+":o:"+ln,k,"MAIS",`${p.n} mais de ${l} pts hoje`,o[0],po)+odsBtn(k+":u:"+ln,k,"MENOS",`${p.n} menos de ${l} pts hoje`,o[1],1-po)}</div></div>
    ${cfBarra(p,sp,0,ln,"o","pts")}<button type="button" class="ob-all" data-odspj="${p.id}">${ab?"fechar ▴":"rebotes, assistências, tocos, faixas… ▾"}</button>${ab?`<div class="ods-pj-in">${odsPropHTML(p,sp)}</div>`:""}</div>`}
 function odsJogLista(soVivo){let L=odsJogHoje();if(soVivo)L=L.filter(odsVivoJ);if(!L.length)return `<div class="cf-vz">${soVivo?"Nenhum jogador em quadra agora.":"Ninguém mais joga hoje. Volta amanhã."}</div>`;
@@ -4162,7 +4214,7 @@ function odsJogLista(soVivo){let L=odsJogHoje();if(soVivo)L=L.filter(odsVivoJ);i
 function odsAoVivo(){const tem=Object.keys(DADOS.nba||{}).length;const mk=UI.odsMk||(tem?"dia":"semana");const b=odsLista(mk,true);
   return (b?odsMkSel(mk)+b:`<div class="cf-vz">Nenhum confronto com jogo rolando agora.</div>`)+odsJogLista(true)}
 function odsCupom(){const w=lulas();const bil=odsBil();const ab=w.ap.filter(a=>a.st==="aberta");if(!bil.length&&!ab.length)return "";let h="";
-  if(bil.length){const tot=bil.reduce((x,y)=>x*(+y.o||1),1);h+=`<button type="button" class="cp-l cp-bil" data-odsa="bilhete"><span>🧾 <b>${bil.length}</b> seleç${bil.length>1?"ões":"ão"} · odd <b>${odsFmt(tot)}</b></span><em>APOSTAR ›</em></button>`}
+  if(bil.length){const tot=bil.reduce((x,y)=>x*(+y.o||1),1);h+=`<button type="button" class="cp-l cp-bil" data-cpsheet><span>🧾 <b>${bil.length}</b> seleç${bil.length>1?"ões":"ão"} · odd <b>${odsFmt(tot)}</b></span><em>APOSTAR ›</em></button>`}
   if(ab.length){const v=ab.reduce((x,a)=>x+a.v,0),r=ab.reduce((x,a)=>x+a.v*(+a.o||0),0);h+=`<button type="button" class="cp-l" data-odsa="apostas"><span>🎟 <b>${ab.length}</b> aberta${ab.length>1?"s":""} · ${fmtL(v)} em jogo · pode ganhar <b>${fmtL(r)}</b></span><em>ver ›</em></button>`}
   return `<div class="cupom">${h}</div>`}
 /* liquida aposta de categoria (c{semana}-{a}-{b}-{cat}) pelo histórico da ESPN */
@@ -4174,6 +4226,25 @@ document.addEventListener("click",e=>{const x=e.target.closest("[data-cfodds],[d
   if(x.dataset.cfodds!=null){e.preventDefault();e.stopPropagation();UI.subJogo="odds";ir("jogo-"+x.dataset.cfodds);return}
   if(x.dataset.odsa&&x.dataset.odsa!==UI.odsAba){UI.odsMk=null;if(rota()!=="odds"){UI.odsAba=x.dataset.odsa;e.stopPropagation();ir("odds")}}},true);
 document.addEventListener("change",e=>{if(e.target.id==="odsMk"){UI.odsMk=e.target.value;render()}});
+
+
+/* v16: toda odd aposta; bilhete em folha por cima em qualquer tela; "ver mais ›" leva à aba Odds focada */
+{const _oa2=odsAvalia;odsAvalia=function(it){const k=it&&it.k||"";let m;
+  if((m=/^h(\d+)-(\d+)-(\d+):(-?[\d.]+):(1|2)$/.exec(k))){const r=odsRes(+m[1],+m[2],+m[3]);if(!r)return null;const c=r.w-r.l+(+m[4])>0;return (m[5]==="1")===c?"g":"p"}
+  if((m=/^t(\d+)-(\d+)-(\d+):(a|b):([\d.]+):(o|u)$/.exec(k))){const r=odsRes(+m[1],+m[2],+m[3]);if(!r)return null;const v=m[4]==="a"?r.w:r.l;return (m[6]==="o")===(v>+m[5])?"g":"p"}
+  if((m=/^e(\d+)-(\d+)-(\d+):(\d+)_(\d+)_(\d+)$/.exec(k))){const r=odsRes(+m[1],+m[2],+m[3]);if(!r)return null;return r.w===+m[4]&&r.l===+m[5]&&(r.t||0)===+m[6]?"g":"p"}
+  return _oa2(it)}}
+function odsVerMais(alvo){return `<button type="button" class="vm-lk" data-odsir="${alvo}">ver mais ›</button>`}
+function cpGlobal(){document.getElementById("cupomG")?.remove();if(rota()==="odds")return;const bil=odsBil();if(!bil.length)return;const tot=bil.reduce((x,y)=>x*(+y.o||1),1);const h=`<div class="cupom"><button type="button" class="cp-l cp-bil" data-cpsheet><span>🧾 <b>${bil.length}</b> seleç${bil.length>1?"ões":"ão"} · odd <b>${odsFmt(tot)}</b></span><em>APOSTAR ›</em></button></div>`;const el=document.createElement("div");el.id="cupomG";el.innerHTML=h;document.body.appendChild(el)}
+function cpSheet(){document.getElementById("cpSheet")?.remove();if(!UI.cpSheet)return;if(!odsBil().length){UI.cpSheet=0;return}
+  const el=document.createElement("div");el.id="cpSheet";el.className="cp-fundo";el.innerHTML=`<div class="cp-folha"><div class="cp-cab"><span class="hn-tag">BILHETE</span><button type="button" class="cp-x" data-cpfecha aria-label="fechar">✕</button></div>${odsBilhete()}</div>`;
+  el.addEventListener("click",e=>{if(e.target===el||e.target.closest("[data-cpfecha]")){UI.cpSheet=0;el.remove()}});document.body.appendChild(el)}
+{const _r=render;render=function(){const ap=lulas().ap.filter(a=>a.st==="aberta").length;_r.apply(this,arguments);try{cpGlobal()}catch(e){}
+  try{const ap2=lulas().ap.filter(a=>a.st==="aberta").length;if(UI.cpSheet&&ap2>ap){UI.cpSheet=0;mostrarAviso&&mostrarAviso("✅ Aposta feita. Ela aparece no cupom e em Minhas apostas.")}cpSheet()}catch(e){}
+  if(rota()==="odds"&&UI.odsFoco){const f=UI.odsFoco;UI.odsFoco=null;setTimeout(()=>{const el=document.getElementById(f);if(el){el.classList.add("foco");el.scrollIntoView({block:"center"});setTimeout(()=>el.classList.remove("foco"),2400)}},60)}}}
+document.addEventListener("click",e=>{const x=e.target.closest("[data-odsir],[data-cpsheet]");if(!x)return;e.preventDefault();e.stopPropagation();
+  if(x.dataset.cpsheet!=null){UI.cpSheet=1;cpSheet();return}
+  const [aba,alvo]=x.dataset.odsir.split(":");UI.odsAba=aba;UI.odsMk=aba==="semana"?"semana":null;UI.odsFoco=alvo?(aba==="jogadores"?"oj-"+alvo:"ob-"+alvo):null;if(aba==="jogadores")UI.odsTodosJ=1;ir("odds")},true);
 
 /* ---------- jogadores da noite ---------- */
 function vDesempenhos(){return vNoite()}
