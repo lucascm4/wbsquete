@@ -2992,6 +2992,18 @@ span.oj-ft.ini{display:grid;place-items:center;font:400 15px Anton,Impact,sans-s
 .hm-i{all:unset;cursor:pointer;color:#d6b260;font-size:13px;margin-left:4px}
 .hm-dots{display:flex;justify-content:center;gap:4px;margin-top:7px}.hm-dots i{width:6px;height:6px;border-radius:3px;background:#5a4a2a}.hm-dots i.on{width:14px;background:#ffd400}
 .hm-ctx{margin-top:8px!important}
+
+/* v14 cartão limpo */
+.hn-meu.hm2{padding:8px 8px 7px}
+.hm2 .hn-pl b{font-size:38px;line-height:1}.hm2 .hm-mid img{width:44px;height:44px}
+.hm-tri{gap:8px!important;margin:8px 4px 0!important}
+.hm-tri .ods-b{min-height:0!important;height:auto!important;padding:5px 4px 4px!important;gap:2px!important;border-radius:8px!important;box-shadow:inset 0 0 0 1px #d6b260!important;background:#141010!important}
+.hm-tri .ods-b small{font-size:9px!important;line-height:1!important;letter-spacing:.05em;color:#bfae86!important}
+.hm-tri .ods-b b{font-size:19px!important;line-height:1!important;margin:1px 0}
+.hm-tri .ods-b em{font-size:8.5px!important;line-height:1!important;color:#8f805e!important}
+.hm-tri .ods-b.on{background:#ffd400!important}
+.hm-ch{display:block;width:fit-content;margin:8px auto 0;padding:4px 12px!important;border-radius:999px!important;font-size:11.5px!important;border-width:1px!important}
+.hm-dots{margin-top:7px}
 </style>
 </head><body>
 </style>
@@ -3026,7 +3038,7 @@ span.oj-ft.ini{display:grid;place-items:center;font:400 15px Anton,Impact,sans-s
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261130073000";
+const VERSAO_PAINEL="20261130075000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -4106,7 +4118,7 @@ function hnMeuCard(mo,meu,ehMeu){const d=DADOS;const [x,y]=mo.m;const eu=x===meu
   <div class="hn-meu hm2" id="hmCard"><div class="hm-top"><button type="button" class="jn-seta" data-hmnav="${(pos+n-1)%n}" aria-label="confronto anterior">${CF_L}</button>
    <button type="button" class="hm-mid" data-ir="jogo-${mo.i}"><img src="img/l/${A[1]}.webp" alt=""><span class="hn-pl"><b>${sc.w} – ${sc.l}</b>${sc.t?`<em>${sc.t} empate${sc.t>1?"s":""}</em>`:""}<small>${nm(A)} x ${nm(B)} · semana ${d.wk}</small></span><img src="img/l/${B[1]}.webp" alt=""></button>
    <button type="button" class="jn-seta" data-hmnav="${(pos+1)%n}" aria-label="próximo confronto">${CF_R}</button></div>
-  ${ctx?`<div class="hm-ctx">${ctx}</div>`:""}${odd}<div class="hm-dots">${d.mt.map((_,j)=>`<i class="${j===pos?"on":""}"></i>`).join("")}</div></div>`}
+  ${odd}<div class="hm-dots">${d.mt.map((_,j)=>`<i class="${j===pos?"on":""}"></i>`).join("")}</div></div>`}
 document.addEventListener("click",e=>{const x=e.target.closest("[data-hmnav],[data-hmi]");if(!x)return;e.preventDefault();e.stopPropagation();
   if(x.dataset.hmnav!=null){UI.hmI=+x.dataset.hmnav;const y=scrollY;render();scrollTo(0,y)}else mostrarAviso("● = jogadores em quadra agora · ⏳ = titulares que ainda vão jogar hoje")},true);
 (function(){let x0=null,y0=0;document.addEventListener("touchstart",e=>{const c=e.target.closest&&e.target.closest("#hmCard");x0=c?e.touches[0].clientX:null;y0=c?e.touches[0].clientY:0},{passive:true});
