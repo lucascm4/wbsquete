@@ -3054,7 +3054,7 @@ html.rolou .topo img.belt{height:auto}
 .tabbar{-webkit-transform:translateZ(0);transform:translateZ(0)}
 .ptr{position:fixed;top:calc(env(safe-area-inset-top,0px) + 54px);left:50%;transform:translateX(-50%);z-index:90;background:#ffd400;color:#000;border:2px solid #000;border-radius:999px;padding:5px 12px;font:800 12px system-ui,sans-serif;box-shadow:2px 2px 0 #000;pointer-events:none}
 @media (max-width:899px){
- body.tem-tabbar #btnAtualiza,body.tem-tabbar #btnEu{display:none!important}
+ body.tem-tabbar #btnAtualiza{display:none!important}
  #hdVolta{display:none!important;margin-right:6px}
  body.fora-inicio #hdVolta{display:grid!important}
  body.fora-inicio.tem-tabbar .topo img.belt{height:28px}
@@ -3066,6 +3066,19 @@ html.rolou .topo img.belt{height:auto}
 .ods-b.trv b{color:#8f8676!important;display:inline-flex;align-items:center;gap:3px}.ods-b.trv b i{font-style:normal;font-size:.55em;filter:grayscale(1);opacity:.85}
 .ods-b.trv small{color:#8f8676!important}.ods-b.trv em{display:none!important}
 .cf-rolo .cf-tri .ods-b em{display:none}
+
+@media (max-width:899px){body.tem-tabbar #btnEu{display:flex!important;padding:0!important;background:none!important;border:0!important;margin-left:auto}
+ body.tem-tabbar #btnEu span{display:none}body.tem-tabbar #btnEu img{width:38px;height:38px;border-radius:50%;border:2px solid #d6b260;object-fit:cover;background:#fff}
+ body.tem-tabbar #btnLula{margin-left:8px}}
+.hm-sl{display:flex!important;flex-direction:column}.hm-sl .vm-lk{position:static!important;order:9;align-self:flex-end;margin:6px 4px 0}
+.cf-tri>.ods-b.trv,.ob-b>.ods-b.trv,.mk2-b>.ods-b.trv,.mk2-g>.ods-b.trv{width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+.hm-sl{align-items:stretch!important}
+@keyframes cpSobe{0%{transform:translateY(24px);opacity:0}55%{transform:translateY(-4px);opacity:1}75%{transform:scale(1.03)}100%{transform:none}}
+.cp-l.cpSobe{animation:cpSobe .55s ease-out}
+.cp-vz{cursor:default;justify-content:center;color:#cfc6b0}
+.od-pad.alto{height:150px}
+body:has(#cupomG) main{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))!important}
 </style>
 </head><body>
 </style>
@@ -3100,7 +3113,7 @@ html.rolou .topo img.belt{height:auto}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261130101500";
+const VERSAO_PAINEL="20261130104500";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -4230,9 +4243,9 @@ function odsJogLista(soVivo){let L=odsJogHoje();if(soVivo)L=L.filter(odsVivoJ);i
   return `<div class="ob-sep">JOGADOR DO DIA · PONTOS · ${tot} jogador${tot>1?"es":""}</div>`+L.map(odsJogLinha).join("")+(tot>L.length?`<button type="button" class="ods-mais" data-odstodosj>ver os ${tot} →</button>`:"")}
 function odsAoVivo(){const tem=Object.keys(DADOS.nba||{}).length;const mk=UI.odsMk||(tem?"dia":"semana");const b=odsLista(mk,true);
   return (b?odsMkSel(mk)+b:`<div class="cf-vz">Nenhum confronto com jogo rolando agora.</div>`)+odsJogLista(true)}
-function odsCupom(){const w=lulas();const bil=odsBil();const ab=w.ap.filter(a=>a.st==="aberta");if(!bil.length&&!ab.length)return "";let h="";
-  if(bil.length){const tot=bil.reduce((x,y)=>x*(+y.o||1),1);h+=`<button type="button" class="cp-l cp-bil" data-cpsheet><span>🧾 <b>${bil.length}</b> seleç${bil.length>1?"ões":"ão"} · odd <b>${odsFmt(tot)}</b></span><em>APOSTAR ›</em></button>`}
-  if(ab.length){const v=ab.reduce((x,a)=>x+a.v,0),r=ab.reduce((x,a)=>x+a.v*(+a.o||0),0);h+=`<button type="button" class="cp-l" data-odsa="apostas"><span>🎟 <b>${ab.length}</b> aberta${ab.length>1?"s":""} · ${fmtL(v)} em jogo · pode ganhar <b>${fmtL(r)}</b></span><em>ver ›</em></button>`}
+function odsCupom(sempre){const w=lulas();const bil=odsBil();const ab=w.ap.filter(a=>a.st==="aberta");if(!bil.length&&!ab.length&&!sempre)return "";let h="";const novo=bil.length&&bil.length!==UI._bilN;UI._bilN=bil.length;
+  if(bil.length){const tot=bil.reduce((x,y)=>x*(+y.o||1),1);h+=`<button type="button" class="cp-l cp-bil${novo?" cpSobe":""}" data-cpsheet><span>🧾 <b>${bil.length}</b> seleç${bil.length>1?"ões":"ão"} · odd <b>${odsFmt(tot)}</b></span><em>APOSTAR ›</em></button>`}
+  if(ab.length){const v=ab.reduce((x,a)=>x+a.v,0),r=ab.reduce((x,a)=>x+a.v*(+a.o||0),0);h+=`<button type="button" class="cp-l" data-odsa="apostas"><span>🎟 <b>${ab.length}</b> aberta${ab.length>1?"s":""} · ${fmtL(v)} em jogo · pode ganhar <b>${fmtL(r)}</b></span><em>ver ›</em></button>`}else h+=`<div class="cp-l cp-vz"><span>🎟 nenhuma aposta aberta</span></div>`;
   return `<div class="cupom">${h}</div>`}
 /* liquida aposta de categoria (c{semana}-{a}-{b}-{cat}) pelo histórico da ESPN */
 {const _oa=odsAvalia;odsAvalia=function(it){const m=/^c(\d+)-(\d+)-(\d+)-(\d+):(1|x|2)$/.exec(it&&it.k||"");if(!m)return _oa(it);
@@ -4252,7 +4265,7 @@ document.addEventListener("change",e=>{if(e.target.id==="odsMk"){UI.odsMk=e.targ
   if((m=/^e(\d+)-(\d+)-(\d+):(\d+)_(\d+)_(\d+)$/.exec(k))){const r=odsRes(+m[1],+m[2],+m[3]);if(!r)return null;return r.w===+m[4]&&r.l===+m[5]&&(r.t||0)===+m[6]?"g":"p"}
   return _oa2(it)}}
 function odsVerMais(alvo){return `<button type="button" class="vm-lk" data-odsir="${alvo}">ver mais ›</button>`}
-function cpGlobal(){document.getElementById("cupomG")?.remove();if(rota()==="odds")return;const bil=odsBil();if(!bil.length)return;const tot=bil.reduce((x,y)=>x*(+y.o||1),1);const h=`<div class="cupom"><button type="button" class="cp-l cp-bil" data-cpsheet><span>🧾 <b>${bil.length}</b> seleç${bil.length>1?"ões":"ão"} · odd <b>${odsFmt(tot)}</b></span><em>APOSTAR ›</em></button></div>`;const el=document.createElement("div");el.id="cupomG";el.innerHTML=h;document.body.appendChild(el)}
+function cpGlobal(){document.getElementById("cupomG")?.remove();if(rota()==="odds")return;const bil=odsBil();if(!bil.length){UI._bilN=0;return}const novo=bil.length!==UI._bilN;UI._bilN=bil.length;const tot=bil.reduce((x,y)=>x*(+y.o||1),1);const h=`<div class="cupom"><button type="button" class="cp-l cp-bil${novo?" cpSobe":""}" data-cpsheet><span>🧾 <b>${bil.length}</b> seleç${bil.length>1?"ões":"ão"} · odd <b>${odsFmt(tot)}</b></span><em>APOSTAR ›</em></button></div>`;const el=document.createElement("div");el.id="cupomG";el.innerHTML=h;document.body.appendChild(el)}
 function cpSheet(){document.getElementById("cpSheet")?.remove();if(!UI.cpSheet)return;if(!odsBil().length){UI.cpSheet=0;return}
   const el=document.createElement("div");el.id="cpSheet";el.className="cp-fundo";el.innerHTML=`<div class="cp-folha"><div class="cp-cab"><span class="hn-tag">BILHETE</span><button type="button" class="cp-x" data-cpfecha aria-label="fechar">✕</button></div>${odsBilhete()}</div>`;
   el.addEventListener("click",e=>{if(e.target===el||e.target.closest("[data-cpfecha]")){UI.cpSheet=0;el.remove()}});document.body.appendChild(el)}
@@ -4282,6 +4295,15 @@ addEventListener("hashchange",()=>setTimeout(tabVivo,0));
 document.addEventListener("click",e=>{const b=e.target.closest("#tbMaisBt");if(!b)return;setTimeout(()=>{const m=document.getElementById("tbMais");if(!m||m.querySelector("[data-conta]"))return;const t=meuTime();
   m.insertAdjacentHTML("beforeend",`${t?`<a href="#" data-conta="trocar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>Trocar de time</a><a href="#" data-conta="sair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Sair</a>`:""}`)},0)});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-conta]");if(!a)return;e.preventDefault();document.getElementById("tbMais").hidden=true;if(a.dataset.conta==="trocar")loginTela(0);else sairLogin()},true);
+
+
+/* v21: escudo do time no topo abre o confronto do usuário; vem antes do saldo */
+function topoEu(){const b=document.getElementById("btnEu"),l=document.getElementById("btnLula");if(!b)return;
+  b.onclick=e=>{e.preventDefault();e.stopPropagation();const id=meuTime();if(!id){popCadastro();return}const k=DADOS?DADOS.mt.findIndex(m=>m.includes(id)):-1;if(k>=0){UI.subJogo="jogadores";ir("jogo-"+k)}};
+  if(l&&b.nextElementSibling!==l)l.parentNode.insertBefore(b,l)}
+{const _ce=chipEu;chipEu=function(){_ce.apply(this,arguments);try{topoEu()}catch(e){}}}
+{const _cl=chipLula;chipLula=function(){_cl.apply(this,arguments);try{topoEu()}catch(e){}}}
+{const _r3=render;render=function(){_r3.apply(this,arguments);try{topoEu()}catch(e){}}}
 
 /* ---------- jogadores da noite ---------- */
 function vDesempenhos(){return vNoite()}
@@ -5408,7 +5430,7 @@ function vOdds(){
   const pills=`<div class="od-chips" role="group" aria-label="Mercados">${chips.map(([k,n])=>`<button type="button" class="od-chip" data-odsa="${k}" aria-pressed="${aba===k||(aba==="bilhete"&&k==="apostas")}">${n}</button>`).join("")}</div>`;
   let corpo="";
   try{corpo=aba==="aovivo"?odsAoVivo():aba==="hoje"?odsListaPag("hoje"):aba==="semana"?odsListaPag("semana"):aba==="jogadores"?odsJogLista(false):aba==="ranking"?odsRanking():aba==="apostas"?odsApostas():aba==="redacao"?odsRedacao():aba==="bilhete"?odsBilhete():odsTemporada()}catch(e){console.error(e);corpo=`<div class="card vazio">A casa caiu montando esse mercado (${esc(e.message)}).</div>`}
-  return `${lulaAvisos()}${pills}${corpo}<div class="od-pad"></div>${odsCupom()}`}
+  return `${lulaAvisos()}${pills}${corpo}<div class="od-pad${odsBil().length?" alto":""}"></div>${odsCupom(1)}`}
 function odsTemporada(){
   const d=DADOS;const S=simTemporada();const ids=d.teams.map(t=>t.id);
   const ord=k=>ids.slice().sort((x,y)=>S[y][k]-S[x][k]);
