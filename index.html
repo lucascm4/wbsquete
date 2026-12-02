@@ -2365,6 +2365,7 @@ span.ods-ft{display:grid;place-items:center;font-size:11px}
 .ods-dn small{color:var(--apagado);font-size:10px;font-weight:700}
 .ods-dia{flex-wrap:wrap}.ods-dia .ods-dn{flex-basis:100%}.ods-dia .ods-par{flex:1 1 100%}.ods-dia .ods-par .ods-b{flex:1 1 0}
 .lula-rk.eu{background:rgba(255,212,0,.08)}
+.fch .fch-st{font-size:16px;width:22px;text-align:center;flex:none}.fch .fch-tx{flex:1;min-width:0;display:flex;flex-direction:column}.fch .fch-tx b{font-size:13.5px;line-height:1.25}.fch .fch-tx small{font-size:12px;opacity:.75}.fch .fch-v{flex:none;font-weight:800;font-size:14px}.fch.g .fch-v{color:#12a150}.fch.r .fch-v{color:#d4121c}.fch.d .fch-v{opacity:.6;font-size:12px}
 .lula-pos{font-family:var(--display);font-size:20px;color:var(--ouro);width:22px;text-align:center;flex:none}
 .lula-val{display:flex;flex-direction:column;align-items:flex-end;flex:none}
 .lula-val b{font-family:var(--display);font-weight:400;font-size:20px;color:var(--amarelo)}
@@ -3425,7 +3426,7 @@ body[data-r23="aovivo"] .busca-box{margin:6px 0 2px}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261202172200";
+const VERSAO_PAINEL="20261202174500";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -5978,7 +5979,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-odsb],[dat
     const txt=`🧾 *BILHETE NA BETLOYDE*\n${b.map(x=>`▸ ${x.d} @ ${x.o}`).join("\n")}\nOdd total: ${odsFmt(tot)} · 🦑 ${fmtL(v)} → 🦑 ${fmtL(tot*v)} Lulas\n(de brincadeira, a vergonha é de verdade)`;
     const ok=()=>{t.textContent="Copiado ✓";setTimeout(()=>{t.textContent="Copiar pro grupo"},1800)};
     try{navigator.clipboard.writeText(txt).then(ok,()=>prompt("Copie o bilhete:",txt))}catch(err){prompt("Copie o bilhete:",txt)}return}});
-document.addEventListener("change",e=>{if(e.target.id==="odsA"){UI.odsA=+e.target.value;render()}if(e.target.id==="odsB"){UI.odsB=+e.target.value;render()}if(e.target.id==="odsTimeJ"){UI.odsTimeJ=+e.target.value;render()}});
+document.addEventListener("change",e=>{if(e.target.id==="odsA"){UI.odsA=+e.target.value;render()}if(e.target.id==="odsB"){UI.odsB=+e.target.value;render()}if(e.target.id==="odsTimeJ"){UI.odsTimeJ=+e.target.value;render()}if(e.target.id==="odsFech"){UI.odsFech=+e.target.value;render()}});
 document.addEventListener("input",e=>{if(e.target.id==="odsValor"){const w=lulas();const b=odsBil();const modo=b.length>1?(UI.odsModo||"mult"):"mult";const n=modo==="mult"?1:b.length;UI.odsValor=Math.min(Math.floor(w.saldo/n),Math.max(1,+e.target.value||1));const tot=b.reduce((x,y)=>x*(+y.o||1),1);const ret=modo==="mult"?tot*UI.odsValor:b.reduce((x,y)=>x+(+y.o)*UI.odsValor,0);const el=e.target.closest(".ods-tot");if(el){const s=el.querySelectorAll("span b");if(modo==="simples"&&s[0])s[0].textContent="🦑 "+fmtL(UI.odsValor*n);if(s[1])s[1].textContent="🦑 "+fmtL(ret)}const lv=document.getElementById("luVal");if(lv)lv.textContent=fmtL(UI.odsValor*n)}});
 
 /* ---------- HOJE: mercados do dia (só os titulares de hoje; fecha quando o jogo começa) ---------- */
@@ -6053,8 +6054,26 @@ function odsRanking(){odsRkCarrega();const t=meuTime(),pin=t&&pinGuardado(t);
   return `<div class="card ods-card"><div class="bloco-tit">🦑 RANKING DE LULAS <small>patrimônio = na mão + em jogo</small></div>${entrar}
    <div class="ods-lista">${L.map(linha).join("")}</div>
    ${maior?`<div class="lula-av ok">💰 Maior green da liga: ${esc(T(maior.id)[0])}, +${fmtL(maior.r.maior)} Lulas numa aposta só.</div>`:""}
-   <p class="mk-nota">👑 = o mais rico da BETLOYDE. 🪦 = quem mais deixou Lulas na casa. Atualiza quando cada um abre o app. Lulas não valem nada, mas o print do ranking vale muito no grupo.</p></div>`}
+   <p class="mk-nota">👑 = o mais rico da BETLOYDE. 🪦 = quem mais deixou Lulas na casa. Atualiza quando cada um abre o app. Lulas não valem nada, mas o print do ranking vale muito no grupo.</p></div>`+odsFechadas()}
 
+
+
+/* ---------- APOSTAS FECHADAS DA LIGA (leitura da tabela lulas) ---------- */
+const LU_AP={rows:null,ld:false,t:0};
+function odsApCarrega(){if(LU_AP.ld)return;if(LU_AP.rows&&Date.now()-LU_AP.t<60000)return;LU_AP.ld=true;
+  sbGet("lulas?select=team,dados").then(r=>{LU_AP.rows=r}).catch(()=>{}).finally(()=>{LU_AP.ld=false;LU_AP.t=Date.now();if(rota()==="odds"&&UI.odsAba==="ranking")render()})}
+function odsFechadas(){odsApCarrega();
+  if(!LU_AP.rows)return `<div class="card ods-card"><div class="bloco-tit">📜 APOSTAS FECHADAS</div><div class="vazio">Buscando os bilhetes…</div></div>`;
+  const ft=UI.odsFech||0,nome=t=>String(t||"").replace(/\bDiabo\b/g,"Luiz ☀️");
+  let L=[];LU_AP.rows.forEach(r=>((r.dados&&r.dados.ap)||[]).forEach(a=>{if(a.st!=="aberta")L.push({t:r.team,a})}));
+  const tot={};L.forEach(x=>{const o=tot[x.t]||(tot[x.t]={g:0,r:0,l:0});if(luGreen(x.a))o.g++;else if(x.a.st==="red")o.r++;o.l+=(x.a.ret||0)-x.a.v});
+  if(ft)L=L.filter(x=>x.t===ft);L.sort((x,y)=>(y.a.fim||y.a.ts||0)-(x.a.fim||x.a.ts||0));
+  const dt=ms=>{if(!ms)return"";const d=new Date(ms);return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")};
+  const sel=`<div class="ods-escolhe"><select id="odsFech" class="sel" aria-label="Time"><option value="0">Todos os times</option>${Object.keys(TIMES).map(Number).map(id=>`<option value="${id}" ${id===ft?"selected":""}>${esc(T(id)[0])}${tot[id]?` · ${tot[id].g}✅ ${tot[id].r}❌`:""}</option>`).join("")}</select></div>`;
+  const res=ft&&tot[ft]?`<div class="lula-av ${tot[ft].l>=0?"ok":"ko"}">${esc(T(ft)[0])}: ${tot[ft].g} green, ${tot[ft].r} red · ${tot[ft].l>=0?"+":"−"}${fmtL(Math.abs(tot[ft].l))} Lulas nas fechadas</div>`:"";
+  const lin=L.map(({t,a})=>{const g=luGreen(a),dv=a.st==="devolvida",lc=(a.ret||0)-a.v;const tit=(a.it||[]).map(i=>nome(i.d)).filter(Boolean).join(" + ")||"Aposta";
+    return `<div class="ods-row fch ${g?"g":dv?"d":"r"}"><span class="fch-st">${g?"✅":dv?"↩":"❌"}</span><span class="fch-tx"><b>${esc(tit)}</b><small>${esc(T(t)[0])} · ${fmtL(a.v)} 🦑 @${(+a.o||0).toFixed(2)} · ${dt(a.fim||a.ts)}</small></span><span class="fch-v">${dv?"devolvida":(lc>=0?"+":"−")+fmtL(Math.abs(g?lc:a.v))}</span></div>`}).join("");
+  return `<div class="card ods-card"><div class="bloco-tit">📜 APOSTAS FECHADAS <small>green, red e devolvidas de cada um</small></div>${sel}${res}<div class="ods-lista">${lin||'<div class="vazio">Nenhuma aposta fechada ainda.</div>'}</div></div>`}
 
 /* ---------- BBM: ranking do Basketball Monster (punt TO) e curva da paciência ---------- */
 const BBMR={};((window.BBM&&BBM.ids)||[]).forEach((id,i)=>{if(id)BBMR[id]=i+1});
