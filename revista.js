@@ -1,1 +1,1 @@
-window.REVISTA={"n":33,"titulo":"Terça das viradas","data":"02/12","capa":"img/revista/033.jpg","link":"https://claude.ai/artifact/QCZacCMkUnZtJGHtf9FBWT#ed33"};
+window.REVISTA={"n":34,"titulo":"Quarta da ressaca","data":"03/12","capa":"img/revista/034.jpg","link":"https://claude.ai/artifact/QCZacCMkUnZtJGHtf9FBWT#ed34"};
