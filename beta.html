@@ -3391,6 +3391,13 @@ body[data-r23="aovivo"] .busca-box{margin:6px 0 2px}
 #app table.lj td{color:#111!important}
 #app table.lj .ft{border:2px solid #d6b260;box-shadow:0 0 0 1.5px #000}
 #app table.lj tbody td.esp{color:#6b5e45!important}
+/* v-luiz 06/12: ranking legível no creme + # por categoria + rótulos das props */
+#app .lj .rk-n{color:#b3121a!important}#app .lj tr.fora .rk-n{color:#8a7a5a!important}#app .lj .rk-n.alt{color:#1d5fa8!important}
+#app .lj td .crk{display:block;font:700 9.5px/1.15 system-ui,sans-serif;font-style:normal;color:#7a6a4a!important;margin-top:1px;letter-spacing:0}
+#app .lj td .crk.top{color:#c8101c!important}
+.ods-pj-in .ods-pl-t{color:#fff4d6!important}
+.ods-pj-in .ods-ln{color:#ffd400!important;background:#2c1f1f!important}
+
 </style>
 </head><body>
 </style>
@@ -4719,7 +4726,11 @@ function tabelaDes(L,sp,RKV){
     if(c["FG%"]>=1.8)Ls.push([`${n1(st[7])}/${n1(st[8])} FG`,"bom",c["FG%"]]);if(c["FG%"]<=-1.8)Ls.push([`${n1(st[7])}/${n1(st[8])} FG`,"ruim",-c["FG%"]]);
     if(c["FT%"]>=1.8)Ls.push([`${n1(st[9])}/${n1(st[10])} FT`,"bom",c["FT%"]]);if(c["FT%"]<=-1.8)Ls.push([`${n1(st[9])}/${n1(st[10])} FT`,"ruim",-c["FT%"]]);
     return Ls.sort((a,b)=>b[2]-a[2]).slice(0,3).map(([t,k])=>`<span class="dz ${k}">${t}</span>`).join("")};
-  const cel=(r,k,i,txt,cls)=>`<td class="${cls||""} ${nivel(k==="TO"?(r.c&&r.c.TO<0?r.c.TO:0):r.c&&r.c[k])}">${txt??n1(r.s[i])}</td>`;
+  const CRK={};{const val={"FG%":r=>r.s[8]>0?(r.c&&r.c["FG%"]!=null?r.c["FG%"]:r.s[7]/r.s[8]):null,"FT%":r=>r.s[10]>0?(r.c&&r.c["FT%"]!=null?r.c["FT%"]:r.s[9]/r.s[10]):null,TO:r=>-r.s[6]};
+    MAP.forEach(([k,i])=>{if(!val[k])val[k]=r=>r.s[i]});
+    Object.entries(val).forEach(([k,f])=>{const v=L.map(r=>[r.p.id,f(r)]).filter(x=>x[1]!=null);v.sort((a,b)=>b[1]-a[1]);const m={};let rk=0,prev;v.forEach((x,j)=>{if(j===0||x[1]!==prev)rk=j+1;prev=x[1];m[x[0]]=rk});CRK[k]=m})}
+  const crk=(k,id)=>{const n=CRK[k]&&CRK[k][id];return n?`<em class="crk${n<=3?" top":""}">#${n}</em>`:""};
+  const cel=(r,k,i,txt,cls)=>`<td class="${cls||""} ${nivel(k==="TO"?(r.c&&r.c.TO<0?r.c.TO:0):r.c&&r.c[k])}">${txt??n1(r.s[i])}${crk(k,r.p.id)}</td>`;
   const linha=r=>{const p=r.p,st=r.s;const varios=sp==="sem"||ehRange(sp)||ehMedia(sp);
     window._LJ=window._LJ||{};window._LJ[p.id]=r;
     return `<tr style="--cor:${T(r.t)[4]}" class="clic ${r.slot>=12?"fora":""}" data-pj="${p.id}" data-nome="${esc(semAcento(p.n+" "+T(r.t)[0]))}"><td class="jg"><div class="jg-in">${face(p.id,p.n,"")}<div><b>${rkTag(RKV,p.id)}${esc(p.n)}</b><small>${subJog(r.t,null,`${varios&&r.g?`<span>${jp(r.g,p,sp)} j</span>`:""}${r.slot>=12&&!varios?'<span class="tag banco">BANCO</span>':""}`)}</small><small class="dzs">${destaque(r)}</small></div></div></td>
