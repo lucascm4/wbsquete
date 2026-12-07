@@ -4664,9 +4664,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("#tbMaisBt");if(!
 /* v21: dias da semana anterior no confronto (box do dia da ESPN, guardado no aparelho) */
 const BOX21={vai:{}};
 function wkDe(sp){return sp<=6?1:Math.floor((sp-7)/7)+2}
-function box21(sp){if(BOX.dias[sp])return BOX.dias[sp];const c=lerCache("wbs.box."+sp);if(c&&c.linhas){BOX.dias[sp]=c.linhas;Object.assign(BOX.meta,c.meta||{});return c.linhas}
+// box de um dia já encerrado (para liquidar apostas de dias da semana anterior). null = ainda carregando ou o dia não fechou.
+function boxFech(sp){const L=box21(sp);if(!L)return null;if(BOX21.fe&&BOX21.fe[sp])return L;
+  const q=BOX21.q&&BOX21.q[sp];if(q&&Date.now()-q>10*60000){delete BOX.dias[sp];BOX21.vai[sp]=0;box21(sp)}return null}
+function box21(sp){BOX21.fe=BOX21.fe||{};BOX21.q=BOX21.q||{};if(BOX.dias[sp])return BOX.dias[sp];const c=lerCache("wbs.box."+sp);if(c&&c.linhas){BOX.dias[sp]=c.linhas;BOX21.fe[sp]=1;Object.assign(BOX.meta,c.meta||{});return c.linhas}
   if(!BOX21.vai[sp]){BOX21.vai[sp]=1;baixarDia(sp).then(r=>{const m={};r.linhas.forEach(l=>{const x=r.meta[l[0]];if(x)m[l[0]]={n:x.n,pos:x.pos,pro:x.pro,el:x.el}});
-    BOX.dias[sp]=r.linhas;Object.assign(BOX.meta,m);if(diaFechado(sp,r.quando))gravarCache("wbs.box."+sp,{quando:r.quando,linhas:r.linhas,meta:m});render()}).catch(()=>{BOX21.vai[sp]=2;render()})}
+    BOX.dias[sp]=r.linhas;Object.assign(BOX.meta,m);BOX21.q[sp]=r.quando;if(diaFechado(sp,r.quando)){BOX21.fe[sp]=1;gravarCache("wbs.box."+sp,{quando:r.quando,linhas:r.linhas,meta:m})}try{if(logado())odsLiquidar()}catch(e){}render()}).catch(()=>{BOX21.vai[sp]=2;render()})}
   return null}
 function cfGruposPass(t,sp){const L=box21(sp);const joga=[];if(!L)return {joga,ja:[],nao:[],carregando:BOX21.vai[sp]===2?2:1};const d=DADOS;
   L.filter(l=>l[1]===t).forEach(l=>{const id=l[0],slot=l[2],v=l.slice(3,14),min=l[14]||0;
@@ -5913,16 +5916,22 @@ function odsAvalia(it){const k=it.k,sp=it.s||{};let m;
     if(r==="90s"||r==="90n"){const t=H.some(h=>Math.max(h[3][0],h[3][1])===9);return (r==="90s")===t?"g":"p"}
     if(r==="es"||r==="en"){const t=H.some(h=>h[3][0]===h[3][1]);return (r==="es")===t?"g":"p"}
     if(/^z\d$/.test(r)){const c=(sp.z||[]).filter(([a,b])=>{const x=odsRes(wk,a,b);return x&&x.w>x.l}).length;return ({z0:c===0,z1:c===1,z2:c>=2}[r])?"g":"p"}}
-  if((m=/^dia(\d+)-(\d+)-(\d+):(\w)$/.exec(k))){const sp=+m[1],d=DADOS;if(sp<d.s0)return "v";if(sp>=d.cur)return null;
+  if((m=/^dia(\d+)-(\d+)-(\d+):(\w)$/.exec(k))){const sp=+m[1],d=DADOS;if(sp<d.s0){const L=boxFech(sp);if(!L)return null;const tot=t=>{let z=zero();L.forEach(l=>{if(l[1]===t&&l[2]<12)z=soma(z,l.slice(3,14))});return z};const sc=placar(tot(+m[2]),tot(+m[3]));return ({"1":sc.w>sc.l,x:sc.w===sc.l,"2":sc.l>sc.w}[m[4]])?"g":"p"}if(sp>=d.cur)return null;
     const sc=placar((d.D[+m[2]]||{})[sp]||zero(),(d.D[+m[3]]||{})[sp]||zero());return ({"1":sc.w>sc.l,x:sc.w===sc.l,"2":sc.l>sc.w}[m[4]])?"g":"p"}
-  if((m=/^p([pfd])(\d+)-(\d+)(?:-(\d+))?:(.+)$/.exec(k))){const tp=m[1],sp=+m[2],d=DADOS;if(sp<d.s0)return "v";const pl=d.P.find(q=>q.id===+m[3]);const ln=pl&&pl.dl&&pl.dl[sp];const g=pl&&(d.nba||{})[pl.pro];
-    if(!ln){if(sp<d.cur)return "v";return null}if(sp===d.cur&&!(g&&g.fim))return null;
+  if((m=/^p([pfd])(\d+)-(\d+)(?:-(\d+))?:(.+)$/.exec(k))){const tp=m[1],sp=+m[2],d=DADOS;let ln,g;
+    if(sp<d.s0){const L=boxFech(sp);if(!L)return null;const l=L.find(x=>x[0]===+m[3]);if(!l)return "v";ln=l.slice(3,14)} // dia de semana passada: lê o box fechado daquele dia
+    else{const pl=d.P.find(q=>q.id===+m[3]);ln=pl&&pl.dl&&pl.dl[sp];g=pl&&(d.nba||{})[pl.pro];
+    if(!ln){if(sp<d.cur)return "v";return null}if(sp===d.cur&&!(g&&g.fim))return null}
     if(tp==="p"){const [ou,lv]=m[5].split(":");const v=+ln[+m[4]]||0;return (ou==="o"?v>+lv:v<+lv)?"g":"p"}
     if(tp==="f"){const [lo,hi]=m[5].split("_").map(Number);const v=+ln[+m[4]]||0;return v>=lo&&v<=hi?"g":"p"}
     if(tp==="d"){const [q,sn]=m[5].split(":");const n=[0,1,2,3,4].filter(i=>(+ln[i]||0)>=10).length;const ok=q==="dd"?n>=2:n>=3;return (sn==="s")===ok?"g":"p"}}
   if(/^red:/.test(k)){const v=redVer(k);return v?v.r:null} // quem valida é o admin (login da Iguana)
   return null} // temporada: liquida no fim da fase regular / da final
 function odsLiquidar(){const w=lulas();let mudou=false;
+  // conserto 07/12: apostas de domingo (dia da semana anterior) eram devolvidas na virada da semana sem olhar o resultado
+  w.ap.filter(a=>a.st==="devolvida"&&!a.rv&&(a.fim||0)>=Date.UTC(2026,11,6)).forEach(a=>{const R=a.it.map(odsAvalia);if(R.includes(null))return;a.rv=1;mudou=true;
+    if(R.includes("p")){a.st="red";w.saldo-=a.v;delete a.ret;w.novo.push(a.id)}
+    else if(R.some(x=>x==="g")){const oo=a.it.reduce((x,it,j)=>x*(R[j]==="v"?1:+it.o),1);a.st="green";a.o=Math.round(oo*100)/100;a.ret=Math.round(a.v*oo);w.saldo+=a.ret-a.v;w.novo.push(a.id)}});
   w.ap.filter(a=>a.st==="aberta").forEach(a=>{const R=a.it.map(odsAvalia);if(R.includes("p")){a.st="red";a.fim=Date.now();w.novo.push(a.id);mudou=true}
     else if(R.every(x=>x==="g"||x==="v")){const oo=a.it.reduce((x,it,j)=>x*(R[j]==="v"?1:+it.o),1);a.fim=Date.now();if(R.every(x=>x==="v")){a.st="devolvida";a.ret=a.v}else{a.st="green";a.o=Math.round(oo*100)/100;a.ret=Math.round(a.v*oo)}w.saldo+=a.ret;w.novo.push(a.id);mudou=true}});
   if(mudou)lulaSalva()}
