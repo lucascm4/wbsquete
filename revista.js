@@ -1,1 +1,1 @@
-window.REVISTA={"n":38,"titulo":"Embolou!","data":"07/12","capa":"img/revista/038.jpg","link":"https://claude.ai/artifact/QCZacCMkUnZtJGHtf9FBWT#ed38"};
+window.REVISTA={"n":39,"titulo":"A bola de cristal trincou","data":"08/12","capa":"img/revista/039.jpg","link":"https://claude.ai/artifact/QCZacCMkUnZtJGHtf9FBWT#ed39"};
