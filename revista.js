@@ -1,1 +1,1 @@
-window.REVISTA={"n":40,"titulo":"Descongela hoje!","data":"10/12","capa":"img/revista/040.jpg","link":"https://claude.ai/artifact/QCZacCMkUnZtJGHtf9FBWT#ed40"};
+window.REVISTA={"n":41,"titulo":"Hay definición en domingo","data":"11/12","capa":"img/revista/041.jpg","link":"https://claude.ai/artifact/QCZacCMkUnZtJGHtf9FBWT#ed41"};
