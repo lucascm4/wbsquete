@@ -3436,7 +3436,7 @@ body[data-r23="aovivo"] .busca-box{margin:6px 0 2px}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261211105000";
+const VERSAO_PAINEL="20261212005500";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -4873,7 +4873,7 @@ function abrirFicha(k){
   el.innerHTML=`<div class="pop-jog" role="dialog" aria-label="${esc(p.n)}" style="--cor:${T(r.t)[4]}"><div class="pj-barra"><button type="button" class="pj-volta" data-fecha aria-label="voltar">← Voltar</button>${navFicha(id,p.n)}</div>
    <div class="pj-topo">${face(p.id,p.n,"")}<div><span class="slot-sel">${x.slot}</span>${x.rk?`<span class="rk-n">#${x.rk} de ${x.n}</span>`:""}<b>${esc(p.n)}</b><small><img src="img/l/${T(r.t)[1]}.webp" alt=""> ${esc(T(r.t)[0])} · ${esc(T(r.t)[2])}${(sp==="sem"||ehRange(sp))?` · ${r.g} jogos`:""}${r.slot>=12?' · <u>estava no banco</u>':""}</small>${sp!=="sem"&&!ehMedia(sp)&&!ehRange(sp)?`<small>${jogoNBA(p,sp)}</small>`:ehMedia(sp)?`<small>média por jogo · ${r.g} jogos</small>`:""}</div></div>
    <div class="pj-grade">${cel.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join("")}</div></div>`;
-  el.addEventListener("click",e=>{if(e.target===el||e.target.closest("[data-fecha]"))fecharFichaU()});
+  el.addEventListener("click",e=>{if(e.target.closest("[data-fecha]"))fecharFichaU()});
   document.body.appendChild(el);
 }
 function abrirLegenda(k){
@@ -4881,7 +4881,7 @@ function abrirLegenda(k){
   el.innerHTML=`<div class="pop-jog pop-leg" role="dialog" aria-label="Legenda dos prêmios"><button type="button" class="pop-x" data-fecha aria-label="fechar">✕</button><h3>PRÊMIOS DO DIA</h3>
    ${PRINCIPAIS.concat(["PACOCA","TRAB","ULTRA"]).map(x=>`<div class="lg-i ${x===k?"ativo":""}">${selo(x)}<div><b>${PREMIO[x].n}</b><small>${PREMIO[x].d}${["PACOCA","TRAB","ULTRA","CULPADO"].includes(x)?" · só na semana, dentro do confronto":""}</small></div></div>`).join("")}
    <p>Na home aparecem os prêmios do dia. Dentro do confronto, aba Prêmios, tem os da semana.</p></div>`;
-  el.addEventListener("click",e=>{if(e.target===el||e.target.closest("[data-fecha]"))fecharFichaU()});document.body.appendChild(el);
+  el.addEventListener("click",e=>{if(e.target.closest("[data-fecha]"))fecharFichaU()});document.body.appendChild(el);
 }
 
 /* apelidos do Loydão: [apelido, frase]. Mídia antiga citada entre aspas; o resto cai no arquétipo */
@@ -5189,7 +5189,7 @@ function abrirJogador(id,perF){
   const tend=p.nota!=null&&p.nota7!=null?p.nota7-p.nota:null;
   const lei=leituraLoydao(p,zs,tend,T(t)[0]);
   const rks=[["Temporada",p.rk&&p.rk[0]],["7 dias",p.rk&&p.rk[1]],["Projetado",p.rkP],["Loydão",p.rkL]].filter(x=>x[1]);
-  fecharFicha();const el=document.createElement("div");el.className="pop-fundo";el.id="popFicha";
+  const velho=document.getElementById("popFicha");const el=document.createElement("div");el.className="pop-fundo";el.id="popFicha";
   el.innerHTML=`<div class="pop-jog pop-full" role="dialog" aria-label="${esc(p.n)}" style="--cor:${T(t)[4]}"><div class="pj-barra"><button type="button" class="pj-volta" data-fecha aria-label="voltar">← Voltar</button>${navFicha(p.id,p.n)}</div>
    <div class="pj-topo">${face(p.id,p.n,"")}<div><b>${esc(p.n)}</b>${(()=>{try{const m=DADOS.mt.find(x=>x.includes(t));const L=m?(premios(m[0],m[1],"sem")||[]):[];const mine=L.filter(x=>x.x&&x.x.p&&x.x.p.id===p.id);const tp=(()=>{const r=p.rk&&p.rk[0],r7=p.rk&&p.rk[1];const L=[];
   if(p.inj==="OUT"||(noticia(p)&&noticia(p).st==="OUT"))L.push(["🏥","ENFERMARIA","ruim"]);
@@ -5204,14 +5204,19 @@ function abrirJogador(id,perF){
    <div class="pj-pane" data-pane="num" ${(UI.fichaAba||"num")==="num"?"":"hidden"}><div class="pj-sec">PERÍODO</div>${filtroPer}${st?`<div class="pj-sub">${esc(rotPer(sp,1))}${(sp==="sem"||ehRange(sp))&&r.g?` · ${r.g?jp(r.g,p,sp):""} jogos (total)`:(ehMedia(sp)||r.ly)?` · média por jogo · ${jp(r.g,p,r.ly?"ly":sp)} jogos`:""}${r.rk?(r.ly?` · nível de <b>#${r.rk}</b> na régua de hoje`:` · <b>#${r.rk}</b> de ${r.n} no período`):""}</div><div class="pj-grade">${cel.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join("")}</div>`:`<p class="pj-txt">${r.carregando?(sp==="ly"?"Buscando a temporada passada…":"Buscando os boxes…"):sp==="ly"?"Não jogou na temporada passada.":"Não jogou nesse período."}</p>`}</div>
    <div class="pj-pane" data-pane="car" ${(UI.fichaAba||"num")==="car"?"":"hidden"}><div class="pj-sec">TEMPORADAS <button type="button" class="qq mini" data-expl aria-label="explicação">?</button></div><div class="expl" hidden>Toque no ano para abrir. As bolinhas são os times da liga por onde ele passou, na ordem: → largado e pego por outro, ⇄ troca. Antes de 25/26 os números são só dos jogos como titular na liga.</div>${carreira?carreira:`<p class="pj-txt">${typeof LY!=="undefined"&&LY[id]===undefined?"Buscando as temporadas anteriores…":"Nenhuma temporada anterior registrada na ESPN."}</p>`}</div>
    <div class="pj-pane" data-pane="jog" ${(UI.fichaAba||"num")==="jog"?"":"hidden"}>${jogos?`<div class="pj-sec">TODOS OS JOGOS 26/27 <small>${ult.length} jogos</small></div><div class="pj-scroll">${jogos}</div>`:`<p class="pj-txt">${typeof GL!=="undefined"&&GL[id]===undefined?"Buscando os jogos…":"Sem jogos nesta temporada."}</p>`}</div></div>`;
-  if(typeof LY!=="undefined"&&LY[id]===undefined)seasonPassada(id).then(()=>{const pop=document.getElementById("popFicha");if(pop&&pop.dataset.id==String(id)){const sc=pop.querySelector(".pop-full").scrollTop;abrirJogador(id,UI.fichaPer);const n2=document.querySelector("#popFicha .pop-full");if(n2)n2.scrollTop=sc}});
-  {const rer=()=>{const pop=document.getElementById("popFicha");if(pop&&pop.dataset.id==String(id)){const sc=pop.querySelector(".pop-full").scrollTop;abrirJogador(id,UI.fichaPer);const n2=document.querySelector("#popFicha .pop-full");if(n2)n2.scrollTop=sc}};
+  {const rer=()=>reFicha(id);if(typeof LY!=="undefined"&&LY[id]===undefined)seasonPassada(id).then(rer);
    if(typeof GL!=="undefined"&&GL[id]===undefined&&id>0)gameLog(id).then(rer);
    if(typeof BOX!=="undefined"&&!BOX.carregando&&DADOS&&Object.keys(BOX.dias).length<DADOS.cur-1){garantirBoxes(DADOS.cur).then(rer)}}
   el.dataset.id=id;if(!window.MUSEU){UI._fichaMuseu=id;precisaMuseu()}
-  el.addEventListener("click",e=>{const tb=e.target.closest("[data-ptab]");if(tb){e.stopPropagation();UI.fichaAba=tb.dataset.ptab;el.querySelectorAll("[data-ptab]").forEach(b=>b.setAttribute("aria-selected",b===tb));el.querySelectorAll("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!==UI.fichaAba);return}const q=e.target.closest("[data-expl]");if(q){e.stopPropagation();const x=q.parentNode.nextElementSibling;if(x&&x.classList.contains("expl"))x.hidden=!x.hidden;return}const b=e.target.closest("[data-fper]");if(b){e.stopPropagation();const v=b.dataset.fper;const sc=el.querySelector(".pop-full").scrollTop;abrirJogador(id,(v==="sem"||isNaN(+v))?v:+v);const n2=document.querySelector("#popFicha .pop-full");if(n2)n2.scrollTop=sc;return}if(e.target===el||e.target.closest("[data-fecha]"))fecharFichaU()});
-  document.body.appendChild(el);
+  el.addEventListener("click",e=>{const tb=e.target.closest("[data-ptab]");if(tb){e.stopPropagation();UI.fichaAba=tb.dataset.ptab;el.querySelectorAll("[data-ptab]").forEach(b=>b.setAttribute("aria-selected",b===tb));el.querySelectorAll("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!==UI.fichaAba);return}const q=e.target.closest("[data-expl]");if(q){e.stopPropagation();const x=q.parentNode.nextElementSibling;if(x&&x.classList.contains("expl"))x.hidden=!x.hidden;return}const b=e.target.closest("[data-fper]");if(b){e.stopPropagation();const v=b.dataset.fper;const sc=el.querySelector(".pop-full").scrollTop;abrirJogador(id,(v==="sem"||isNaN(+v))?v:+v);const n2=document.querySelector("#popFicha .pop-full");if(n2)n2.scrollTop=sc;return}if(e.target.closest("[data-fecha]"))fecharFichaU()});
+  if(velho&&velho.isConnected)velho.replaceWith(el);else{fecharFicha();document.body.appendChild(el)}
 }
+/* recarrega a ficha aberta quando chega dado novo: junta as chegadas e espera o dedo sair da tela */
+let _reF=null,_dedo=false;
+addEventListener("touchstart",()=>{_dedo=true},{passive:true,capture:true});
+addEventListener("touchend",()=>{_dedo=false},{passive:true,capture:true});addEventListener("touchcancel",()=>{_dedo=false},{passive:true,capture:true});
+function reFicha(id){clearTimeout(_reF);_reF=setTimeout(function vai(){const pop=document.getElementById("popFicha");if(!pop||pop.dataset.id!=String(id))return;if(_dedo){_reF=setTimeout(vai,300);return}
+  const sc=pop.querySelector(".pop-full").scrollTop;abrirJogador(id,UI.fichaPer);const n2=document.querySelector("#popFicha .pop-full");if(n2)n2.scrollTop=sc},450)}
 function fecharFicha(){const e=document.getElementById("popFicha");if(e)e.remove()}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")fecharFicha();if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.fj!=null){e.preventDefault();abrirFicha(+e.target.dataset.fj)}});
 function vSelecao(rows,sp,tabela){
@@ -7204,7 +7209,7 @@ function montarAtalhos(r){
   app.insertBefore(nav,ref)}
 
 /* logo ou nome de time da liga = abre o perfil do time */
-function timeDoClique(el){if(el&&el.closest&&el.closest("#btnEu,#menuEu,#popCad,#popRev,#popMk,.mk-fbox button,.mk-reac,.mk-comp"))return 0;
+function timeDoClique(el){if(el&&el.closest&&el.closest("#popFicha,#btnEu,#menuEu,#popCad,#popRev,#popMk,.mk-fbox button,.mk-reac,.mk-comp"))return 0;
   if(!el||el.closest("[data-ir],[data-sw],[data-mj],.rs-l,.pf-c,a[href],.cf-tb,.hn-j,.hn-meu,.av-cab,.prep-ag,.prep-times,[data-pact],.pac-dl-cab,button[data-ft],[data-sub],[data-jogo],.pilulas,select,input,.nav,.jogo-nav .jn-b,.atalhos"))return 0;
   const img=el.closest("img");if(img){const m=/img\/l\/([a-z0-9_-]+)\.webp/i.exec(img.getAttribute("src")||"");if(m){const id=Object.keys(TIMES).find(k=>TIMES[k][1]===m[1]);if(id&&!(location.hash==="#time-"+id))return +id}}
   const r=el.closest(".rosto");if(r){const i=r.querySelector("img");if(i&&i!==img)return timeDoClique(i)}
@@ -7214,7 +7219,7 @@ function timeDoClique(el){if(el&&el.closest&&el.closest("#btnEu,#menuEu,#popCad,
 (function(){let y=0,trav=false;new MutationObserver(()=>{const ab=!!document.getElementById("popFicha");if(ab&&!trav){y=scrollY;trav=true;const b=document.body.style;b.position="fixed";b.top=(-y)+"px";b.left="0";b.right="0";b.width="100%"}else if(!ab&&trav){trav=false;const b=document.body.style;b.position=b.top=b.left=b.right=b.width="";scrollTo(0,y)}}).observe(document.body,{childList:true})})();
 
 /* logo ou nome de time da liga = abre o perfil do time */
-function timeDoClique(el){if(el&&el.closest&&el.closest("#btnEu,#menuEu,#popCad,#popRev,#popMk,.mk-fbox button,.mk-reac,.mk-comp"))return 0;
+function timeDoClique(el){if(el&&el.closest&&el.closest("#popFicha,#btnEu,#menuEu,#popCad,#popRev,#popMk,.mk-fbox button,.mk-reac,.mk-comp"))return 0;
   if(!el||el.closest("[data-ir],[data-sw],[data-mj],.rs-l,.pf-c,a[href],.cf-tb,.hn-j,.hn-meu,.av-cab,.prep-ag,.prep-times,[data-pact],.pac-dl-cab,button[data-ft],[data-sub],[data-jogo],.pilulas,select,input,.nav,.jogo-nav .jn-b,.atalhos"))return 0;
   const img=el.closest("img");if(img){const m=/img\/l\/([a-z0-9_-]+)\.webp/i.exec(img.getAttribute("src")||"");if(m){const id=Object.keys(TIMES).find(k=>TIMES[k][1]===m[1]);if(id&&!(location.hash==="#time-"+id))return +id}}
   const r=el.closest(".rosto");if(r){const i=r.querySelector("img");if(i&&i!==img)return timeDoClique(i)}
@@ -7320,9 +7325,7 @@ function listaDaTela(orig){const esc0=(orig&&orig.closest(".du-col"))||document.
   return out}
 document.addEventListener("click",e=>{const el=e.target.closest("[data-pj],[data-fj],[data-pjn]");if(!el||e.target.closest("#popFicha"))return;try{UI.fichaLista=listaDaTela(el)}catch(x){}},true);
 /* deslizar o dedo na ficha também troca de jogador */
-(function(){let x0=null,y0=null;document.addEventListener("touchstart",e=>{if(!e.target.closest("#popFicha")||e.target.closest(".pj-scroll,.pj-tab,.cr-tj,.pilulas"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-  document.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<70||Math.abs(dy)>50)return;
-    const L=UI.fichaLista;const pop=document.getElementById("popFicha");if(!L||!pop||L.length<2)return;const b=pop.querySelector(dx<0?'.pj-seta[aria-label="próximo jogador"]':'.pj-seta[aria-label="jogador anterior"]');if(b)irFicha(+b.dataset.fnav)},{passive:true})})();
+/* troca de jogador por arrasto removida (12/12): mudava de jogador sem querer */
 
 setTimeout(checarVersao,4000);
 setTimeout(()=>{try{exigirLogin();chipLula()}catch(e){console.error(e)}},0);setInterval(()=>{try{chipLula()}catch(e){}},20000);
