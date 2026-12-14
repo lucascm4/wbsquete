@@ -1,1 +1,1 @@
-window.REVISTA={"n":41,"titulo":"Hay definición en domingo","data":"11/12","capa":"img/revista/041.jpg","link":"https://claude.ai/artifact/QCZacCMkUnZtJGHtf9FBWT#ed41"};
+window.REVISTA={"n":42,"titulo":"A magia do fantasy","data":"14/12","capa":"img/revista/042.jpg","link":"https://claude.ai/artifact/QCZacCMkUnZtJGHtf9FBWT#ed42"};
