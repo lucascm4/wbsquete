@@ -3436,7 +3436,7 @@ body[data-r23="aovivo"] .busca-box{margin:6px 0 2px}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261214081500";
+const VERSAO_PAINEL="20261214080600";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -5921,8 +5921,8 @@ function lulas(){if(UI._lu)return UI._lu;let w=null;try{w=JSON.parse(localStorag
 function lulaSalva(){const w=UI._lu;if(!w)return;w.ap=w.ap.slice(-80);w.ts=Date.now();try{localStorage.setItem("wbs.lulas",JSON.stringify(w))}catch(e){}lulaSobe();try{chipLula()}catch(e){}}
 const fmtL=v=>Math.round(v).toLocaleString("pt-BR");
 // resultado de um confronto fechado (DADOS.hist: [semana, time1, time2, [cat1, cat2, empates], vencedor])
-// semana fechada: vale o resultado oficial da ESPN; se a ESPN ainda não carimbou o vencedor, a partir de segunda 12h (Nova York) vale o placar final da semana
-function histFinal(h){if(!h[7])return true;const k=h[0];const fimSp=k<=1?6:7+(k-2)*7+6;const lim=new Date(D0.getTime());lim.setDate(lim.getDate()+fimSp);lim.setHours(12,0,0,0);return agoraNY()>=lim}
+// semana fechada: vale o resultado oficial da ESPN; se a ESPN ainda não carimbou o vencedor, a partir de segunda 8h de Brasília (6h em Nova York) vale o placar final da semana
+function histFinal(h){if(!h[7])return true;const k=h[0];const fimSp=k<=1?6:7+(k-2)*7+6;const lim=new Date(D0.getTime());lim.setDate(lim.getDate()+fimSp);lim.setHours(6,0,0,0);return agoraNY()>=lim}
 function odsRes(wk,a,b){const h=(DADOS.hist||[]).find(h=>h[0]===wk&&((h[1]===a&&h[2]===b)||(h[1]===b&&h[2]===a)));if(!h||!histFinal(h)||(h[0]===DADOS.wk-1&&(DADOS.v||0)<10))return null;const [x,y,t]=h[3];return h[1]===a?{w:x,l:y,t}:{w:y,l:x,t}}
 // 'g' = green, 'p' = red, null = ainda não dá pra saber
 function odsAvalia(it){const k=it.k,sp=it.s||{};let m;
