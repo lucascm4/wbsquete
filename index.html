@@ -3436,7 +3436,7 @@ body[data-r23="aovivo"] .busca-box{margin:6px 0 2px}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261212005500";
+const VERSAO_PAINEL="20261214081500";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -4572,7 +4572,7 @@ function odsCupom(sempre){const w=lulas();const bil=odsBil();const ab=w.ap.filte
   return `<div class="cupom">${h}</div>`}
 /* liquida aposta de categoria (c{semana}-{a}-{b}-{cat}) pelo histórico da ESPN */
 {const _oa=odsAvalia;odsAvalia=function(it){const m=/^c(\d+)-(\d+)-(\d+)-(\d+):(1|x|2)$/.exec(it&&it.k||"");if(!m)return _oa(it);
-  const wk=+m[1],a=+m[2],b=+m[3],j=+m[4];const h=(DADOS.hist||[]).find(h=>h[0]===wk&&((h[1]===a&&h[2]===b)||(h[1]===b&&h[2]===a)));if(!h||!h[5]||!h[6]||h[7])return null;
+  const wk=+m[1],a=+m[2],b=+m[3],j=+m[4];const h=(DADOS.hist||[]).find(h=>h[0]===wk&&((h[1]===a&&h[2]===b)||(h[1]===b&&h[2]===a)));if(!h||!h[5]||!h[6]||!histFinal(h))return null;
   const HI=[6,7,5,1,2,3,4,8,0][j];let va=(h[1]===a?h[5]:h[6])[HI],vb=(h[1]===a?h[6]:h[5])[HI];if(j===7){const t=va;va=vb;vb=t}const r=va>vb?"1":va<vb?"2":"x";return r===m[5]?"g":"p"}}
 {const _ci=cfItInfo;cfItInfo=function(it){const m=/^c(\d+)-(\d+)-(\d+)-(\d+):/.exec(it&&it.k||"");if(m&&+m[1]===DADOS.wk){const a=+m[2],b=+m[3],c=CATS[+m[4]];const f=v=>c.pct?(v?(v*100).toFixed(1):"–"):Math.round(v);return `<div class="pb-pl"><small>${c.k} agora: ${esc(T(a)[3]||"")} ${f(c.f(EST.tot[a]))} x ${f(c.f(EST.tot[b]))} ${esc(T(b)[3]||"")}</small></div>`}return _ci(it)}}
 document.addEventListener("click",e=>{const x=e.target.closest("[data-cfodds],[data-odsa]");if(!x)return;
@@ -5921,7 +5921,9 @@ function lulas(){if(UI._lu)return UI._lu;let w=null;try{w=JSON.parse(localStorag
 function lulaSalva(){const w=UI._lu;if(!w)return;w.ap=w.ap.slice(-80);w.ts=Date.now();try{localStorage.setItem("wbs.lulas",JSON.stringify(w))}catch(e){}lulaSobe();try{chipLula()}catch(e){}}
 const fmtL=v=>Math.round(v).toLocaleString("pt-BR");
 // resultado de um confronto fechado (DADOS.hist: [semana, time1, time2, [cat1, cat2, empates], vencedor])
-function odsRes(wk,a,b){const h=(DADOS.hist||[]).find(h=>h[0]===wk&&((h[1]===a&&h[2]===b)||(h[1]===b&&h[2]===a)));if(!h||h[7]||(h[0]===DADOS.wk-1&&(DADOS.v||0)<10))return null;const [x,y,t]=h[3];return h[1]===a?{w:x,l:y,t}:{w:y,l:x,t}}
+// semana fechada: vale o resultado oficial da ESPN; se a ESPN ainda não carimbou o vencedor, a partir de segunda 12h (Nova York) vale o placar final da semana
+function histFinal(h){if(!h[7])return true;const k=h[0];const fimSp=k<=1?6:7+(k-2)*7+6;const lim=new Date(D0.getTime());lim.setDate(lim.getDate()+fimSp);lim.setHours(12,0,0,0);return agoraNY()>=lim}
+function odsRes(wk,a,b){const h=(DADOS.hist||[]).find(h=>h[0]===wk&&((h[1]===a&&h[2]===b)||(h[1]===b&&h[2]===a)));if(!h||!histFinal(h)||(h[0]===DADOS.wk-1&&(DADOS.v||0)<10))return null;const [x,y,t]=h[3];return h[1]===a?{w:x,l:y,t}:{w:y,l:x,t}}
 // 'g' = green, 'p' = red, null = ainda não dá pra saber
 function odsAvalia(it){const k=it.k,sp=it.s||{};let m;
   if((m=/^j(\d+)-(\d+)-(\d+):(\w+)$/.exec(k))){const r=odsRes(+m[1],+m[2],+m[3]);if(!r)return null;const w=r.w,l=r.l;
