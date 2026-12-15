@@ -3436,7 +3436,7 @@ body[data-r23="aovivo"] .busca-box{margin:6px 0 2px}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261215113500";
+const VERSAO_PAINEL="20261215120500";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -7465,9 +7465,10 @@ trocaNomes(document.body);
   document.addEventListener("click",e=>{const b=e.target.closest("#tbMaisBt");const m=document.getElementById("tbMais");if(b){m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden));return}if(!e.target.closest("#tbMais"))m.hidden=true})})();
 
 /* ---------- v22: CASH OUT ---------- */
-// cash out = aposta × (produto das odds originais) / (produto das odds atuais das pernas abertas) × (1 − margem)
+// cash out = aposta × (produto das odds originais) / (produto das odds JUSTAS atuais das pernas abertas) × (1 − margem)
+// odd justa = sem a margem da casa (15/12: antes usava a odd com margem e o cash out devolvia quase todo o movimento da odd)
 // perna já ganha: odd atual 1 · perna devolvida: fora da conta · perna perdida: sem cash out
-const CO={prev:{},dir:{},sig:null,t:0,oc:{},hs:{},tm:null};const CO_MARGEM=0.05,CO_RECALC=3000;
+const CO={prev:{},dir:{},sig:null,t:0,oc:{},hs:{},tm:null};const CO_MARGEM=0.08,CO_RECALC=3000,CO_VIG=1.07;
 function luGreen(a){return a.st==="green"||(a.st==="cashout"&&(a.ret||0)>a.v)}
 function luRed(a){return a.st==="red"||(a.st==="cashout"&&(a.ret||0)<a.v)}
 function coNum(o){const n=+o;return isFinite(n)&&n>=1.01?n:null}
@@ -7481,18 +7482,20 @@ function coOdd0(it){const d=DADOS,k=it.k;let m;if(/^red:/.test(k))return null;
     if(tp==="p"&&(+cu[+m[4]]||0)>+m[5].split(":")[1])return "D";
     if(tp==="f"&&(+cu[+m[4]]||0)>+m[5].split("_")[1])return "D";
     if(tp==="d"&&[0,1,2,3,4].filter(i=>(+cu[i]||0)>=10).length>=(/^dd/.test(m[5])?2:3))return "D";
-    if(tp==="p"){const j=+m[4];const [ou,lv]=m[5].split(":");const ln=+lv;const po=fr(o=>o[j]>ln);const o=precifica([po,1-po]);return o.susp?null:coNum(o[ou==="o"?0:1])}
+    if(tp==="p"){const j=+m[4];const [ou,lv]=m[5].split(":");const ln=+lv;const po=fr(o=>o[j]>ln);const o=precifica([po,1-po]);if(o.susp)return null;const pj=ou==="o"?po:1-po;return pj>0?coNum(1/pj):null}
     if(tp==="f"){const j=+m[4];const row=ODS_ST.find(x=>x[0]===j);if(!row)return null;const [lo,hi]=m[5].split("_").map(Number);const fa=row[3];const i=fa.findIndex(r=>r[0]===lo&&r[1]===hi);if(i<0)return null;
-      const pf=fa.map(r=>fr(o=>o[j]>=r[0]&&o[j]<=r[1]));if(pf[i]<0.004||pf[i]>0.985)return null;const of=precifica(pf.map(x=>Math.max(x,1e-4)),1.18);return coNum(of[i])}
-    if(tp==="d"){const [q,sn]=m[5].split(":");const n10=o=>[0,1,2,3,4].filter(i=>o[i]>=10).length;const pp=fr(o=>n10(o)>=(q==="dd"?2:3));const o=precifica([pp,1-pp]);return o.susp?null:coNum(o[sn==="s"?0:1])}
+      const pf=fa.map(r=>fr(o=>o[j]>=r[0]&&o[j]<=r[1]));if(pf[i]<0.004||pf[i]>0.985)return null;return coNum(1/pf[i])}
+    if(tp==="d"){const [q,sn]=m[5].split(":");const n10=o=>[0,1,2,3,4].filter(i=>o[i]>=10).length;const pp=fr(o=>n10(o)>=(q==="dd"?2:3));const o=precifica([pp,1-pp]);if(o.susp)return null;const pj=sn==="s"?pp:1-pp;return pj>0?coNum(1/pj):null}
     return null}
-  if(/^dia\d/.test(k))return coNum(odsOddAgora(it));
+  if(/^dia\d/.test(k))return coJusta(coNum(odsOddAgora(it)));
   if((m=/^(j|h|t|e|c)(\d+)-(\d+)-(\d+)/.exec(k))){if(+m[2]!==d.wk)return null;const a=+m[3],b=+m[4];
     let h=coHtml("sem",()=>odsSemana())+coHtml("mm"+a+"-"+b,()=>maisMercados(a,b,simula(a,b)));
     const mc=/^c\d+-\d+-\d+-(\d+):/.exec(k);if(mc)h+=coHtml("cat"+a+"-"+b+"-"+mc[1],()=>odsBloco(a,b,0,"cat:"+mc[1]).h);
-    return coScan(h,it)}
-  if((m=/^rod(\d+):/.exec(k))){if(+m[1]!==d.wk)return null;return coScan(coHtml("sem",()=>odsSemana())+coHtml("combo",()=>cfComboCard()),it)}
-  return coScan(coHtml("temp",()=>odsTemporada()),it)}
+    return coJusta(coScan(h,it))}
+  if((m=/^rod(\d+):/.exec(k))){if(+m[1]!==d.wk)return null;return coJusta(coScan(coHtml("sem",()=>odsSemana())+coHtml("combo",()=>cfComboCard()),it))}
+  return coJusta(coScan(coHtml("temp",()=>odsTemporada()),it))}
+// odd do mercado (com margem) -> odd justa aproximada
+function coJusta(o){return o==null?null:coNum(Math.round(o*CO_VIG*1000)/1000)}
 function coOdd(it){const sig=odsSig(),ss=JSON.stringify(it.s||null);const c=CO.oc[it.k];if(c&&c.sig===sig&&c.ss===ss)return c.o;let o=null;try{o=coOdd0(it)}catch(e){o=null}CO.oc[it.k]={sig,ss,o};return o}
 function coAgenda(){clearTimeout(CO.tm);CO.tm=setTimeout(()=>{try{coRefresh()}catch(e){}},CO_RECALC+150)}
 function coCalc(a){if(!a||a.st!=="aberta"||!DADOS)return {susp:1,why:"decidida"};
