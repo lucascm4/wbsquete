@@ -3436,7 +3436,7 @@ body[data-r23="aovivo"] .busca-box{margin:6px 0 2px}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261215123000";
+const VERSAO_PAINEL="20261215124000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -4640,7 +4640,7 @@ odsApostas=function(){const w=lulas();const ab=w.ap.filter(a=>a.st==="aberta"),f
     <div class="ap2-pe"><span>${fmtL(a.v)} 🦑 apostadas</span><span>${a.st==="green"?"ganhou":a.st==="red"?"perdeu":a.st==="devolvida"?"voltou":"pode ganhar"} <b>${fmtL(a.st==="red"?a.v:a.st==="devolvida"?a.v:a.st==="green"?a.ret:a.v*a.o)} 🦑</b></span></div></div>`;
   const quebrado=w.saldo<10&&!ab.length;
   return `<div class="lula-carteira"><span>Saldo <b>${fmtL(w.saldo)}</b></span><span>Em jogo <b>${fmtL(ab.reduce((x,a)=>x+a.v,0))}</b></span><span>Lucro <b class="${lucro>=0?"pos":"neg"}">${lucro>=0?"+":""}${fmtL(lucro)}</b></span><span>G×R <b>${g}×${r}</b></span></div>
-   ${quebrado?`<div class="lula-av ko">Quebrou. O Loydão empresta ${LULA_AUX} Lulas (e conta pra todo mundo).</div><div class="ods-acoes"><button type="button" class="pil" data-luaux>Pedir auxílio (+${LULA_AUX})</button></div>`:""}
+   ${quebrado&&!luAuxOk(w)?`<div class="lula-av ko">Quebrou e já pegou o auxílio desta semana. O próximo libera na segunda.</div>`:quebrado?`<div class="lula-av ko">Quebrou. O Loydão empresta ${LULA_AUX} Lulas (e conta pra todo mundo).</div><div class="ods-acoes"><button type="button" class="pil" data-luaux>Pedir auxílio (+${LULA_AUX})</button></div>`:""}
    <div class="ob-sep">ABERTAS · ${ab.length}</div>${ab.length?ab.map(card).join(""):`<div class="cf-vz">Nenhuma aposta aberta. A casa está com saudade.</div>`}
    ${fe.length?`<button type="button" class="ob-sep ap2-tg" data-ap2liq>LIQUIDADAS · ${fe.length} ${UI.apLiq?"▴":"▾"}</button>${UI.apLiq?fe.map(card).join(""):""}`:""}`};
 document.addEventListener("click",e=>{if(e.target.closest("[data-ap2liq]")){UI.apLiq=!UI.apLiq;const y=scrollY;render();scrollTo(0,y)}});
@@ -5970,7 +5970,7 @@ function odsApostas(){const w=lulas();const ab=w.ap.filter(a=>a.st==="aberta"),f
     <div class="lula-pe"><span>Apostou <b>${fmtL(a.v)}</b></span><span>Odd <b>${odsFmt(a.o)}</b></span><span>${a.st==="green"?"Ganhou":a.st==="red"?"Perdeu":"Pode ganhar"} <b>${fmtL(a.st==="red"?a.v:a.v*a.o)}</b></span></div></div>`;
   const quebrado=w.saldo<10&&!ab.length;
   return `<div class="ods-grade">
-   <div class="lula-carteira"><span>Saldo <b>${fmtL(w.saldo)}</b></span><span>Em jogo <b>${fmtL(ab.reduce((x,a)=>x+a.v,0))}</b></span><span>Lucro <b class="${lucro>=0?"pos":"neg"}">${lucro>=0?"+":""}${fmtL(lucro)}</b></span><span>Green × Red <b>${g} × ${r}</b></span></div>${quebrado?`<div class="lula-av ko">Quebrou. O Loydão empresta ${LULA_AUX} Lulas, mas vai contar pra todo mundo.</div><div class="ods-acoes"><button type="button" class="pil" data-luaux>Pedir auxílio ao Loydão (+${LULA_AUX})</button></div>`:""}
+   <div class="lula-carteira"><span>Saldo <b>${fmtL(w.saldo)}</b></span><span>Em jogo <b>${fmtL(ab.reduce((x,a)=>x+a.v,0))}</b></span><span>Lucro <b class="${lucro>=0?"pos":"neg"}">${lucro>=0?"+":""}${fmtL(lucro)}</b></span><span>Green × Red <b>${g} × ${r}</b></span></div>${quebrado&&!luAuxOk(w)?`<div class="lula-av ko">Quebrou e já pegou o auxílio desta semana. O próximo libera na segunda.</div>`:quebrado?`<div class="lula-av ko">Quebrou. O Loydão empresta ${LULA_AUX} Lulas, mas vai contar pra todo mundo.</div><div class="ods-acoes"><button type="button" class="pil" data-luaux>Pedir auxílio ao Loydão (+${LULA_AUX})</button></div>`:""}
    <div class="card ods-card"><div class="bloco-tit">⏳ ABERTAS <small>${ab.length}</small></div>${ab.length?ab.map(card).join(""):`<div class="vazio">Nenhuma aposta aberta. A casa está com saudade.</div>`}</div>
    ${fe.length?`<div class="card ods-card"><div class="bloco-tit">📜 LIQUIDADAS <small>últimas ${fe.length}</small></div>${fe.map(card).join("")}</div>`:""}</div>`}
 
@@ -6008,6 +6008,8 @@ function odsOddMercado(it){const d=DADOS,k=it.k;let m;
     const mc=/^c\d+-\d+-\d+-(\d+):/.exec(k);if(mc)h+=coHtml("cat"+a+"-"+b+"-"+mc[1],()=>odsBloco(a,b,0,"cat:"+mc[1]).h);return coScan(h,it)}
   if((m=/^rod(\d+):/.exec(k))){if(+m[1]!==d.wk)return null;return coScan(coHtml("sem",()=>odsSemana())+coHtml("combo",()=>cfComboCard()),it)}
   return coScan(coHtml("temp",()=>odsTemporada()),it)}
+// auxílio: 1 por semana de fantasy (15/12)
+function luAuxOk(w){return !DADOS||(w.auxWk||0)!==DADOS.wk}
 function odsPar(a,b){return "M"+Math.min(a,b)+"-"+Math.max(a,b)}
 function odsPerna(it){const d=DADOS,k=it.k;let m;
   if((m=/^(j|h|t|e|c)(\d+)-(\d+)-(\d+)(?:-\d+)?:(.+)$/.exec(k))){const tp=m[1],a=+m[3],b=+m[4],s=m[5].split(":");let l=null;
@@ -6046,7 +6048,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-odsb],[dat
     const modo=b.length>1?(UI.odsModo||"mult"):"mult";const n=modo==="mult"?1:b.length;const cap=Math.floor(w.saldo/n);
     const v=Math.floor(Math.max(1,Math.min(cap,+(UI.odsValor||Math.min(100,cap)))));if(v<1||v*n>w.saldo)return;const id0=Date.now().toString(36);
     const grupos=modo==="mult"?[b]:b.map(x=>[x]);grupos.forEach((g,i)=>{const o=g.reduce((x,y)=>x*(+y.o||1),1);w.saldo-=v;w.ap.push({id:id0+i,ts:Date.now(),v,o:Math.round(o*100)/100,it:g.map(x=>({k:x.k,d:x.d,o:x.o,s:x.s})),st:"aberta"})});lulaSalva();odsBilSet([]);UI.odsValor=null;UI.odsAba="apostas";render();window.scrollTo(0,0);return}
-  if(t.dataset.luaux!=null){const w=lulas();if(w.saldo<10){w.saldo+=LULA_AUX;w.aux=(w.aux||0)+1;lulaSalva()}render();return}
+  if(t.dataset.luaux!=null){const w=lulas();if(w.saldo<10&&luAuxOk(w)){w.saldo+=LULA_AUX;w.aux=(w.aux||0)+1;w.auxWk=DADOS.wk;lulaSalva()}render();return}
   if(t.dataset.luhon){const [id,j,r]=t.dataset.luhon.split(":");const w=lulas();const a=w.ap.find(x=>x.id===id);if(a&&a.it[+j]){a.it[+j].r=r;lulaSalva();odsLiquidar()}render();return}
   if(t.dataset.odsa){UI.odsAba=t.dataset.odsa;render();return}
   if(t.dataset.odsb){const b=odsBil().slice();const k=t.dataset.odsb,mk=t.dataset.mk;const i=b.findIndex(x=>x.k===k);
@@ -7577,7 +7579,7 @@ odsApostas=function(){const w=lulas();const ab=w.ap.filter(a=>a.st==="aberta"),f
     <div class="ap2-pe"><span>${fmtL(a.v)} 🦑 apostadas</span><span>${a.st==="cashout"?`cash out <b>${fmtL(a.ret)} 🦑</b> · <b class="${a.ret>=a.v?"pos":"neg"}">${a.ret>=a.v?"+":"−"}${fmtL(Math.abs(a.ret-a.v))}</b>`:`${a.st==="green"?"ganhou":a.st==="red"?"perdeu":a.st==="devolvida"?"voltou":"pode ganhar"} <b>${fmtL(a.st==="red"?a.v:a.st==="devolvida"?a.v:a.st==="green"?a.ret:a.v*a.o)} 🦑</b>`}</span></div></div>`;
   const quebrado=w.saldo<10&&!ab.length;
   return `<div class="lula-carteira"><span>Saldo <b>${fmtL(w.saldo)}</b></span><span>Em jogo <b>${fmtL(ab.reduce((x,a)=>x+a.v,0))}</b></span><span>Lucro <b class="${lucro>=0?"pos":"neg"}">${lucro>=0?"+":""}${fmtL(lucro)}</b></span><span>G×R <b>${g}×${r}</b></span>${nco?`<span>Cash out <b>${nco}</b></span>`:""}</div>
-   ${quebrado?`<div class="lula-av ko">Quebrou. O Loydão empresta ${LULA_AUX} Lulas (e conta pra todo mundo).</div><div class="ods-acoes"><button type="button" class="pil" data-luaux>Pedir auxílio (+${LULA_AUX})</button></div>`:""}
+   ${quebrado&&!luAuxOk(w)?`<div class="lula-av ko">Quebrou e já pegou o auxílio desta semana. O próximo libera na segunda.</div>`:quebrado?`<div class="lula-av ko">Quebrou. O Loydão empresta ${LULA_AUX} Lulas (e conta pra todo mundo).</div><div class="ods-acoes"><button type="button" class="pil" data-luaux>Pedir auxílio (+${LULA_AUX})</button></div>`:""}
    <div class="ob-sep">ABERTAS · ${ab.length}</div>${ab.length?ab.map(card).join(""):`<div class="cf-vz">Nenhuma aposta aberta. A casa está com saudade.</div>`}
    ${fe.length?`<button type="button" class="ob-sep ap2-tg" data-ap2liq>LIQUIDADAS · ${fe.length} ${UI.apLiq?"▴":"▾"}</button>${UI.apLiq?fe.map(card).join(""):""}`:""}`};
 
