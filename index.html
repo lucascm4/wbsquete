@@ -3436,7 +3436,7 @@ body[data-r23="aovivo"] .busca-box{margin:6px 0 2px}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261215120500";
+const VERSAO_PAINEL="20261215123000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -5995,6 +5995,38 @@ function odsBilhete(){
    <p class="mk-nota">Saldo: 🦑 ${fmtL(w.saldo)}. ${modo==="mult"&&b.length>1?"Múltipla: as odds se multiplicam e basta um errar para o bilhete inteiro virar papel de bala. Jogador que não entrar em quadra sai da conta (odd 1). ":modo==="simples"?"Simples: cada seleção vira uma aposta separada com o mesmo valor. ":""}Ao apostar, a casa confere a odd de novo: se o jogo andou, ela avisa o valor novo antes de fechar.</p></div>`}
 function odsBarra(){const b=odsBil();if(!b.length||UI.odsAba==="bilhete")return "";const tot=b.reduce((x,y)=>x*(+y.o||1),1);
   return `<button type="button" class="ods-barra" data-odsa="bilhete"><span>🧾 ${b.length} no bilhete</span><b>odd ${odsFmt(tot)}</b><span>🦑 ${fmtL(lulas().saldo)} na carteira</span></button>`}
+// ===== pente fino 15/12: travas contra assimetria =====
+// 1) odd conferida de novo no Apostar para TODO mercado (antes só dia e jogador; o resto usava a odd guardada no bilhete)
+// 2) múltipla não junta duas pernas do mesmo confronto/jogador/rodada (pernas correlacionadas)
+// 3) ninguém aposta contra o próprio time no próprio confronto
+// 4) com jogo rolando, só aposta ou faz cash out com placar de no máximo 45 s
+function odsOddMercado(it){const d=DADOS,k=it.k;let m;
+  if(/^(dia\d|p[pfd]\d)/.test(k))return coNum(odsOddAgora(it));
+  if(/^red:/.test(k))return coNum(it.o);
+  if((m=/^(j|h|t|e|c)(\d+)-(\d+)-(\d+)/.exec(k))){if(+m[2]!==d.wk)return null;const a=+m[3],b=+m[4];
+    let h=coHtml("sem",()=>odsSemana())+coHtml("mm"+a+"-"+b,()=>maisMercados(a,b,simula(a,b)));
+    const mc=/^c\d+-\d+-\d+-(\d+):/.exec(k);if(mc)h+=coHtml("cat"+a+"-"+b+"-"+mc[1],()=>odsBloco(a,b,0,"cat:"+mc[1]).h);return coScan(h,it)}
+  if((m=/^rod(\d+):/.exec(k))){if(+m[1]!==d.wk)return null;return coScan(coHtml("sem",()=>odsSemana())+coHtml("combo",()=>cfComboCard()),it)}
+  return coScan(coHtml("temp",()=>odsTemporada()),it)}
+function odsPar(a,b){return "M"+Math.min(a,b)+"-"+Math.max(a,b)}
+function odsPerna(it){const d=DADOS,k=it.k;let m;
+  if((m=/^(j|h|t|e|c)(\d+)-(\d+)-(\d+)(?:-\d+)?:(.+)$/.exec(k))){const tp=m[1],a=+m[3],b=+m[4],s=m[5].split(":");let l=null;
+    if(tp==="j")l={"1":a,dc1:a,at1:a,"2":b,dc2:b,at2:b,x:0}[s[0]];
+    else if(tp==="c")l={"1":a,"2":b,x:0}[s[0]];
+    else if(tp==="h")l=s[s.length-1]==="1"?a:b;
+    else if(tp==="t")l=(s[0]==="a")===(s[s.length-1]==="o")?a:b;
+    else if(tp==="e"){const [w,x]=s[0].split("_").map(Number);l=w>x?a:x>w?b:0}
+    return {ev:[(+m[2]===d.wk?"":"w"+m[2])+odsPar(a,b)],a,b,l}}
+  if((m=/^dia(\d+)-(\d+)-(\d+):(\w)$/.exec(k))){const sp=+m[1],a=+m[2],b=+m[3];const nw=sp>=d.s0&&sp<=d.s1;
+    return {ev:[(nw?"":"s"+sp)+odsPar(a,b)],a,b,l:{"1":a,"2":b,x:0}[m[4]]}}
+  if((m=/^p[pfd](\d+)-(\d+)/.exec(k))){const sp=+m[1],id=+m[2];const ev=["P"+sp+"-"+id];const p=d.P.find(q=>q.id===id);
+    if(p&&sp>=d.s0&&sp<=d.s1){const x=(d.mt||[]).find(([a,b])=>a===p.t||b===p.t);if(x)ev.push(odsPar(x[0],x[1]))}return {ev}}
+  if((m=/^rod(\d+):/.exec(k))){const ev=["R"+m[1]];if(+m[1]===d.wk)(d.mt||[]).forEach(([a,b])=>ev.push(odsPar(a,b)));return {ev}}
+  return {ev:[]}}
+function odsCorrelacao(b){const P=b.map(odsPerna);for(let i=0;i<b.length;i++)for(let j=i+1;j<b.length;j++)if(P[i].ev.some(e=>P[j].ev.includes(e)))return [b[i].d,b[j].d];return null}
+function odsContraSi(it){const t=meuTime();if(!t)return false;const p=odsPerna(it);return p.l!=null&&(p.a===t||p.b===t)&&p.l!==t}
+function odsFresco(){return !temJogoAgora()||Date.now()-((DADOS&&DADOS.gerado)||0)<=45000}
+function odsRefresca(){if(AO.rodando)return;if(Date.now()-(UI._odsRf||0)<20000)return;UI._odsRf=Date.now();atualizarAoVivo().then(()=>{try{render()}catch(e){}})}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-odsb],[data-odsa],[data-odsrm],[data-odsclr],[data-odscp],[data-luapostar],[data-luv],[data-luaux],[data-luhon],[data-lumodo],[data-luentrar],[data-lurk],[data-odspj],[data-odsfx],[data-odstodosj]");if(!t)return;
   if(t.dataset.odspj){UI.odsAbreJ=UI.odsAbreJ||{};const id=t.dataset.odspj;UI.odsAbreJ[id]=!UI.odsAbreJ[id];const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(t.dataset.odsfx){UI.odsFx=UI.odsFx||{};const k=t.dataset.odsfx;UI.odsFx[k]=!UI.odsFx[k];const y=window.scrollY;render();window.scrollTo(0,y);return}
@@ -6004,8 +6036,14 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-odsb],[dat
   if(t.dataset.lurk!=null){LU_RK.t=0;LU_RK.rows=null;LU_RK.err=null;odsRkCarrega();render();return}
   if(t.dataset.luv){UI.odsValor=+t.dataset.luv;render();return}
   if(t.dataset.luapostar!=null){const w=lulas();let b=odsBil();if(!b.length)return;
-    {const av=[];const nb=[];b.forEach(x=>{const o=odsOddAgora(x);if(o==null||o==="🔒"||o==="—"){av.push(`${x.d}: mercado fechou, saiu do bilhete`);return}if(String(o)!==String(x.o)){av.push(`${x.d}: odd ${x.o} → ${o}`);nb.push(Object.assign({},x,{o:String(o)}));return}nb.push(x)});
-     if(av.length){odsBilSet(nb);UI.odsAviso=av;render();return}UI.odsAviso=null}const modo=b.length>1?(UI.odsModo||"mult"):"mult";const n=modo==="mult"?1:b.length;const cap=Math.floor(w.saldo/n);
+    if(!odsFresco()){UI.odsAviso=["Tem jogo rolando: buscando o placar ao vivo na ESPN pra conferir as odds. Toque em Apostar de novo em instantes."];UI._odsRf=0;odsRefresca();render();return}
+    {const av=[];const nb=[];b.forEach(x=>{if(odsContraSi(x)){av.push(`${x.d}: aposta contra o próprio time no próprio confronto não vale, saiu do bilhete`);return}
+      let o=null;try{o=odsOddMercado(x)}catch(err){o=null}if(o==null){av.push(`${x.d}: mercado fechou, saiu do bilhete`);return}
+      if(Math.abs(o-(+x.o))>0.004){const os=o.toFixed(2);av.push(`${x.d}: odd ${x.o} → ${os}`);nb.push(Object.assign({},x,{o:os}));return}nb.push(x)});
+     if(av.length){odsBilSet(nb);UI.odsAviso=av;render();return}UI.odsAviso=null}
+    {const md=b.length>1?(UI.odsModo||"mult"):"mult";const cr=md==="mult"&&b.length>1?odsCorrelacao(b):null;
+     if(cr){UI.odsModo="simples";UI.odsAviso=[`Múltipla não junta duas apostas do mesmo confronto, do mesmo jogador ou da mesma rodada: "${cr[0]}" e "${cr[1]}". Mudei para simples; se quiser, tire uma delas e volte para múltipla.`];render();return}}
+    const modo=b.length>1?(UI.odsModo||"mult"):"mult";const n=modo==="mult"?1:b.length;const cap=Math.floor(w.saldo/n);
     const v=Math.floor(Math.max(1,Math.min(cap,+(UI.odsValor||Math.min(100,cap)))));if(v<1||v*n>w.saldo)return;const id0=Date.now().toString(36);
     const grupos=modo==="mult"?[b]:b.map(x=>[x]);grupos.forEach((g,i)=>{const o=g.reduce((x,y)=>x*(+y.o||1),1);w.saldo-=v;w.ap.push({id:id0+i,ts:Date.now(),v,o:Math.round(o*100)/100,it:g.map(x=>({k:x.k,d:x.d,o:x.o,s:x.s})),st:"aberta"})});lulaSalva();odsBilSet([]);UI.odsValor=null;UI.odsAba="apostas";render();window.scrollTo(0,0);return}
   if(t.dataset.luaux!=null){const w=lulas();if(w.saldo<10){w.saldo+=LULA_AUX;w.aux=(w.aux||0)+1;lulaSalva()}render();return}
@@ -7501,6 +7539,7 @@ function coAgenda(){clearTimeout(CO.tm);CO.tm=setTimeout(()=>{try{coRefresh()}ca
 function coCalc(a){if(!a||a.st!=="aberta"||!DADOS)return {susp:1,why:"decidida"};
   const R=a.it.map(it=>{try{return odsAvalia(it)}catch(e){return null}});
   if(R.includes("p")||R.every(x=>x==="g"||x==="v"))return {susp:1,why:"decidida"};
+  if(!odsFresco()){odsRefresca();return {susp:1,why:"recalc"}}
   const sig=odsSig();if(CO.sig!==sig){if(CO.sig!=null){CO.t=Date.now();coAgenda()}CO.sig=sig}
   if(Date.now()-CO.t<CO_RECALC)return {susp:1,why:"recalc"};
   let num=1,den=1;for(let j=0;j<a.it.length;j++){const it=a.it[j];if(R[j]==="v")continue;num*=(+it.o||1);if(R[j]==="g")continue;const oa=coOdd(it);if(oa==="D")return {susp:1,why:"decidida"};if(oa==null)return {susp:1,why:"trava"};den*=oa}
