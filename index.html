@@ -3436,7 +3436,7 @@ body[data-r23="aovivo"] .busca-box{margin:6px 0 2px}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261218121000";
+const VERSAO_PAINEL="20261218121500";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -4429,7 +4429,7 @@ function cfComboCard(){const d=DADOS;const L=d.mt.map(([a,b])=>({a,b,s:simula(a,
   <div class="cf-tri um">${odsBtn(key,key,"Múltipla de "+fav.length,`Todos os favoritos: ${fav.map(f=>T(f.t)[0]).join(" + ")}`,od,p,0,{sel:fav.map(f=>[f.t,f.o])})}</div></div>`}
 function cfPropCards(n){const d=DADOS;const G=d.nba||{};const sp=d.cur;if(!Object.keys(G).length)return "";
   const L=d.P.filter(p=>!p.fora&&p.slot!==13&&p.avx&&(p.gd||[]).includes(sp)&&!(G[p.pro]&&G[p.pro].fim)&&p.inj!=="OUT"&&!(noticia(p)&&noticia(p).st==="OUT")).sort((a,b)=>(b.nota||0)-(a.nota||0)).slice(0,n||4);
-  return L.map(p=>{const S=odsSimJ(p),V=S.V,N=S.N;const mu=V.reduce((x,o)=>x+o[0],0)/N;const ln=Math.max(0.5,(S.cur[0]||0)+0.5,Math.round(mu)-0.5);const po=V.filter(o=>o[0]>ln).length/N;const o=precifica([po,1-po]);if(o.susp)return "";
+  return L.map(p=>{const S=odsSimJ(p),V=S.V,N=S.N;const mu=V.reduce((x,o)=>x+o[0],0)/N;const ln=Math.max(0.5,(S.cur[0]||0)+0.5,Math.floor(mu)+0.5);const po=V.filter(o=>o[0]>ln).length/N;const o=precifica([po,1-po],PROP_MG);if(o.susp)return "";
     const l=String(ln).replace(".",",");const k=`pp${sp}-${p.id}-0`;const nm=p.n;const g=G[p.pro];
     return `<div class="cf-oc cf-pr"><div class="cf-oh"><span>🎯 JOGADOR DO DIA${S.live?" · ● AO VIVO":""}</span>${odsVerMais("jogadores:"+p.id)}</div>
     <div class="cf-prj">${face(p.id,p.n,"cf-ft")}<div><b>${esc(p.n)}</b><small>${g?cfSit(g):""}</small></div></div>
@@ -4556,7 +4556,7 @@ function odsLista(mk,soVivo){const d=DADOS;const L=d.mt.map((m,i)=>({m,i})).filt
 function odsDestaques(){let h="";try{h+=cfComboCard()}catch(e){}try{h+=cfPropCards(2)}catch(e){}return h?`<div class="cf-rolo od-dest">${h}</div>`:""}
 function odsListaPag(pag){const mk=odsMkPad(pag);if(mk==="dia"&&!Object.keys(DADOS.nba||{}).length)UI.odsMk="semana";
   return odsDestaques()+odsMkSel(odsMkPad(pag))+odsLista(odsMkPad(pag),false)}
-function odsJogLinha(p){const d=DADOS;const sp=d.cur;const S=odsSimJ(p),V=S.V,N=S.N;const mu=V.reduce((x,o)=>x+o[0],0)/N;const ln=Math.max(0.5,(S.cur[0]||0)+0.5,Math.round(mu)-0.5);const po=V.filter(o=>o[0]>ln).length/N;const o=precifica([po,1-po]);
+function odsJogLinha(p){const d=DADOS;const sp=d.cur;const S=odsSimJ(p),V=S.V,N=S.N;const mu=V.reduce((x,o)=>x+o[0],0)/N;const ln=Math.max(0.5,(S.cur[0]||0)+0.5,Math.floor(mu)+0.5);const po=V.filter(o=>o[0]>ln).length/N;const o=precifica([po,1-po],PROP_MG);
   const l=String(ln).replace(".",",");const k=`pp${sp}-${p.id}-0`;const g=(d.nba||{})[p.pro];const ab=UI.odsAbreJ&&UI.odsAbreJ[p.id];
   return `<div class="oj" id="oj-${p.id}"><div class="oj-row">${face(p.id,p.n,"oj-ft")}<div class="oj-n"><b>${esc(p.n)}</b><small>${esc(T(p.t)[3]||T(p.t)[0])}${p.slot>=12?" · banco":""} · pts ${l}</small></div>
    <div class="ob-b dois">${o.susp?'<span class="ods-b off"><b>🔒</b></span>':odsBtn(k+":o:"+ln,k,"MAIS",`${p.n} mais de ${l} pts hoje`,o[0],po)+odsBtn(k+":u:"+ln,k,"MENOS",`${p.n} menos de ${l} pts hoje`,o[1],1-po)}</div></div>
@@ -6078,18 +6078,22 @@ function odsSimDia(a,b){const d=DADOS;const k="dia"+d.cur+"-"+a+"-"+b;UI._simD=U
   for(let n=0;n<N;n++){const x=zero(),y=zero();pa.forEach((p,i)=>add(x,p,Va[i]));pb.forEach((p,i)=>add(y,p,Vb[i]));const s=placar(x,y);if(s.w>s.l)V++;else if(s.w<s.l)L++;else E++}
   return UI._simD[k]={g:odsSig(),pa:V/N,pe:E/N,pb:L/N,na:pa.length,nb:pb.length}}
 const ODS_ST=[[0,"Pontos","pts",[[0,9],[10,14],[15,19],[20,24],[25,29],[30,34],[35,39],[40,99]]],[1,"Rebotes","reb",[[0,3],[4,6],[7,9],[10,12],[13,15],[16,99]]],[2,"Assistências","ast",[[0,2],[3,5],[6,8],[9,11],[12,99]]],[5,"Bolas de 3","bolas de 3",[[0,0],[1,1],[2,2],[3,3],[4,4],[5,99]]],[3,"Roubos","roubos",[[0,0],[1,1],[2,2],[3,99]]],[4,"Tocos","tocos",[[0,0],[1,1],[2,2],[3,99]]],[6,"Turnovers","TO",[[0,0],[1,1],[2,2],[3,3],[4,4],[5,99]]]];
+// apostas de jogador (18/12): a casa nunca pode sair em desvantagem.
+// a linha sai da média REAL (8+ jogos), sem a projeção da ESPN puxando as estrelas pra baixo; pega o maior entre real e misturada.
+const PROP_MG=1.12;
+function propBase(p){const a=p.av,x=p.avx;if(!a||!(a[11]>=8))return x;return x.map((v,i)=>i===6?Math.max(v,a[i]):Math.max(v,a[i]))}
 function odsSimJ(p){const d=DADOS;UI._simJ=UI._simJ||{};const k=d.cur+"-"+p.id;if(UI._simJ[k]&&UI._simJ[k].g===odsSig())return UI._simJ[k];
   const R=rng(d.cur*911+p.id*7),N=2000,V=[];const s=odsVivo(p,d.cur);const cur=s.cur||zero(),fr=s.fim?0:s.fr;
-  for(let n=0;n<N;n++){const o=cur.slice();if(fr>0.02)jogoSim(p.avx.map(x=>x*fr),o,R,s.live?(s.dnp||0):0);V.push(o)}
+  for(let n=0;n<N;n++){const o=cur.slice();if(fr>0.02)jogoSim(propBase(p).map(x=>x*fr),o,R,s.live?(s.dnp||0):0);V.push(o)}
   return UI._simJ[k]={g:odsSig(),V,N,cur,live:!!s.live}}
 function odsPropHTML(p,sp){const S=odsSimJ(p),V=S.V,N=S.N;const fr=f=>V.filter(f).length/N;const nm=p.n;const fx=r=>r[1]>=99?r[0]+"+":r[0]===r[1]?String(r[0]):r[0]+" a "+r[1];
-  const linhas=ODS_ST.map(([j,tit,ab,fa])=>{const mu=V.reduce((x,o)=>x+o[j],0)/N;const ln=Math.max(0.5,(S.cur[j]||0)+0.5,Math.round(mu)-0.5);const po=fr(o=>o[j]>ln);const o=precifica([po,1-po]);const l=String(ln).replace(".",",");const k=`pp${sp}-${p.id}-${j}`;
+  const linhas=ODS_ST.map(([j,tit,ab,fa])=>{const mu=V.reduce((x,o)=>x+o[j],0)/N;const ln=Math.max(0.5,(S.cur[j]||0)+0.5,Math.floor(mu)+0.5);const po=fr(o=>o[j]>ln);const o=precifica([po,1-po],PROP_MG);const l=String(ln).replace(".",",");const k=`pp${sp}-${p.id}-${j}`;
     const kf=`pf${sp}-${p.id}-${j}`;const pf=fa.map(r=>fr(o=>o[j]>=r[0]&&o[j]<=r[1]));const of=precifica(pf.map(x=>Math.max(x,1e-4)),1.18);
     const abre=UI.odsFx&&UI.odsFx[p.id+"-"+j];
     return `<div class="ods-pl-l"><span class="ods-pl-t">${tit}</span><span class="ods-ln">${l}</span><span class="ods-par">${o.susp?'<span class="ods-x0">🔒</span>':odsBtn(k+":o:"+ln,k,"Mais",`${nm} mais de ${l} ${ab} hoje`,o[0],po)+odsBtn(k+":u:"+ln,k,"Menos",`${nm} menos de ${l} ${ab} hoje`,o[1],1-po)}</span><button type="button" class="ods-fxb" data-odsfx="${p.id}-${j}" aria-expanded="${!!abre}">faixa ${abre?"▴":"▾"}</button></div>
      ${abre?`<div class="ods-fx">${fa.map((r,i)=>pf[i]<0.004?"":odsBtn(`${kf}:${r[0]}_${r[1]}`,kf,fx(r),`${nm}: ${fx(r)} ${ab} hoje (faixa exata)`,of[i],pf[i])).join("")}</div>`:""}`}).join("");
   const n10=o=>[0,1,2,3,4].filter(i=>o[i]>=10).length;const pdd=fr(o=>n10(o)>=2),ptd=fr(o=>n10(o)>=3);const kd=`pd${sp}-${p.id}`;
-  const sn=(q,pp,tit)=>{if(pp<0.004)return "";const o=precifica([pp,1-pp]);return `<div class="ods-pl-l"><span class="ods-pl-t">${tit}</span><span class="ods-par">${odsBtn(`${kd}:${q}:s`,kd+q,"Sim",`${nm} faz ${tit.toLowerCase()} hoje`,o.susp?odsSim(pp):o[0],pp)+odsBtn(`${kd}:${q}:n`,kd+q,"Não",`${nm} NÃO faz ${tit.toLowerCase()} hoje`,o.susp?(pp<0.5?"🔒":odsSim(1-pp)):o[1],1-pp)}</span></div>`};
+  const sn=(q,pp,tit)=>{if(pp<0.004)return "";const o=precifica([pp,1-pp],PROP_MG);return `<div class="ods-pl-l"><span class="ods-pl-t">${tit}</span><span class="ods-par">${odsBtn(`${kd}:${q}:s`,kd+q,"Sim",`${nm} faz ${tit.toLowerCase()} hoje`,o.susp?odsSim(pp):o[0],pp)+odsBtn(`${kd}:${q}:n`,kd+q,"Não",`${nm} NÃO faz ${tit.toLowerCase()} hoje`,o.susp?(pp<0.5?"🔒":odsSim(1-pp)):o[1],1-pp)}</span></div>`};
   return linhas+sn("dd",pdd,"Duplo-duplo")+sn("td",ptd,"Triplo-duplo")}
 function odsHoje(){const d=DADOS;const G=d.nba||{};const sp=d.cur;
   const comecou=pro=>{const g=G[pro];return !!(g&&(g.live||g.fim))};const acabou=pro=>{const g=G[pro];return !!(g&&g.fim)};
