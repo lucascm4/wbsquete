@@ -3436,7 +3436,7 @@ body[data-r23="aovivo"] .busca-box{margin:6px 0 2px}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261218121500";
+const VERSAO_PAINEL="20261218123000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -6081,7 +6081,8 @@ const ODS_ST=[[0,"Pontos","pts",[[0,9],[10,14],[15,19],[20,24],[25,29],[30,34],[
 // apostas de jogador (18/12): a casa nunca pode sair em desvantagem.
 // a linha sai da média REAL (8+ jogos), sem a projeção da ESPN puxando as estrelas pra baixo; pega o maior entre real e misturada.
 const PROP_MG=1.12;
-function propBase(p){const a=p.av,x=p.avx;if(!a||!(a[11]>=8))return x;return x.map((v,i)=>i===6?Math.max(v,a[i]):Math.max(v,a[i]))}
+// calibrado em 18/12 nos jogos guardados: sem o ajuste, o "mais de" das estrelas dava +5,6% pro apostador; com 4% (6% nas estrelas) todo lado fica negativo pra quem aposta
+function propBase(p){const a=p.av,x=p.avx;const b=(!a||!(a[11]>=8))?x.slice():x.map((v,i)=>Math.max(v,a[i]));const k=b[0]>=24?1.06:1.04;[5,7,8,9,10].forEach(i=>b[i]*=k);return b}
 function odsSimJ(p){const d=DADOS;UI._simJ=UI._simJ||{};const k=d.cur+"-"+p.id;if(UI._simJ[k]&&UI._simJ[k].g===odsSig())return UI._simJ[k];
   const R=rng(d.cur*911+p.id*7),N=2000,V=[];const s=odsVivo(p,d.cur);const cur=s.cur||zero(),fr=s.fim?0:s.fr;
   for(let n=0;n<N;n++){const o=cur.slice();if(fr>0.02)jogoSim(propBase(p).map(x=>x*fr),o,R,s.live?(s.dnp||0):0);V.push(o)}
