@@ -190,8 +190,9 @@ main{max-width:720px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-rig
 #relogio.fimq{border-color:var(--perigo);color:var(--perigo)}#relogio.fimq .tr i{background:var(--perigo)}
 #area.tempo-fim>:not(.fim){pointer-events:none;opacity:.8}
 .traj{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;margin:10px 0}
-.traj .par{width:calc((100% - 60px)/4);max-width:96px;aspect-ratio:1;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--card);border:2px solid #000;text-align:center;min-width:0}
+.traj .par{width:calc((100% - 36px)/3);max-width:120px;aspect-ratio:1/1.12;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--card);border:2px solid #000;text-align:center;min-width:0}
 .traj .par.fech{border-style:dashed;border-color:#4a3530}.traj .par.fech .big{color:#4a3530}
+.traj .par .ico{position:relative}.traj .nbas{position:absolute;right:2px;top:2px;display:flex;flex-direction:column;gap:1px;background:rgba(0,0,0,.75);border-radius:8px;padding:2px}.traj .nbas img{width:24px;height:24px;max-width:none;max-height:none}.traj .nbas .esc{width:24px;height:24px;font-size:9px;border-width:1px}
 .traj .seta{font-family:var(--display);color:var(--amarelo);font-size:20px;width:10px;text-align:center}
 .minas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .mn{aspect-ratio:1;padding:0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--card);border:2px solid #000;cursor:pointer;min-width:0;text-align:center}
@@ -583,13 +584,14 @@ const PARADAS={};{const m={};J.S.forEach(r=>{if(r[3]>0)((m[r[0]]=m[r[0]]||{})[r[
    ss[s].slice().sort((a,b)=>peso(a)-peso(b)).forEach(([t])=>{const u=st[st.length-1];if(u&&u.a===t)u.y1=s;else st.push({a:t,y0:s,y1:s})})});
   PARADAS[p]=st}}
 const anosP=s=>s.y0===s.y1?SL[s.y0]:SL[s.y0].slice(0,2)+"–"+SL[s.y1].slice(3);
+const nbaDe=(p,s)=>[...new Set(((J.C||{})[p]||[]).filter(r=>r[0]>=23+s.y0&&r[0]<=23+s.y1).map(r=>r[1]))].slice(0,3);
 function jogoTrajetoria(area){const min=CFG.dif==="facil"?2:3;const pool=[...POOL].filter(p=>PARADAS[p]&&PARADAS[p].length>=min&&PARADAS[p].length<=9);
  const T=pick(pool),st=PARADAS[T],chave=p=>(PARADAS[p]||[]).map(s=>s.a).join(">");const max=6;let tents=[],acabou=false;
- let vis=CFG.dif==="facil"?st.length:CFG.dif==="dificil"?1:2,anos=CFG.dif==="facil",extra=false;
- const dica=()=>{if(vis<st.length)vis++;else if(!anos&&CFG.dif!=="dificil")anos=true;else extra=true};
+ let vis=CFG.dif==="facil"?st.length:CFG.dif==="dificil"?1:2,anos=true,extra=false;
+ const dica=()=>{if(vis<st.length)vis++;else extra=true};
  const tela=(m,cl)=>{area.innerHTML=`<div class="titulo-j">A <em>TRAJETÓRIA</em> <span class="placar">${tents.length}/${max}</span></div>
-  <p class="mini" style="text-align:center">Os times da nossa liga por onde ele passou, em ordem, desde 22/23. Cada erro abre mais uma pista.</p>
-  <div class="traj">${st.map((s,i)=>`${i?`<span class="seta">›</span>`:""}<div class="par ${i<vis||acabou?"":"fech"}">${i<vis||acabou?`<div class="ico">${escudo(s.a)}</div><div class="band">${anos||acabou?anosP(s):esc(tn(s.a))}</div>`:`<div class="ico"><div class="big">?</div></div><div class="band dim">${i+1}º time</div>`}</div>`).join("")}</div>
+  <p class="mini" style="text-align:center">Os times da nossa liga por onde ele passou, com a temporada${CFG.dif!=="dificil"?" e o time da NBA em que ele jogava":""}. Cada erro abre mais um.</p>
+  <div class="traj">${st.map((s,i)=>`${i?`<span class="seta">›</span>`:""}<div class="par ${i<vis||acabou?"":"fech"}">${i<vis||acabou?`<div class="ico">${escudo(s.a)}${CFG.dif!=="dificil"||acabou?`<span class="nbas">${nbaDe(T,s).map(NBALOGO).join("")}</span>`:""}</div><div class="band">${esc(tn(s.a))}</div><div class="band dim">${anosP(s)}</div>`:`<div class="ico"><div class="big">?</div></div><div class="band dim">${i+1}º time</div>`}</div>`).join("")}</div>
   ${extra||acabou?`<div class="dica">${st.length} time${st.length>1?"s":""} na liga · ${(DR[T]||[]).length?"melhor pick: #"+Math.min(...DR[T].map(d=>d.pick)):"nunca foi draftado na liga"}${J.NBA[T]?" · hoje no "+J.NBA[T]+" (NBA)":""}</div>`:""}
   ${acabou?`<div class="vez"><div class="card">${foto(T)}<span class="tag">${esc(nome(T))}</span></div></div>`:`<div id="bx"></div>`}<div class="msg ${cl||""}">${m||""}</div>
   ${tents.length?`<p class="mini" style="text-align:center">Já tentou: ${tents.map(p=>esc(nome(p))).join(", ")}</p>`:""}`;
