@@ -111,7 +111,7 @@ main{max-width:720px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-rig
 </style></head><body>
 <header class="topo"><a href="./#confrontos" aria-label="Voltar ao app">← App</a><h1 id="titulo">JOGOS DO LOYDÃO</h1><div class="eu" id="eu"></div></header>
 <main id="app"></main>
-<script src="jogos-dados.js"></script>
+<script src="jogos-dados.js?v=20261222c"></script>
 <script>
 "use strict";
 const SB={u:"https://ekigrttiteyxsxkeibih.supabase.co",k:"sb_publishable_dOIgruPeei5v5I6dpr7phw_72jrOjSk"};
@@ -158,6 +158,23 @@ for(const [k,i,v,txt] of LIM){cat("L"+k+v,txt+" de média numa temporada",new Se
  cat("M1","Só jogou por um time da liga",new Set(Object.keys(m).filter(p=>m[p].size===1&&PS.filter(a=>a.p==p&&a.g>0).length>=3).map(Number)),"esp")}
 {const ss={};PS.forEach(a=>{if(a.g>0)(ss[a.p]=ss[a.p]||new Set()).add(a.s)});cat("S5","Jogou as 5 temporadas da liga",new Set(Object.keys(ss).filter(p=>ss[p].size===5).map(Number)),"esp")}
 {const nba={};Object.entries(J.NBA).forEach(([p,a])=>{if(a)(nba[a]=nba[a]||new Set()).add(+p)});Object.entries(nba).forEach(([a,s])=>cat("NBA"+a,"Joga hoje no "+a,s,"nba"))}
+// carreira na NBA (todas as temporadas, ESPN)
+const SY=y=>String(y-1).padStart(2,"0")+"/"+String(y).padStart(2,"0");
+{const C=J.C||{};const tms={},nt={},anos={};
+ for(const [p,rows] of Object.entries(C)){for(const r of rows){(tms[r[1]]=tms[r[1]]||new Set()).add(+p);(nt[p]=nt[p]||new Set()).add(r[1]);(anos[p]=anos[p]||new Set()).add(r[0])}}
+ for(const [a,st] of Object.entries(tms))cat("C"+a,"Passou pelo "+a+" na NBA",st,"carreira");
+ const qp=f=>new Set(Object.keys(C).filter(f).map(Number));
+ cat("CT4","Passou por 4+ times na NBA",qp(p=>nt[p].size>=4),"carreira");
+ cat("CT1","Um time só na NBA (3+ anos)",qp(p=>nt[p].size===1&&anos[p].size>=3),"carreira");
+ cat("CV10","10+ temporadas na NBA",qp(p=>anos[p].size>=10),"carreira");
+ cat("CJ2","No máximo 2º ano na NBA",qp(p=>Math.min(...anos[p])>=26),"carreira");
+ // totais por temporada (soma os times quando trocou no meio)
+ const tot={};for(const [p,rows] of Object.entries(C))for(const r of rows){const k=p+"|"+r[0];const o=tot[k]=tot[k]||{p:+p,y:r[0],g:0,v:[0,0,0,0,0,0]};o.g+=r[2];for(let i=0;i<6;i++)o.v[i]+=r[3+i]*r[2]}
+ const TS=Object.values(tot).map(o=>({p:o.p,y:o.y,g:o.g,m:o.v.map(x=>x/o.g)}));
+ const NL=[[0,25,"+25 pts"],[0,20,"+20 pts"],[1,10,"+10 reb"],[2,7,"+7 ast"],[2,5.5,"+5.5 ast"],[3,1.5,"+1.5 rb"],[4,2,"+2 tocos"],[5,3,"+3 bolas de 3"]];
+ const gm=y=>y>=27?10:20;
+ for(const [i,v,txt] of NL){cat("CN"+i+"_"+v,txt+" na NBA (alguma temporada)",new Set(TS.filter(a=>a.g>=gm(a.y)&&a.m[i]>=v).map(a=>a.p)),"nbastat");
+  for(let y=19;y<=27;y++)cat("CN"+i+"_"+v+"_"+y,txt+" na NBA em "+SY(y),new Set(TS.filter(a=>a.y===y&&a.g>=gm(y)&&a.m[i]>=v).map(a=>a.p)),"nbasea")}}
 const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
 
 // ---------- aleatório com semente ----------
@@ -229,7 +246,7 @@ function jogoMaisMenos(area){
  tela()}
 
 // ---------- geradores de categoria ----------
-const TIPOS_FORTES=["time","timesea","draft","stat","statsea","esp"];
+const TIPOS_FORTES=["time","timesea","draft","stat","statsea","esp","carreira","nbasea"];
 function catsCom(n,pool,filtro){return CATS.filter(c=>(!filtro||filtro(c))&&[...c.set].filter(p=>pool.has(p)).length>=n)}
 const POOL=new Set(CONHECIDOS);
 
@@ -323,7 +340,7 @@ function jogoSquad(area){const alvos=[];for(let s=0;s<5;s++)for(let t=0;t<15;t++
  tela()}
 
 // ---------- 8. Fantasy Bingo ----------
-function montaBingo(){const quer={timesea:6,draft:3,statsea:3,esp:2,stat:1,nba:1};
+function montaBingo(){const quer={timesea:4,draft:3,carreira:3,statsea:2,nbasea:2,esp:1,stat:1};
  for(let k=0;k<500;k++){const cs=[];for(const [tp,n] of Object.entries(quer)){const op=shuf(catsCom(4,POOL,x=>x.tipo===tp&&!cs.includes(x)));if(op.length<n)break;cs.push(...op.slice(0,n))}
   if(cs.length!==16)continue;const fila=[];const usados=new Set();
   for(const c of shuf(cs)){const cand=shuf([...c.set].filter(p=>POOL.has(p)&&!usados.has(p)));if(!cand.length){fila.length=0;break}usados.add(cand[0]);fila.push(cand[0])}
