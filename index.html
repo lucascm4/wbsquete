@@ -3437,7 +3437,7 @@ body[data-r23="aovivo"] .busca-box{margin:6px 0 2px}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261222131500";
+const VERSAO_PAINEL="20261222133000";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -7482,6 +7482,8 @@ function inapp(){if(!logado())return;if(inappFeito)return;if(inappOcupado()){set
   if(precisaCadastro()&&DADOS){popCadastro();return}
   {const mt=meuTime();const rc=(window.RECADOS||[]).find(r=>r.time===mt&&!lsg("wbs.recado."+r.id,0));
    if(rc){lss("wbs.recado."+rc.id,"1");mostrarInapp({tipo:"recado",cls:"ruim",rot:rc.rot,tit:rc.tit,txt:rc.txt,bt:[{t:"Entendi",href:"#odds"}]});return}}
+  {const av=(window.AVISOS||[]).find(a=>!lsg("wbs.aviso."+a.id,0));
+   if(av){lss("wbs.aviso."+av.id,"1");mostrarInapp({tipo:"aviso",cls:"rev",rot:av.rot,img:av.img,tit:av.tit,txt:av.txt,bt:[{t:av.bt||"Ver",href:av.href}]});return}}
   const R=window.REVISTA;const vista=+lsg("wbs.revistaVista",0);
   if(R&&R.n&&vista<R.n){const o=iaRevista(true);lss("wbs.revistaVista",R.n);mostrarInapp(o);return}
   if(Date.now()-(+lsg("wbs.inappT",0))<INAPP_CD)return;if(!DADOS)return;
