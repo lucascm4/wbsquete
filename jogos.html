@@ -26,7 +26,7 @@ main{max-width:720px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-rig
 .jcard .tag{margin-top:auto;font-size:12px;color:var(--texto);font-weight:700}
 .jcard .tag.ok{color:var(--verde)}
 .modos{display:flex;gap:8px;margin:0 0 12px}
-.modos button{flex:1;font-size:14px;line-height:1.15;border:2px solid #000;background:#2a1c1a;border-radius:10px;padding:8px;font-weight:700;cursor:pointer}
+.modos button{flex:1;font-size:13px;line-height:1.15;white-space:nowrap;padding-inline:4px;min-width:0;border:2px solid #000;background:#2a1c1a;border-radius:10px;padding:8px;font-weight:700;cursor:pointer}
 .modos button.on{background:var(--amarelo);color:#000}
 .cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 0 10px}
 .cab h3{font-family:var(--display);font-weight:400;font-size:26px;margin:0;line-height:1.05}
@@ -181,6 +181,29 @@ main{max-width:720px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-rig
 .grid3 .g.vazia{opacity:.8;cursor:default}
 .bingo .cel.erro{animation:treme .35s;border-color:var(--perigo)}
 .bingo .cel:not(.feita):active{transform:scale(.96)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:13px;color:var(--apagado);font-weight:700}
+.chips .gr{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.chips button{border:2px solid #000;background:#2a1c1a;border-radius:16px;padding:4px 10px;font-weight:700;font-size:13px;cursor:pointer;color:var(--texto)}
+.chips button.on{background:var(--amarelo);color:#000}
+#relogio{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:15;background:#000;border:2px solid var(--amarelo);border-radius:12px;padding:5px 10px;margin-bottom:10px;display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:20px;color:var(--amarelo)}
+#relogio .tr{flex:1;height:8px;background:#2a1c1a;border-radius:4px;overflow:hidden}#relogio .tr i{display:block;height:100%;background:var(--amarelo);width:100%}
+#relogio.fimq{border-color:var(--perigo);color:var(--perigo)}#relogio.fimq .tr i{background:var(--perigo)}
+#area.tempo-fim>:not(.fim){pointer-events:none;opacity:.8}
+.traj{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;margin:10px 0}
+.traj .par{width:calc((100% - 60px)/4);max-width:96px;aspect-ratio:1;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--card);border:2px solid #000;text-align:center;min-width:0}
+.traj .par.fech{border-style:dashed;border-color:#4a3530}.traj .par.fech .big{color:#4a3530}
+.traj .seta{font-family:var(--display);color:var(--amarelo);font-size:20px;width:10px;text-align:center}
+.minas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mn{aspect-ratio:1;padding:0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--card);border:2px solid #000;cursor:pointer;min-width:0;text-align:center}
+.mn.ok{border-color:var(--verde)}.mn.mina{border-color:var(--perigo);opacity:.85}.mn.bum{border-color:var(--perigo);box-shadow:0 0 0 3px var(--perigo);animation:treme .35s}
+.band.pg{background:var(--perigo);color:#fff}
+.vsx{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0}
+.vj{border:2px solid #000;border-radius:16px;padding:4px 10px;font-weight:700;background:#2a1c1a}
+.vj.x{color:var(--amarelo)}.vj.o{color:#60a5fa}.vj.vez{box-shadow:0 0 0 2px currentColor}
+.grid3 .g.q0{border-color:var(--amarelo)}.grid3 .g.q1{border-color:#60a5fa}.grid3 .g.lin{box-shadow:0 0 0 3px #fff}
+.band.q0{background:var(--amarelo);color:#000}.band.q1{background:#60a5fa;color:#000}
+.grid3 .g:disabled{cursor:default}
+.ajuda{display:flex;justify-content:center;margin:6px 0}
 [hidden]{display:none!important}
 </style></head><body>
 <header class="topo"><a href="./#confrontos" aria-label="Voltar ao app">← App</a><h1 id="titulo">JOGOS DO LOYDÃO</h1><div class="eu" id="eu"></div></header>
@@ -309,26 +332,47 @@ const JOGOS=[
  {id:"statdle",n:"Statdle",d:"A linha da temporada. Quem é?",f:jogoStatdle},
  {id:"squadslice",n:"SquadSlice",d:"O elenco em faixas de rank. Que time é esse?",f:jogoSquad},
  {id:"bingo",n:"Fantasy Bingo",d:"Os jogadores vão chegando. Encaixe cada um na cartela.",f:jogoBingo},
- {id:"grade",n:"A Grade",d:"3x3: ache um jogador que cumpre a linha e a coluna.",f:jogoGrade}];
+ {id:"grade",n:"A Grade",d:"3x3: ache um jogador que cumpre a linha e a coluna.",f:jogoGrade},
+ {id:"trajetoria",n:"Trajetória",d:"Os times da NBA por onde ele passou. Quem é?",f:jogoTrajetoria},
+ {id:"minas",n:"Campo Minado",d:"Toque em quem cumpre a categoria e fuja das minas.",f:jogoMinas},
+ {id:"velha",n:"Jogo da Velha",d:"1 contra 1 na Grade: três em linha ganha. Só em sala.",f:jogoVelha,sala:true}];
 let MODO="dia",ATUAL=null;
-function home(){ATUAL=null;$("#titulo").textContent="JOGOS DO LOYDÃO";const d=hoje();
+const CFG=(()=>{try{return Object.assign({dif:"normal",timer:0},JSON.parse(localStorage.getItem("wbs.jogos.cfg")||"{}"))}catch(e){return{dif:"normal",timer:0}}})();
+const CFGU={dif:CFG.dif,timer:CFG.timer};// escolha do usuário (treino e sala que ele cria)
+const salvaCfg=()=>{try{localStorage.setItem("wbs.jogos.cfg",JSON.stringify(CFGU))}catch(e){}};
+const DIFN={facil:"Fácil",normal:"Normal",dificil:"Difícil"};
+const VID=n=>CFG.dif==="facil"?n+2:CFG.dif==="dificil"?Math.max(1,n-1):n;
+const chipsCfg=o=>`<div class="chips"><span class="gr">Dificuldade ${["facil","normal","dificil"].map(d=>`<button data-dif="${d}" class="${o.dif===d?"on":""}">${DIFN[d]}</button>`).join("")}</span><span class="gr">Cronômetro ${[[0,"Sem"],[90,"90s"],[60,"60s"]].map(([t,n])=>`<button data-tm="${t}" class="${o.timer===t?"on":""}">${n}</button>`).join("")}</span></div>`;
+const TEMPO={iv:0,fn:null,acabou:false,fim:0};
+function paraTempo(){clearInterval(TEMPO.iv);TEMPO.iv=0}
+function aoTempo(fn){TEMPO.fn=fn}
+function ligaTempo(seg){paraTempo();TEMPO.acabou=false;TEMPO.fn=null;const el=$("#relogio");if(!el)return;el.hidden=!seg;if(!seg)return;TEMPO.fim=Date.now()+seg*1000;
+ const pinta=()=>{const r=Math.max(0,TEMPO.fim-Date.now()),sg=Math.ceil(r/1000);const e=$("#relogio");if(!e)return paraTempo();e.classList.toggle("fimq",sg<=10);e.querySelector("b").textContent=Math.floor(sg/60)+":"+String(sg%60).padStart(2,"0");e.querySelector("i").style.width=(r/(seg*10))+"%";
+  if(r<=0){paraTempo();TEMPO.acabou=true;const a=$("#area");if(a)a.classList.add("tempo-fim");if(TEMPO.fn)try{TEMPO.fn()}catch(x){console.error("tempo",x)}}};
+ pinta();TEMPO.iv=setInterval(pinta,250)}
+const RELOGIO=`<div id="relogio" hidden>⏱ <b>0:00</b><span class="tr"><i></i></span></div>`;
+function home(){ATUAL=null;paraTempo();$("#titulo").textContent="JOGOS DO LOYDÃO";const d=hoje();
  app.innerHTML=`<section class="chao"><h2>JOGAR COM A GALERA</h2><p>Crie uma sala, chame pelo link e todo mundo joga o mesmo sorteio, com placar ao vivo.</p>
  ${SALA?`<div class="entrar"><button class="btn" id="volsala">Voltar à sala ${esc(SALA.cod)}</button></div>`:`<div class="entrar"><button class="btn" id="criar">Criar sala</button><input id="codin" maxlength="6" placeholder="Código"><button class="btn sec" id="entr">Entrar</button></div>`}</section>
  <h3 class="titulo-j" style="text-align:left"><span class="ao-vivo"></span>SALAS ABERTAS AGORA</h3><div class="salas" id="salas"><p class="mini">Procurando salas…</p></div>
  <section class="chao"><h2>DESAFIO DO DIA</h2><p>Todo mundo da liga joga o mesmo desafio. Vira à meia-noite. No modo treino, é infinito.</p></section>
- <div class="lista">${JOGOS.map(j=>{const v=(LS[j.id]||{})[d];return`<button class="jcard" data-j="${j.id}"><b>${j.n}</b><span>${j.d}</span><span class="tag ${v!=null?"ok":""}">${v!=null?"Hoje: "+v+" pts":"Desafio de hoje pendente"}</span></button>`}).join("")}</div>`;
+ <div class="lista">${JOGOS.filter(j=>!j.sala).map(j=>{const v=(LS[j.id]||{})[d];return`<button class="jcard" data-j="${j.id}"><b>${j.n}</b><span>${j.d}</span><span class="tag ${v!=null?"ok":""}">${v!=null?"Hoje: "+v+" pts":"Desafio de hoje pendente"}</span></button>`}).join("")}</div>`;
  app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>abrir(b.dataset.j));
  if($("#criar")){$("#criar").onclick=()=>entraSala(novoCod(),true);$("#entr").onclick=()=>entraSala($("#codin").value);$("#codin").onkeydown=e=>{if(e.key==="Enter")entraSala($("#codin").value)}}
  if($("#volsala"))$("#volsala").onclick=telaSala;
  ligaLobby().then(pintaSalas);pintaSalas()}
 function abrir(id,modo){const j=JOGOS.find(x=>x.id===id);ATUAL=j;if(modo)MODO=modo;else MODO=(LS[id]||{})[hoje()]!=null?"treino":"dia";
+ if(MODO==="sala"){CFG.dif=(SALA.cfg||{}).dif||"normal";CFG.timer=(SALA.cfg||{}).timer||0}else if(MODO==="dia"){CFG.dif="normal";CFG.timer=0}else{CFG.dif=CFGU.dif;CFG.timer=CFGU.timer}
+ POOL=POOLS[CFG.dif]||POOLS.normal;
  R=MODO==="sala"?rngDe(SALA.seed):MODO==="dia"?rngDe(hoje()+"|"+id):Math.random;$("#titulo").textContent=j.n.toUpperCase();
- if(MODO==="sala"){app.innerHTML=barraSala()+`<div id="area"></div>`;$("#vsala").onclick=telaSala;window.scrollTo(0,0);return j.f($("#area"))}
- app.innerHTML=`<div class="modos"><button data-m="dia" class="${MODO==="dia"?"on":""}">Desafio do dia</button><button data-m="treino" class="${MODO==="treino"?"on":""}">Treino</button><button data-m="voltar">Todos os jogos</button></div><div id="area"></div>`;
+ if(MODO==="sala"){app.innerHTML=barraSala()+RELOGIO+`<div id="area"></div>`;$("#vsala").onclick=telaSala;window.scrollTo(0,0);ligaTempo(CFG.timer);return j.f($("#area"))}
+ app.innerHTML=`<div class="modos"><button data-m="dia" class="${MODO==="dia"?"on":""}">Desafio do dia</button><button data-m="treino" class="${MODO==="treino"?"on":""}">Treino</button><button data-m="voltar">Todos os jogos</button></div>${MODO==="treino"?chipsCfg(CFGU):`<p class="mini" style="margin:0 0 10px">Desafio do dia: dificuldade normal, sem cronômetro, igual para todos.</p>`}${RELOGIO}<div id="area"></div>`;
  app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{if(b.dataset.m==="voltar")home();else abrir(id,b.dataset.m)});
- if(MODO==="dia"&&(LS[id]||{})[hoje()]!=null){$("#area").innerHTML=`<div class="fim"><b>${LS[id][hoje()]} pts</b>Você já jogou o desafio de hoje.<div id="rk"></div><div class="linha-b"><button class="btn" id="tre">Jogar no treino</button></div></div>`;$("#tre").onclick=()=>abrir(id,"treino");rankingHTML(id).then(h=>$("#rk").innerHTML=h);return}
- j.f($("#area"))}
-function fim(area,jogo,pontos,txt,detalhe){if(MODO==="sala"&&SALA){const box=document.createElement("div");box.className="fim";box.innerHTML=`<b>${pontos} pts</b>${txt||""}<h3 class="titulo-j">RODADA ${SALA.rodada}</h3><div id="rk-sala">${placarSala(SALA.rodada)}</div><div class="linha-b"><button class="btn" id="vs2">Voltar à sala</button></div>`;area.appendChild(box);
+ app.querySelectorAll("[data-dif]").forEach(b=>b.onclick=()=>{CFGU.dif=b.dataset.dif;salvaCfg();abrir(id,"treino")});
+ app.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{CFGU.timer=+b.dataset.tm;salvaCfg();abrir(id,"treino")});
+ if(MODO==="dia"&&(LS[id]||{})[hoje()]!=null){paraTempo();$("#area").innerHTML=`<div class="fim"><b>${LS[id][hoje()]} pts</b>Você já jogou o desafio de hoje.<div id="rk"></div><div class="linha-b"><button class="btn" id="tre">Jogar no treino</button></div></div>`;$("#tre").onclick=()=>abrir(id,"treino");rankingHTML(id).then(h=>$("#rk").innerHTML=h);return}
+ ligaTempo(CFG.timer);j.f($("#area"))}
+function fim(area,jogo,pontos,txt,detalhe){paraTempo();if(MODO==="sala"&&SALA){const box=document.createElement("div");box.className="fim";box.innerHTML=`<b>${pontos} pts</b>${txt||""}<h3 class="titulo-j">RODADA ${SALA.rodada}</h3><div id="rk-sala">${placarSala(SALA.rodada)}</div><div class="linha-b"><button class="btn" id="vs2">Voltar à sala</button></div>`;area.appendChild(box);
   $("#vs2").onclick=telaSala;box.scrollIntoView({behavior:"smooth",block:"center"});envia({tipo:"pts",uid:UID,n:meuNome(),t:meuT(),rodada:SALA.rodada,pts:pontos});status("fim");return}
  const box=document.createElement("div");box.className="fim";box.innerHTML=`<b>${pontos} pts</b>${txt||""}<div id="rk"></div><div class="linha-b"><button class="btn" id="nov">${MODO==="dia"?"Jogar no treino":"Jogar de novo"}</button><button class="btn sec" id="vol">Outros jogos</button></div>`;area.appendChild(box);
  $("#nov").onclick=()=>abrir(jogo,"treino");$("#vol").onclick=home;box.scrollIntoView({behavior:"smooth",block:"center"});
@@ -343,7 +387,7 @@ function caixaBusca(area,lista,onEsc,ph){const w=document.createElement("div");w
 
 // ---------- 1. Mais ou Menos ----------
 function jogoMaisMenos(area){
- const pool=PS.filter(a=>a.g>=gmin(a.s)&&rk(a.p,a.s)<=220);
+ const pool=PS.filter(a=>a.g>=gmin(a.s)&&rk(a.p,a.s)<=(CFG.dif==="facil"?90:CFG.dif==="dificil"?400:220));
  const cats=[["PTS",0],["REB",1],["AST",2],["STL",3],["BLK",4],["3PM",5],["TO",6],["FG%",-1],["FT%",-2]];
  const val=(a,c)=>c[1]===-1?FGP(a)*100:c[1]===-2?FTP(a)*100:pg(a,c[1]);
  const fmt=(v,c)=>c[1]<0?v.toFixed(1)+"%":v.toFixed(1);
@@ -357,14 +401,16 @@ function jogoMaisMenos(area){
  const resp=l=>{if(trava)return;trava=true;const va=val(A,C),vb=val(B,C);const cert=(va>vb?0:1)===l;
   area.querySelector('[data-v="0"]').textContent=fmt(va,C);area.querySelector('[data-v="1"]').textContent=fmt(vb,C);
   area.querySelectorAll(".pcard").forEach(b=>b.classList.add(+b.dataset.l===(va>vb?0:1)?"certo":"errado"));
-  if(cert){streak++;area.querySelector(".msg").className="msg ok";area.querySelector(".msg").textContent="Boa!";setTimeout(()=>{A=va>vb?A:B;trava=false;tela()},1100)}
+  if(cert){streak++;area.querySelector(".msg").className="msg ok";area.querySelector(".msg").textContent="Boa!";setTimeout(()=>{if(TEMPO.acabou)return;A=va>vb?A:B;trava=false;tela()},1100)}
   else{area.querySelector(".msg").className="msg no";area.querySelector(".msg").textContent="Errou.";fim(area,"maismenos",streak,`Streak de ${streak}.`)}};
+ aoTempo(()=>{if(!trava){trava=true;fim(area,"maismenos",streak,`Tempo esgotado. Streak de ${streak}.`)}});
  tela()}
 
 // ---------- geradores de categoria ----------
 const TIPOS_FORTES=["time","timesea","draft","stat","statsea","esp","carreira","nbasea"];
 function catsCom(n,pool,filtro){return CATS.filter(c=>(!filtro||filtro(c))&&[...c.set].filter(p=>pool.has(p)).length>=n)}
-const POOL=new Set(CONHECIDOS);
+let POOL=new Set(CONHECIDOS);
+const POOLS={facil:new Set(J.P.map((_,p)=>p).filter(p=>(melhorRk[p]||9999)<=70||(DR[p]||[]).some(d=>d.rd<=3))),normal:new Set(CONHECIDOS),dificil:new Set(J.P.map((_,p)=>p).filter(p=>(melhorRk[p]||9999)<=280||(DR[p]||[]).some(d=>d.rd<=10)))};
 
 // ---------- 3. Conexões ----------
 function montaConexoes(){for(let k=0;k<2000;k++){const cs=[];const tipos=shuf(TIPOS_FORTES);for(const tp of tipos){const op=catsCom(6,POOL,x=>x.tipo===tp&&!cs.some(y=>y.id===x.id));if(op.length)cs.push(pick(op));if(cs.length===4)break}if(cs.length<4)continue;
@@ -380,6 +426,7 @@ function jogoConexoes(area){const G=montaConexoes();const todos=shuf(G.flatMap(x
    if(g){feitos.push(g);sel.clear();if(feitos.length===4){tela();return acabou(true)}tela();m().className="msg ok";m().textContent="Isso!"}
    else{const quase=G.some(x=>x.g.filter(p=>sel.has(p)).length===3);erros++;if(erros>=4){const n=feitos.length;feitos=feitos.concat(G.filter(g=>!feitos.includes(g)));tela();return acabou(false,n)}tela();m().className="msg no";m().textContent=quase?"Faltou um!":"Não é um grupo."}}};
  const acabou=(v,n)=>fim(area,"conexoes",v?4+(4-erros)*2:n,v?`Resolveu com ${erros} erro${erros===1?"":"s"}.`:`Achou ${n} grupo${n===1?"":"s"}. Os outros estão aí em cima.`);
+ aoTempo(()=>{if(feitos.length<4&&erros<4){const n=feitos.length;feitos=feitos.concat(G.filter(g=>!feitos.includes(g)));tela();acabou(false,n)}});
  tela()}
 
 // ---------- 4. Top 10 / 5. Pirâmide ----------
@@ -391,21 +438,22 @@ function perguntasTop(){const q=[];const st=[["PTS",0],["REB",1],["AST",2],["STL
  for(let t=0;t<12;t++)q.push({txt:`Picks mais altos do ${tn(t)} na história`,sub:"todos os drafts desde 22/23 (pick mais alto de cada jogador)",l:(()=>{const m={};J.D.forEach(d=>{if(d[3]===t&&(m[d[4]]==null||d[1]<m[d[4]]))m[d[4]]=d[1]});return Object.entries(m).map(([p,v])=>[+p,v]).sort((a,b)=>a[1]-b[1])})(),t,k:"pick"});
  return q.filter(x=>x.l.length>=10)}
 const QTOP=perguntasTop();
-function jogoLista(area,jogoId,piramide){const ops=piramide?QTOP.filter(x=>x.t!=null&&x.k!=="pick"):QTOP;const Q=pick(ops);const top=Q.l.slice(0,10);let vidas=3,ach=new Set(),tent=new Set(),acabou=false;
+function jogoLista(area,jogoId,piramide){const ops=piramide?QTOP.filter(x=>x.t!=null&&x.k!=="pick"):QTOP;const Q=pick(ops);const top=Q.l.slice(0,10);const V0=VID(3);let vidas=V0,ach=new Set(),tent=new Set(),acabou=false;
  const fv=v=>Q.k==="pick"?"pick "+v:Q.k==="jogos"?v+" jogos":v.toLocaleString("pt-BR");
  const ptsDe=i=>piramide?[4,3,3,2,2,2,1,1,1,1][i]:1;
  const lista=()=>{if(piramide){const filas=[[0],[1,2],[3,4,5],[6,7,8,9]];return`<div class="piramide">${filas.map(f=>`<div class="fila">${f.map(i=>{const [p,v]=top[i];const ok=ach.has(p);const mos=ok||acabou;return`<div class="bloco ${ok?"achou":acabou?"perdeu":""}"><b>${i+1}º</b>${mos?esc(nome(p))+`<span class="mini">${fv(v)}</span>`:"?"}</div>`}).join("")}</div>`).join("")}</div>`}
   return`<div class="top10"><ol>${top.map(([p,v],i)=>{const ok=ach.has(p);const mos=ok||acabou;return`<li class="${ok?"achou":acabou?"perdeu":""}"><span class="n">${i+1}</span>${mos?foto(p,"")+" "+esc(nome(p)):""}<span class="v">${mos?fv(v):""}</span></li>`}).join("")}</ol></div>`};
- const tela=()=>{area.innerHTML=`<div class="cab"><h3>${Q.t!=null?logo(Q.t)+" ":""}${esc(Q.txt)}</h3><div class="placar">${ach.size}/10</div></div><p class="mini">${esc(Q.sub)}</p><div class="vidas">${"❤️".repeat(vidas)}${"🖤".repeat(3-vidas)}</div><div id="bx"></div><div class="msg"></div>${lista()}`;
+ const tela=()=>{area.innerHTML=`<div class="cab"><h3>${Q.t!=null?logo(Q.t)+" ":""}${esc(Q.txt)}</h3><div class="placar">${ach.size}/10</div></div><p class="mini">${esc(Q.sub)}</p><div class="vidas">${"❤️".repeat(Math.max(0,vidas))}${"🖤".repeat(V0-Math.max(0,vidas))}</div><div id="bx"></div><div class="msg"></div>${lista()}`;
   if(!acabou)caixaBusca($("#bx"),J.P.map((_,i)=>i),p=>{if(tent.has(p)){msg("Já foi.","no");return}tent.add(p);const i=top.findIndex(x=>x[0]===p);
    if(i>=0){ach.add(p);tela();msg(`${nome(p)} é o ${i+1}º!`,"ok");if(ach.size===10)termina()}else{vidas--;tela();msg(`${nome(p)} não está no top 10.`,"no");if(vidas<=0)termina()}})};
  const msg=(t,c)=>{const m=area.querySelector(".msg");m.textContent=t;m.className="msg "+c};
  const termina=()=>{acabou=true;tela();const p=top.reduce((s,[q],i)=>s+(ach.has(q)?ptsDe(i):0),0);fim(area,jogoId,p,`Achou ${ach.size} de 10.`)};
+ aoTempo(()=>{if(!acabou)termina()});
  tela()}
 function jogoTop10(area){jogoLista(area,"top10",false)}
 
 // ---------- 6. Statdle ----------
-function jogoStatdle(area){const s=4;const pool=PS.filter(a=>a.s===s&&a.g>=8&&rk(a.p,s)<=130);const T=pick(pool);const all=PS.filter(a=>a.s===s&&a.g>=1);const tri=8;let tents=[],acabou=false;
+function jogoStatdle(area){const s=4;const pool=PS.filter(a=>a.s===s&&a.g>=8&&rk(a.p,s)<=130);const T=pick(pool);const all=PS.filter(a=>a.s===s&&a.g>=1);const tri=CFG.dif==="facil"?10:CFG.dif==="dificil"?6:8;let tents=[],acabou=false;
  const linha=a=>[["PTS",pg(a,0)],["REB",pg(a,1)],["AST",pg(a,2)],["STL",pg(a,3)],["BLK",pg(a,4)],["3PM",pg(a,5)],["FG%",FGP(a)*100],["FT%",FTP(a)*100],["JOGOS",a.g]];
  const timeDe=a=>{const r=J.S.filter(x=>x[0]===a.p&&x[1]===s).sort((x,y)=>y[3]-x[3]);return r.length?r[0][2]:null};
  const pk=p=>{const d=(DR[p]||[]).find(x=>x.s===s);return d?d.pick:null};
@@ -416,6 +464,7 @@ function jogoStatdle(area){const s=4;const pool=PS.filter(a=>a.s===s&&a.g>=8&&rk
    return`<tr><td>${esc(nome(a.p))}</td><td class="${tg===tt?"c":""}">${tg!=null?tn(tg):"—"}</td><td class="${ng&&ng===nt?"c":""}">${ng||"—"}</td><td class="${cmp(pg1,pt1,12)}">${pg1??"—"}${seta(pg1,pt1)}</td><td class="${cmp(rg,rt,15)}">${rg<9999?rg:"—"}${seta(rg<9999?rg:null,rt<9999?rt:null)}</td><td class="${cmp(pg(a,0),pg(T,0),2)}">${pg(a,0).toFixed(1)}${seta(+pg(a,0).toFixed(1),+pg(T,0).toFixed(1))}</td><td class="${cmp(pg(a,1),pg(T,1),1.5)}">${pg(a,1).toFixed(1)}${seta(+pg(a,1).toFixed(1),+pg(T,1).toFixed(1))}</td><td class="${cmp(pg(a,2),pg(T,2),1.2)}">${pg(a,2).toFixed(1)}${seta(+pg(a,2).toFixed(1),+pg(T,2).toFixed(1))}</td></tr>`}).join("")}</table></div><p class="mini">Verde = igual ou bem perto. ↑ = o certo é maior (no pick e no rank, número maior).</p>`;
   if(!acabou)caixaBusca($("#bx"),all.map(a=>a.p),p=>{const a=all.find(x=>x.p===p);if(tents.includes(a))return;tents.unshift(a);if(p===T.p){acabou=true;tela();msgS(`É ${nome(T.p)}!`,"ok");fim(area,"statdle",tri-tents.length+1,`Acertou em ${tents.length} tentativa${tents.length>1?"s":""}.`)}else if(tents.length>=tri){acabou=true;tela();msgS(`Era ${nome(T.p)}.`,"no");fim(area,"statdle",0,`Era ${esc(nome(T.p))}.`)}else tela()})};
  const msgS=(t,c)=>{const m=area.querySelector(".msg");m.textContent=t;m.className="msg "+c};
+ aoTempo(()=>{if(!acabou){acabou=true;tela();msgS(`Tempo! Era ${nome(T.p)}.`,"no");fim(area,"statdle",0,`Era ${esc(nome(T.p))}.`)}});
  tela()}
 
 // ---------- 7. SquadSlice ----------
@@ -438,11 +487,12 @@ function jogoSquad(area){const alvos=[];for(let s=0;s<5;s++)for(let t=0;t<15;t++
    else{if(selT!==A.t)errT.add(selT);if(selS!==A.s)errS.add(selS);const parc=selT===A.t?"Time certo, temporada errada.":selS===A.s?"Temporada certa, time errado.":"Nada.";
     if(tent>=max){acabou=true;tela();ms(`Era ${tn(A.t)} ${SL[A.s]}.`,"no");fim(area,"squadslice",0,`Era ${esc(tn(A.t))} ${SL[A.s]}.`)}else{tela();ms(parc,"no")}}}};
  const ms=(t,c)=>{const m=area.querySelector(".msg");m.textContent=t;m.className="msg "+c};
+ aoTempo(()=>{if(!acabou){acabou=true;tela();ms(`Tempo! Era ${tn(A.t)} ${SL[A.s]}.`,"no");fim(area,"squadslice",0,`Era ${esc(tn(A.t))} ${SL[A.s]}.`)}});
  tela()}
 
 // ---------- 2. Impostor (roda) ----------
 function jogoImpostor(area){
- const rodadas=5;let rod=0,pts=0;const usados=new Set();
+ const rodadas=5;let rod=0,pts=0;const usados=new Set();var fimI=false;
  const tela=()=>{let c,cert,imp;for(let k=0;k<300;k++){c=pick(catsCom(8,POOL,x=>TIPOS_FORTES.includes(x.tipo)&&!usados.has(x.id)));cert=shuf([...c.set].filter(p=>POOL.has(p))).slice(0,8);
    const viz=[...POOL].filter(p=>!c.set.has(p));imp=shuf(viz).slice(0,2);if(imp.length===2)break}
   usados.add(c.id);const todos=shuf(cert.concat(imp));const sel=new Set();
@@ -454,24 +504,27 @@ function jogoImpostor(area){
   area.querySelectorAll(".pj").forEach(b=>b.onclick=()=>{if(b.disabled)return;const p=+b.dataset.p;if(sel.has(p))sel.delete(p);else if(sel.size<2)sel.add(p);b.classList.toggle("sel",sel.has(p));$("#conf").disabled=sel.size!==2});
   $("#conf").onclick=()=>{let ach=0;area.querySelectorAll(".pj").forEach(b=>{b.disabled=true;const p=+b.dataset.p;b.classList.remove("sel");if(imp.includes(p)){b.classList.add("imp");if(sel.has(p))ach++}else if(sel.has(p))b.classList.add("erro");else b.classList.add("ok")});
    pts+=ach===2?6:ach;rod++;const m=area.querySelector(".msg");m.className="msg "+(ach===2?"ok":"no");m.textContent=ach===2?"Pegou os dois!":ach===1?"Pegou um. Os impostores estão em vermelho.":"Nenhum. Os impostores estão em vermelho.";
-   const bt=$("#conf");if(rod<rodadas){bt.textContent="Próxima";bt.disabled=false;bt.onclick=tela}else{bt.remove();fim(area,"impostor",pts,`Os dois valem 6 pts; um só, 1 pt.`)}}};
+   const bt=$("#conf");if(rod<rodadas){bt.textContent="Próxima";bt.disabled=false;bt.onclick=tela}else{bt.remove();fimI=true;fim(area,"impostor",pts,`Os dois valem 6 pts; um só, 1 pt.`)}}};
+ aoTempo(()=>{if(!fimI){fimI=true;fim(area,"impostor",pts,"Tempo esgotado.")}});
  tela()}
 
 // ---------- 5. Pirâmide (posiciona) ----------
 function jogoPiramide(area){const ops=QTOP.filter(x=>x.t!=null&&x.k!=="pick");const Q=pick(ops);const top=Q.l.slice(0,10);
- const fila=shuf(top.map((x,i)=>i));const lugar=new Array(10).fill(null);let k=0,acabou=false;
+ const fila=shuf(top.map((x,i)=>i));const lugar=new Array(10).fill(null);let k=0,acabou=false,ajuda=CFG.dif==="dificil"?0:1,ajTxt="";const andar=i=>i===0?"no topo (1º)":i<=2?"no 2º andar (2º ou 3º)":i<=5?"no 3º andar (4º a 6º)":"na base (7º a 10º)";
  const fv=v=>Q.k==="jogos"?v+" jogos":v.toLocaleString("pt-BR");
  const filas=[[0],[1,2],[3,4,5],[6,7,8,9]];
  const nota=(slot)=>{const i=lugar[slot];if(i==null)return"";const d=Math.abs(i-slot);return d===0?"c3":d===1?"c1":"c0"};
  const tela=()=>{const atual=acabou?null:top[fila[k]];
   area.innerHTML=`<div class="titulo-j">${logo(Q.t)} <em>${esc(Q.txt.toUpperCase())}</em></div><p class="mini" style="text-align:center">${esc(Q.sub)} · cravou = 3 pts, errou por 1 = 1 pt</p>
-  ${atual?`<div class="prox"><span class="k">PRÓXIMO</span><span class="n">${foto(atual[0])}${esc(nome(atual[0]))}</span></div><p class="mini" style="text-align:center">Toque na casa onde ele fica (${k+1} de 10)</p>`:""}
+  ${atual?`<div class="prox"><span class="k">PRÓXIMO</span><span class="n">${foto(atual[0])}${esc(nome(atual[0]))}</span></div><p class="mini" style="text-align:center">${CFG.dif==="facil"?"Ele fica "+andar(fila[k])+". ":""}Toque na casa onde ele fica (${k+1} de 10)</p>${ajuda||ajTxt?`<div class="ajuda">${ajuda?`<button class="btn sec" id="aj">Ajuda (1x)</button>`:`<span class="mini">${ajTxt}</span>`}</div>`:""}`:""}
   <div class="pir2">${filas.map(f=>`<div class="fila">${f.map(s=>{const i=lugar[s];if(i==null)return`<button class="b" data-s="${s}"><span class="num">${s+1}</span></button>`;const [p]=top[i];
    return`<div class="b posto ${acabou?nota(s):""}">${foto(p)}<span class="nmb">${esc(apelido(p))}</span>${acabou?`<span class="vv">era ${i+1}º · ${fv(top[i][1])}</span>`:""}</div>`}).join("")}</div>`).join("")}</div><div class="msg"></div>`;
+  if($("#aj"))$("#aj").onclick=()=>{ajuda=0;const c=lugar.filter((i,s2)=>i===s2).length;ajTxt=`Até aqui: ${c} de ${k} no lugar certo.`;tela()};
   area.querySelectorAll(".b[data-s]").forEach(b=>b.onclick=()=>{lugar[+b.dataset.s]=fila[k];k++;if(k>=10){acabou=true;tela();termina()}else tela()})};
- const termina=()=>{let pts=0,cr=0;for(let s=0;s<10;s++){const d=Math.abs(lugar[s]-s);if(d===0){pts+=3;cr++}else if(d===1)pts+=1}
+ const termina=()=>{let pts=0,cr=0;for(let s=0;s<10;s++){if(lugar[s]==null)continue;const d=Math.abs(lugar[s]-s);if(d===0){pts+=3;cr++}else if(d===1)pts+=1}
   const ord=top.map(([p,v],i)=>`${i+1}. ${esc(nome(p))} (${fv(v)})`).join(" · ");
   fim(area,"piramide",pts,`Cravou ${cr} de 10.<p class="mini" style="margin-top:8px">${ord}</p>`)};
+ aoTempo(()=>{if(!acabou){acabou=true;tela();termina()}});
  tela()}
 
 // ---------- 8. Fantasy Bingo ----------
@@ -481,7 +534,7 @@ function montaBingo(){const quer={timesea:4,draft:3,carreira:3,statsea:2,nbasea:
   for(const c of shuf(cs)){const cand=shuf([...c.set].filter(p=>POOL.has(p)&&!usados.has(p)));if(!cand.length){fila.length=0;break}usados.add(cand[0]);fila.push(cand[0])}
   if(fila.length!==16)continue;const extra=shuf([...POOL].filter(p=>!usados.has(p)&&cs.some(c=>c.set.has(p)))).slice(0,6);const lixo=shuf([...POOL].filter(p=>!usados.has(p)&&!cs.some(c=>c.set.has(p)))).slice(0,3);
   return{cs:shuf(cs),fila:shuf(fila.concat(extra,lixo))}}return null}
-function jogoBingo(area){const B=montaBingo();const cel=B.cs.map(c=>({c,p:null}));let i=0,erros=0;const maxErr=3;
+function jogoBingo(area){const B=montaBingo();const cel=B.cs.map(c=>({c,p:null}));let i=0,erros=0;const maxErr=VID(3);
  const tela=(m,cl,errK)=>{const p=B.fila[i];const fim2=cel.every(x=>x.p!=null)||i>=B.fila.length||erros>=maxErr;
   area.innerHTML=`${fim2?"":`<div class="vez"><div class="lado"><span class="cont">${i+1} de ${B.fila.length}</span><span class="cont">${"❌".repeat(erros)}${"▫️".repeat(maxErr-erros)}</span></div><div class="card">${foto(p)}<span class="tag">${esc(nome(p))}</span></div><div class="lado"><button class="btn sec" id="pul">Pular</button></div></div>`}
   <div class="titulo-j">FANTASY <em>BINGO</em> <span class="placar">${cel.filter(x=>x.p!=null).length}/16</span></div>
@@ -490,6 +543,7 @@ function jogoBingo(area){const B=montaBingo();const cel=B.cs.map(c=>({c,p:null})
   if(fim2){const n=cel.filter(x=>x.p!=null).length;return fim(area,"bingo",n+(n===16?Math.max(0,B.fila.length-i)+5:0),n===16?"BINGO! Cartela cheia.":`Fechou ${n} de 16 casas.`)}
   $("#pul").onclick=()=>{i++;tela("Pulou.")};
   area.querySelectorAll(".cel:not(.feita)").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,x=cel[k];if(x.c.set.has(p)){x.p=p;i++;tela(`${nome(p)} em "${x.c.txt}".`,"ok")}else{erros++;i++;tela(`${nome(p)} não cumpre "${x.c.txt}".`,"no",k)}})};
+ aoTempo(()=>{if(erros<maxErr&&i<B.fila.length&&!cel.every(x=>x.p!=null)){i=B.fila.length;tela("Tempo esgotado.","no")}});
  tela()}
 
 // ---------- 9. Grade 3x3 ----------
@@ -501,7 +555,7 @@ function montaGrade(){const lin=["time","carreira","draft"],col=["carreira","tim
   const tc=shuf(col);for(let i=0;i<3;i++){const op=CATS.filter(x=>x.tipo===tc[i]&&okc(x)&&!L.includes(x)&&!C.includes(x));C.push(pick(op))}
   const resp=L.map(a=>C.map(b=>[...a.set].filter(p=>b.set.has(p))));
   if(resp.every(r=>r.every(x=>x.length>=2)))return{L,C,resp}}return null}
-function jogoGrade(area){const G=montaGrade();const cel=[[null,null,null],[null,null,null],[null,null,null]];let sel=null,tent=9;const usados=new Set();let acabou=false;
+function jogoGrade(area){const G=montaGrade();const cel=[[null,null,null],[null,null,null],[null,null,null]];let sel=null,tent=CFG.dif==="facil"?13:CFG.dif==="dificil"?9:10;const usados=new Set();let acabou=false;
  const tela=(m,cl)=>{const fe=cel.flat().filter(x=>x!=null).length;
   area.innerHTML=`<div class="titulo-j">A <em>GRADE</em> <span class="placar">${fe}/9</span></div>
   <p class="mini" style="text-align:center">Toque numa casa e ache um jogador que cumpre a linha e a coluna. ${tent} chutes restantes.</p>
@@ -517,6 +571,68 @@ function jogoGrade(area){const G=montaGrade();const cel=[[null,null,null],[null,
    if(G.L[i].set.has(p)&&G.C[j].set.has(p)){cel[i][j]=p;usados.add(p);sel=null;const fe=cel.flat().filter(x=>x!=null).length;if(fe===9||tent<=0)return termina();tela(`${nome(p)}, boa!`,"ok")}
    else{if(tent<=0)return termina();tela(`${nome(p)} não cumpre as duas.`,"no")}},"Busque um jogador")};
  const termina=()=>{acabou=true;sel=null;const fe=cel.flat().filter(x=>x!=null).length;tela();fim(area,"grade",fe*2+(fe===9?tent+2:0),fe===9?"Grade completa!":`Fechou ${fe} de 9.`)};
+ aoTempo(()=>{if(!acabou)termina()});
+ tela()}
+
+// ---------- 10. Trajetória ----------
+const PARADAS={};for(const [p,rows] of Object.entries(J.C||{})){const st=[];for(const r of rows){const u=st[st.length-1];if(u&&u.a===r[1])u.y1=r[0];else st.push({a:r[1],y0:r[0],y1:r[0]})}PARADAS[p]=st}
+const anosP=s=>String(s.y0-1).padStart(2,"0")+"–"+String(s.y1).padStart(2,"0");
+function jogoTrajetoria(area){const min=CFG.dif==="facil"?2:3;const pool=[...POOL].filter(p=>PARADAS[p]&&PARADAS[p].length>=min&&PARADAS[p].length<=9);
+ const T=pick(pool),st=PARADAS[T],chave=p=>(PARADAS[p]||[]).map(s=>s.a).join(">");const max=6;let tents=[],acabou=false;
+ let vis=CFG.dif==="facil"?st.length:CFG.dif==="dificil"?1:2,anos=CFG.dif==="facil",extra=false;
+ const dica=()=>{if(vis<st.length)vis++;else if(!anos&&CFG.dif!=="dificil")anos=true;else extra=true};
+ const tela=(m,cl)=>{area.innerHTML=`<div class="titulo-j">A <em>TRAJETÓRIA</em> <span class="placar">${tents.length}/${max}</span></div>
+  <p class="mini" style="text-align:center">Os times da NBA por onde ele passou, em ordem. Cada erro abre mais uma pista.</p>
+  <div class="traj">${st.map((s,i)=>`${i?`<span class="seta">›</span>`:""}<div class="par ${i<vis||acabou?"":"fech"}">${i<vis||acabou?`<div class="ico">${NBALOGO(s.a)}</div><div class="band">${s.a}${anos||acabou?" "+anosP(s):""}</div>`:`<div class="ico"><div class="big">?</div></div><div class="band dim">${i+1}º time</div>`}</div>`).join("")}</div>
+  ${extra||acabou?`<div class="dica">${st.length} time${st.length>1?"s":""} na carreira · estreou em ${String(st[0].y0-1).padStart(2,"0")}/${String(st[0].y0).padStart(2,"0")}${J.NBA[T]?" · hoje no "+J.NBA[T]:" · fora da NBA hoje"}</div>`:""}
+  ${acabou?`<div class="vez"><div class="card">${foto(T)}<span class="tag">${esc(nome(T))}</span></div></div>`:`<div id="bx"></div>`}<div class="msg ${cl||""}">${m||""}</div>
+  ${tents.length?`<p class="mini" style="text-align:center">Já tentou: ${tents.map(p=>esc(nome(p))).join(", ")}</p>`:""}`;
+  if(!acabou)caixaBusca($("#bx"),J.P.map((_,i)=>i).filter(p=>PARADAS[p]),p=>{if(tents.includes(p))return tela("Já foi.","no");tents.push(p);
+   if(p===T||chave(p)===chave(T)){acabou=true;tela(p===T?`É ${nome(T)}!`:`${nome(p)} fez o mesmo caminho. Valeu! Era ${nome(T)}.`,"ok");fim(area,"trajetoria",max-tents.length+1,`Acertou na ${tents.length}ª.`)}
+   else if(tents.length>=max)perde();else{dica();tela(`Não é ${nome(p)}.`,"no")}},"Quem é?")};
+ const perde=()=>{acabou=true;tela(`Era ${nome(T)}.`,"no");fim(area,"trajetoria",0,`Era ${esc(nome(T))}.`)};
+ aoTempo(()=>{if(!acabou)perde()});tela()}
+
+// ---------- 11. Campo Minado ----------
+function jogoMinas(area){const rodadas=3,nm=CFG.dif==="facil"?2:CFG.dif==="dificil"?4:3,tot=12;let rod=0,pts=0;const usados=new Set();let fimj=false;
+ const nova=()=>{let c,bons,minas;for(let k=0;k<300;k++){c=pick(catsCom(tot-nm,POOL,x=>TIPOS_FORTES.includes(x.tipo)&&!usados.has(x.id)));bons=shuf([...c.set].filter(p=>POOL.has(p))).slice(0,tot-nm);minas=shuf([...POOL].filter(p=>!c.set.has(p))).slice(0,nm);if(minas.length===nm)break}
+  usados.add(c.id);const todos=shuf(bons.concat(minas));const ach=new Set();let fechou=false,bum=null;
+  const fecha=(ganho,m,cl)=>{fechou=true;pts+=ganho;rod++;tela(m,cl)};
+  const tela=(m,cl)=>{area.innerHTML=`<div class="cab"><h3>Rodada ${Math.min(rod+(fechou?0:1),rodadas)} de ${rodadas}</h3><div class="placar">${pts} pts</div></div>
+   <div class="pergunta">${esc(c.txt)}<small>${nm} minas escondidas 💣 · na mesa: ${ach.size} pt${ach.size===1?"":"s"}${ach.size===bons.length?" + 3 de bônus":""}</small></div>
+   <div class="minas">${todos.map(p=>{const mina=minas.includes(p);const cls=ach.has(p)?"ok":fechou&&mina?(p===bum?"bum":"mina"):"";return`<button class="mn ${cls}" data-p="${p}" ${fechou||ach.has(p)?"disabled":""}><div class="ico fot">${foto(p)}</div><div class="band ${ach.has(p)?"ok":fechou&&mina?"pg":"dim"}">${fechou&&mina?"💣 ":""}${esc(apelido(p))}</div></button>`}).join("")}</div>
+   <div class="msg ${cl||""}">${m||"Toque em quem cumpre a categoria. Pisou na mina, perde o que está na mesa."}</div>
+   <div class="linha-b">${fechou?(rod<rodadas?`<button class="btn" id="prox">Próxima</button>`:""):`<button class="btn" id="para" ${ach.size?"":"disabled"}>Parar e guardar ${ach.size}</button>`}</div>`;
+   if(fechou){if(rod<rodadas)$("#prox").onclick=nova;else if(!fimj){fimj=true;fim(area,"minas",pts,"Limpar a mesa inteira vale +3.")}return}
+   $("#para").onclick=()=>fecha(ach.size,`Guardou ${ach.size}.`,"ok");
+   area.querySelectorAll(".mn:not([disabled])").forEach(b=>b.onclick=()=>{const p=+b.dataset.p;if(minas.includes(p)){bum=p;fecha(0,`💣 ${nome(p)} era mina. Perdeu a mesa.`,"no")}else{ach.add(p);if(ach.size===bons.length)fecha(ach.size+3,"Mesa limpa! +3 de bônus.","ok");else tela()}})};
+  tela()};
+ aoTempo(()=>{if(!fimj){fimj=true;fim(area,"minas",pts,"Tempo esgotado.")}});nova()}
+
+// ---------- 12. Jogo da Velha (1x1, só em sala) ----------
+function jogoVelha(area){paraTempo();const el=$("#relogio");if(el)el.hidden=true;
+ if(MODO!=="sala"||!SALA||!SALA.vv){area.innerHTML=`<div class="fim">O Jogo da Velha é 1 contra 1 e só roda dentro de uma sala.<div class="linha-b"><button class="btn" id="vh">Voltar</button></div></div>`;$("#vh").onclick=home;return}
+ const G=montaGrade(),V=SALA.vv,rodada=SALA.rodada;let sel=null,mandou=false;const LIN=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],MAXM=24;
+ const nm=u=>u===UID?"Você":(SALA.pl[u]||SALA.membros[u]||{n:"?"}).n;
+ const estado=()=>{const b=new Array(9).fill(null),quem=new Array(9).fill(null),us=new Set();V.mov.forEach(m=>{if(m.ok&&b[m.i*3+m.j]==null){b[m.i*3+m.j]=m.p;quem[m.i*3+m.j]=V.jog.indexOf(m.uid);us.add(m.p)}});
+  let venc=null,lin=null;for(const l of LIN)if(quem[l[0]]!=null&&quem[l[0]]===quem[l[1]]&&quem[l[1]]===quem[l[2]]){venc=quem[l[0]];lin=l}
+  const cheio=b.every(x=>x!=null)||V.mov.length>=MAXM;if(venc==null&&cheio){const a=quem.filter(x=>x===0).length,c=quem.filter(x=>x===1).length;venc=a>c?0:c>a?1:-1}
+  return{b,quem,us,venc,lin,vez:V.jog[V.mov.length%2]}};
+ const tela=(m,cl)=>{if(!SALA||SALA.rodada!==rodada||!$("#area")||$("#area")!==area)return;const E=estado();const eu=V.jog.indexOf(UID),minha=E.venc==null&&E.vez===UID;
+  area.innerHTML=`<div class="titulo-j">JOGO DA <em>VELHA</em></div>
+  <div class="vsx"><span class="vj x ${E.venc==null&&E.vez===V.jog[0]?"vez":""}">✕ ${esc(nm(V.jog[0]))}</span><span class="mini">contra</span><span class="vj o ${E.venc==null&&E.vez===V.jog[1]?"vez":""}">◯ ${esc(nm(V.jog[1]))}</span></div>
+  <p class="mini" style="text-align:center">${E.venc!=null?"Fim de jogo.":minha?"Sua vez: toque numa casa e ache um jogador que cumpre a linha e a coluna. Errou, passa a vez.":eu<0?"Você está assistindo.":"Vez de "+esc(nm(E.vez))+"…"}</p>
+  <div id="bx" ${sel&&minha?"":"hidden"}></div><div class="msg ${cl||""}">${m||""}</div>
+  <div class="grid3"><div class="h canto">A<br>VELHA</div>${G.C.map(c=>`<div class="h" title="${esc(c.txt)}">${celCat(c)}</div>`).join("")}
+  ${G.L.map((l,i)=>`<div class="h" title="${esc(l.txt)}">${celCat(l)}</div>${G.C.map((c,j)=>{const k=i*3+j,p=E.b[k];if(p!=null)return`<div class="g feita q${E.quem[k]} ${E.lin&&E.lin.includes(k)?"lin":""}"><div class="ico fot">${foto(p)}</div><div class="band q${E.quem[k]}">${E.quem[k]?"◯":"✕"} ${esc(apelido(p))}</div></div>`;
+   return`<button class="g ${sel&&sel[0]===i&&sel[1]===j?"on":""}" data-i="${i}" data-j="${j}" ${minha?"":"disabled"}></button>`}).join("")}`).join("")}</div>
+  <p class="mini" style="text-align:center">Jogadas: ${V.mov.length}/${MAXM}. Três em linha ganha; se travar, ganha quem tiver mais casas.</p>`;
+  if(E.venc!=null){if(eu>=0){if(!mandou){mandou=true;const r=E.venc===-1?2:E.venc===eu?5:0;fim(area,"velha",r,E.venc===-1?"Empate.":E.venc===eu?"Você ganhou!":"Você perdeu.")}}
+   else{const box=document.createElement("div");box.className="fim";box.innerHTML=`<b>${E.venc===-1?"EMPATE":esc(nm(V.jog[E.venc]))+" GANHOU"}</b><div class="linha-b"><button class="btn" id="vs3">Voltar à sala</button></div>`;area.appendChild(box);$("#vs3").onclick=telaSala}return}
+  if(!minha)return;
+  area.querySelectorAll(".g[data-i]").forEach(b=>b.onclick=()=>{sel=[+b.dataset.i,+b.dataset.j];tela(`${G.L[sel[0]].txt} + ${G.C[sel[1]].txt}`)});
+  if(sel)caixaBusca($("#bx"),J.P.map((_,i)=>i),p=>{const [i,j]=sel;if(E.us.has(p))return tela(`${nome(p)} já está na grade.`,"no");const ok=G.L[i].set.has(p)&&G.C[j].set.has(p);sel=null;envia({tipo:"vv",rodada,uid:UID,i,j,p,ok})},"Busque um jogador")};
+ window.__vv=e=>{const u=V.mov[V.mov.length-1];tela(u?(u.ok?`${nm(u.uid)} marcou com ${nome(u.p)}.`:`${nm(u.uid)} errou com ${nome(u.p)}. Passou a vez.`):"",u&&u.ok?"ok":"no")};
  tela()}
 
 // ---------- salas ao vivo (Supabase Realtime: broadcast + presence, sem tabela) ----------
@@ -552,21 +668,22 @@ async function entraSala(cod,criando){cod=String(cod).toUpperCase().replace(/[^A
     const hs=Object.entries(m).sort((a,b)=>a[1].desde-b[1].desde);const era=SALA.souHost;SALA.souHost=hs.length?hs[0][0]===UID:true;SALA.hostNome=hs.length?hs[0][1].n:"";
     for(const [k,v] of Object.entries(m)){const p=SALA.pl[k]=SALA.pl[k]||{n:v.n,t:v.t,tot:0,r:{}};p.n=v.n;p.t=v.t}
     anunciaLobby();atualizaSala()});
-  ch.on("presence",{event:"join"},()=>{if(SALA.souHost)setTimeout(()=>envia({tipo:"estado",rodada:SALA.rodada,jogo:SALA.jogo,seed:SALA.seed,pl:SALA.pl}),400)});
+  ch.on("presence",{event:"join"},()=>{if(SALA.souHost)setTimeout(()=>envia({tipo:"estado",rodada:SALA.rodada,jogo:SALA.jogo,seed:SALA.seed,pl:SALA.pl,cfg:SALA.cfg,vv:SALA.vv}),400)});
   ch.on("broadcast",{event:"ev"},({payload:e})=>recebe(e));
   ch.subscribe(async s=>{if(s==="SUBSCRIBED"){SALA.ok=true;await ch.track({n:meuNome(),t:meuT(),desde,st:"sala"});ligaLobby().then(anunciaLobby);telaSala()}else if(s==="CHANNEL_ERROR"||s==="TIMED_OUT"){app.innerHTML=`<div class="fim">A sala não respondeu (${esc(s)}).<div class="linha-b"><button class="btn" id="tn">Tentar de novo</button><button class="btn sec" id="vo">Voltar</button></div></div>`;$("#tn").onclick=()=>{saiSala(true);entraSala(cod)};$("#vo").onclick=()=>{saiSala();home()}}})})}
 function envia(e){try{SALA&&SALA.ch.send({type:"broadcast",event:"ev",payload:e})}catch(x){}}
 function status(st,extra){try{SALA&&SALA.ch.track({n:meuNome(),t:meuT(),desde:SALA.desde,st,...(extra||{})})}catch(e){}}
 function recebe(e){if(!SALA)return;
- if(e.tipo==="estado"){if(e.rodada>=SALA.rodada){SALA.rodada=e.rodada;SALA.jogo=e.jogo;SALA.seed=e.seed;for(const [k,v] of Object.entries(e.pl||{})){const p=SALA.pl[k]=SALA.pl[k]||v;if((v.tot||0)>(p.tot||0)){p.tot=v.tot;p.r=v.r}}}atualizaSala()}
- else if(e.tipo==="start"){SALA.rodada=e.rodada;SALA.jogo=e.jogo;SALA.seed=e.seed;status("jogando");abrir(e.jogo,"sala")}
+ if(e.tipo==="estado"){if(e.rodada>=SALA.rodada){SALA.rodada=e.rodada;SALA.jogo=e.jogo;SALA.seed=e.seed;SALA.cfg=e.cfg||SALA.cfg;if(e.vv&&(!SALA.vv||SALA.vv.rodada!==e.vv.rodada||e.vv.mov.length>SALA.vv.mov.length))SALA.vv=e.vv;for(const [k,v] of Object.entries(e.pl||{})){const p=SALA.pl[k]=SALA.pl[k]||v;if((v.tot||0)>(p.tot||0)){p.tot=v.tot;p.r=v.r}}}atualizaSala()}
+ else if(e.tipo==="start"){SALA.rodada=e.rodada;SALA.jogo=e.jogo;SALA.seed=e.seed;SALA.cfg=e.cfg||{};SALA.vv=e.jogo==="velha"?{jog:e.jog,mov:[],rodada:e.rodada}:null;status("jogando");abrir(e.jogo,"sala")}
+ else if(e.tipo==="vv"){if(SALA.vv&&e.rodada===SALA.rodada&&SALA.vv.jog[SALA.vv.mov.length%2]===e.uid){SALA.vv.mov.push({uid:e.uid,i:e.i,j:e.j,p:e.p,ok:e.ok});if(window.__vv&&ATUAL&&ATUAL.id==="velha")window.__vv()}}
  else if(e.tipo==="pts"){const p=SALA.pl[e.uid]=SALA.pl[e.uid]||{n:e.n,t:e.t,tot:0,r:{}};if(p.r[e.rodada]==null){p.r[e.rodada]=e.pts;p.tot=(p.tot||0)+e.pts}atualizaSala()}}
 function saiSala(semHome){if(!SALA)return;try{SALA.ch.unsubscribe()}catch(e){}SALA=null;anunciaLobby();history.replaceState(null,"",location.pathname);if(!semHome)home()}
 function placarSala(rod){const l=Object.entries(SALA.pl).map(([k,v])=>({k,...v,v:rod!=null?v.r[rod]:v.tot})).filter(x=>rod==null||x.v!=null||SALA.membros[x.k]).sort((a,b)=>(b.v??-1)-(a.v??-1));
  return`<table class="rk">${l.map((x,i)=>`<tr><td>${x.v!=null?i+1+".":"⏳"} ${x.t!=null?logo(x.t):""} ${esc(x.n)}${x.k===UID?" (você)":""}</td><td>${x.v!=null?x.v:"jogando"}</td></tr>`).join("")}</table>`}
 function barraSala(){return`<div class="sala-bar"><span class="ao-vivo"></span>SALA <span class="cod">${esc(SALA.cod)}</span><span class="mini">rodada ${SALA.rodada}</span><button class="btn sec" id="vsala">Voltar à sala</button></div>`}
 function atualizaSala(){if(!SALA)return;const v=$("#sala-viva");if(v)return telaSala();const r=$("#rk-sala");if(r)r.innerHTML=placarSala(SALA.rodada)}
-function telaSala(){if(!SALA)return home();ATUAL=null;$("#titulo").textContent="SALA "+SALA.cod;status("sala");
+function telaSala(){if(!SALA)return home();ATUAL=null;paraTempo();$("#titulo").textContent="SALA "+SALA.cod;status("sala");
  const L=linkSala(SALA.cod);const txt=`Bora jogar na sala ${SALA.cod} dos Jogos do Loydão: ${L}`;
  const mem=Object.entries(SALA.membros).sort((a,b)=>a[1].desde-b[1].desde);
  app.innerHTML=`<div id="sala-viva"></div><section class="chao"><h2>SALA ${esc(SALA.cod)}</h2><p>Todo mundo aqui joga o mesmo sorteio. O placar soma as rodadas.</p>
@@ -574,7 +691,7 @@ function telaSala(){if(!SALA)return home();ATUAL=null;$("#titulo").textContent="
   <p class="mini" style="color:#fff;margin-top:6px">${esc(L)}</p></section>
   <h3 class="titulo-j" style="text-align:left">NA SALA (${mem.length})</h3>
   <div class="membros">${mem.map(([k,v],i)=>`<span class="membro ${i===0?"host":""}">${v.t!=null?logo(v.t):""}${esc(v.n)}${i===0?" 👑":""}<span class="st">${v.st==="jogando"?"jogando":v.st==="fim"?"terminou":"na sala"}</span></span>`).join("")}</div>
-  ${SALA.souHost?`<h3 class="titulo-j" style="text-align:left">ESCOLHE O JOGO ${SALA.rodada?"DA PRÓXIMA RODADA":""}</h3><div class="lista">${JOGOS.map(j=>`<button class="jcard" data-sj="${j.id}"><b>${j.n}</b><span>${j.d}</span></button>`).join("")}</div>`
+  ${SALA.souHost?`<h3 class="titulo-j" style="text-align:left">ESCOLHE O JOGO ${SALA.rodada?"DA PRÓXIMA RODADA":""}</h3>${chipsCfg(CFGU)}<div class="msg" id="msgs"></div><div class="lista">${JOGOS.map(j=>`<button class="jcard" data-sj="${j.id}"><b>${j.n}</b><span>${j.d}</span></button>`).join("")}</div>`
    :`<div class="fim" style="margin-top:8px">${SALA.ok?`Esperando ${esc(SALA.hostNome||"o dono da sala")} 👑 escolher o jogo…`:"Conectando…"}</div>`}
   ${SALA.rodada?`<h3 class="titulo-j" style="text-align:left;margin-top:14px">PLACAR GERAL</h3>${placarSala(null)}${SALA.jogo&&(SALA.pl[UID]||{r:{}}).r[SALA.rodada]==null?`<div class="linha-b"><button class="btn sec" id="rej">Jogar a rodada ${SALA.rodada} (${esc(JOGOS.find(j=>j.id===SALA.jogo).n)})</button></div>`:""}`:""}
   <div class="linha-b"><button class="btn sec" id="sair">Sair da sala</button></div>`;
@@ -582,7 +699,12 @@ function telaSala(){if(!SALA)return home();ATUAL=null;$("#titulo").textContent="
  if($("#shr"))$("#shr").onclick=()=>navigator.share({title:"Jogos do Loydão",text:txt,url:L}).catch(()=>{});
  $("#sair").onclick=()=>saiSala();
  if($("#rej"))$("#rej").onclick=()=>{status("jogando");abrir(SALA.jogo,"sala")};
- app.querySelectorAll("[data-sj]").forEach(b=>b.onclick=()=>{const r=SALA.rodada+1;envia({tipo:"start",jogo:b.dataset.sj,rodada:r,seed:SALA.cod+"|"+r+"|"+Math.random().toString(36).slice(2,8)})})}
+ app.querySelectorAll("[data-dif]").forEach(b=>b.onclick=()=>{CFGU.dif=b.dataset.dif;salvaCfg();telaSala()});
+ app.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{CFGU.timer=+b.dataset.tm;salvaCfg();telaSala()});
+ app.querySelectorAll("[data-sj]").forEach(b=>b.onclick=()=>{const r=SALA.rodada+1,jg=b.dataset.sj;let jog=null;
+  if(jg==="velha"){const out=Object.keys(SALA.membros).filter(k=>k!==UID);if(!out.length){const m=$("#msgs");m.className="msg no";m.textContent="O Jogo da Velha precisa de 2 na sala.";m.scrollIntoView({block:"center"});return}
+   const ult=SALA.ultVelha;const cand=out.filter(k=>k!==ult);const ad=(cand.length?cand:out)[Math.floor(Math.random()*(cand.length?cand:out).length)];SALA.ultVelha=ad;jog=Math.random()<.5?[UID,ad]:[ad,UID]}
+  envia({tipo:"start",jogo:jg,rodada:r,jog,cfg:{dif:CFGU.dif,timer:CFGU.timer},seed:SALA.cod+"|"+r+"|"+Math.random().toString(36).slice(2,8)})})}
 
 {const q=new URLSearchParams(location.search).get("sala");if(q)entraSala(q);else home()}
 </script>
