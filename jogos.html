@@ -205,11 +205,12 @@ main{max-width:720px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-rig
 .band.q0{background:var(--amarelo);color:#000}.band.q1{background:#60a5fa;color:#000}
 .grid3 .g:disabled{cursor:default}
 .ajuda{display:flex;justify-content:center;margin:6px 0}
+.pir2 button.b{font:inherit;color:inherit}.pir2 .b{position:relative}.pir2 .b .pos{position:absolute;left:5px;top:3px;font-family:var(--display);font-size:13px;color:var(--amarelo)}.pir2 .b.posto:not(div){cursor:pointer}.pir2 .b.selp{box-shadow:0 0 0 3px #fff;transform:scale(1.04)}
 [hidden]{display:none!important}
 </style></head><body>
 <header class="topo"><a href="./#confrontos" aria-label="Voltar ao app">← App</a><h1 id="titulo">JOGOS DO LOYDÃO</h1><div class="eu" id="eu"></div></header>
 <main id="app"></main>
-<script src="natal.js?v=20261222"></script>
+<script src="natal.js?v=20261222b"></script>
 <script src="jogos-dados.js?v=20261222c"></script>
 <script>
 "use strict";
@@ -515,13 +516,21 @@ function jogoPiramide(area){const ops=QTOP.filter(x=>x.t!=null&&x.k!=="pick");co
  const fv=v=>Q.k==="jogos"?v+" jogos":v.toLocaleString("pt-BR");
  const filas=[[0],[1,2],[3,4,5],[6,7,8,9]];
  const nota=(slot)=>{const i=lugar[slot];if(i==null)return"";const d=Math.abs(i-slot);return d===0?"c3":d===1?"c1":"c0"};
- const tela=()=>{const atual=acabou?null:top[fila[k]];
+ let sel=null;
+ const tela=()=>{const cheio=k>=10;const atual=acabou||cheio?null:top[fila[k]];
   area.innerHTML=`<div class="titulo-j">${logo(Q.t)} <em>${esc(Q.txt.toUpperCase())}</em></div><p class="mini" style="text-align:center">${esc(Q.sub)} · cravou = 3 pts, errou por 1 = 1 pt</p>
-  ${atual?`<div class="prox"><span class="k">PRÓXIMO</span><span class="n">${foto(atual[0])}${esc(nome(atual[0]))}</span></div><p class="mini" style="text-align:center">${CFG.dif==="facil"?"Ele fica "+andar(fila[k])+". ":""}Toque na casa onde ele fica (${k+1} de 10)</p>${ajuda||ajTxt?`<div class="ajuda">${ajuda?`<button class="btn sec" id="aj">Ajuda (1x)</button>`:`<span class="mini">${ajTxt}</span>`}</div>`:""}`:""}
+  ${atual?`<div class="prox"><span class="k">PRÓXIMO</span><span class="n">${foto(atual[0])}${esc(nome(atual[0]))}</span></div><p class="mini" style="text-align:center">${CFG.dif==="facil"?"Ele fica "+andar(fila[k])+". ":""}Toque na casa onde ele fica (${k+1} de 10). Para mudar alguém de lugar, toque nele e depois na outra casa.</p>`:""}
+  ${!acabou&&cheio?`<p class="mini" style="text-align:center">Todos no lugar. Quer trocar alguém? Toque em um e depois no outro. Quando estiver certo, envie.</p><div class="linha-b" style="margin-top:4px"><button class="btn" id="envp">Enviar a pirâmide</button></div>`:""}
+  ${!acabou&&(ajuda||ajTxt)?`<div class="ajuda">${ajuda?`<button class="btn sec" id="aj">Ajuda (1x)</button>`:`<span class="mini">${ajTxt}</span>`}</div>`:""}
   <div class="pir2">${filas.map(f=>`<div class="fila">${f.map(s=>{const i=lugar[s];if(i==null)return`<button class="b" data-s="${s}"><span class="num">${s+1}</span></button>`;const [p]=top[i];
-   return`<div class="b posto ${acabou?nota(s):""}">${foto(p)}<span class="nmb">${esc(apelido(p))}</span>${acabou?`<span class="vv">era ${i+1}º · ${fv(top[i][1])}</span>`:""}</div>`}).join("")}</div>`).join("")}</div><div class="msg"></div>`;
-  if($("#aj"))$("#aj").onclick=()=>{ajuda=0;const c=lugar.filter((i,s2)=>i===s2).length;ajTxt=`Até aqui: ${c} de ${k} no lugar certo.`;tela()};
-  area.querySelectorAll(".b[data-s]").forEach(b=>b.onclick=()=>{lugar[+b.dataset.s]=fila[k];k++;if(k>=10){acabou=true;tela();termina()}else tela()})};
+   return`<${acabou?"div":"button"} class="b posto ${acabou?nota(s):""} ${sel===s?"selp":""}" data-s="${s}"><span class="pos">${s+1}</span>${foto(p)}<span class="nmb">${esc(apelido(p))}</span>${acabou?`<span class="vv">era ${i+1}º · ${fv(top[i][1])}</span>`:""}</${acabou?"div":"button"}>`}).join("")}</div>`).join("")}</div><div class="msg"></div>`;
+  if(acabou)return;
+  if($("#aj"))$("#aj").onclick=()=>{ajuda=0;const c=lugar.filter((i,s2)=>i===s2).length;ajTxt=`Agora: ${c} de ${lugar.filter(x=>x!=null).length} no lugar certo.`;tela()};
+  if($("#envp"))$("#envp").onclick=()=>{acabou=true;tela();termina()};
+  area.querySelectorAll(".b[data-s]").forEach(b=>b.onclick=()=>{const s=+b.dataset.s;
+   if(sel!=null){if(sel!==s){const t=lugar[s];lugar[s]=lugar[sel];lugar[sel]=t}sel=null;return tela()}
+   if(lugar[s]!=null){sel=s;return tela()}
+   if(k<10){lugar[s]=fila[k];k++}tela()})};
  const termina=()=>{let pts=0,cr=0;for(let s=0;s<10;s++){if(lugar[s]==null)continue;const d=Math.abs(lugar[s]-s);if(d===0){pts+=3;cr++}else if(d===1)pts+=1}
   const ord=top.map(([p,v],i)=>`${i+1}. ${esc(nome(p))} (${fv(v)})`).join(" · ");
   fim(area,"piramide",pts,`Cravou ${cr} de 10.<p class="mini" style="margin-top:8px">${ord}</p>`)};

@@ -16,7 +16,7 @@
   '@keyframes nt-pisca{50%{opacity:.55}}'+
   'html.natal .hd-marca,html.natal .topo h1#titulo{position:relative}'+
   'html.natal .hd-marca::before,html.natal .topo h1#titulo::before{content:"";position:absolute;left:-9px;top:-9px;width:22px;height:19px;background:'+HAT+' center/contain no-repeat;transform:rotate(-18deg);pointer-events:none;z-index:2}'+
-  'html.natal .topo h1#titulo{padding-left:6px}'+
+  'html.natal .topo h1#titulo{padding-left:6px}html.natal .topo+main#app{padding-top:24px}'+
   /* gorro na aba ativa e neve em cima dos blocos */
   'html.natal .tabbar [aria-current="page"]{position:relative}'+
   'html.natal .tabbar [aria-current="page"]::before{content:"";position:absolute;top:1px;left:50%;margin-left:-1px;width:18px;height:16px;background:'+HAT+' center/contain no-repeat;transform:rotate(14deg);pointer-events:none}'+
