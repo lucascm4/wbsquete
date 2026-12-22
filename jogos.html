@@ -26,7 +26,7 @@ main{max-width:720px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-rig
 .jcard .tag{margin-top:auto;font-size:12px;color:var(--texto);font-weight:700}
 .jcard .tag.ok{color:var(--verde)}
 .modos{display:flex;gap:8px;margin:0 0 12px}
-.modos button{flex:1;border:2px solid #000;background:#2a1c1a;border-radius:10px;padding:8px;font-weight:700;cursor:pointer}
+.modos button{flex:1;font-size:14px;line-height:1.15;border:2px solid #000;background:#2a1c1a;border-radius:10px;padding:8px;font-weight:700;cursor:pointer}
 .modos button.on{background:var(--amarelo);color:#000}
 .cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 0 10px}
 .cab h3{font-family:var(--display);font-weight:400;font-size:26px;margin:0;line-height:1.05}
@@ -93,10 +93,6 @@ main{max-width:720px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-rig
 .escolhas button.x{opacity:.35;text-decoration:line-through}
 .escolhas img{width:22px;height:22px;object-fit:contain}
 .dica{background:#000;border-left:4px solid var(--amarelo);padding:8px 10px;border-radius:8px;margin-bottom:6px}
-.bingo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
-.bingo .cel{min-height:72px;font-size:12px;flex-direction:column;gap:3px}
-.bingo .cel.feita{background:#14532d;cursor:default}
-.bingo .cel.feita small{font-size:11px;color:#bbf7d0}
 .atual{display:flex;align-items:center;gap:12px;background:#000;border:3px solid var(--amarelo);border-radius:14px;padding:10px}
 .atual img,.atual .av{width:84px;height:62px}
 .atual .nm{font-weight:700;font-size:19px}
@@ -107,20 +103,6 @@ main{max-width:720px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-rig
 .rk{width:100%;border-collapse:collapse}.rk td{padding:6px;border-bottom:1px solid #2c1f1f}.rk td:last-child{text-align:right;font-family:var(--display);color:var(--amarelo);font-size:18px}
 .logo,.pcard img.logo,.nome img.logo{width:20px;height:20px;object-fit:contain;vertical-align:middle;background:none;border-radius:0}
 .mini{font-size:13px;color:var(--apagado)}
-.ico{height:42px;display:flex;align-items:center;justify-content:center}
-.ico img{max-width:44px;max-height:42px;object-fit:contain}
-.ico .esc{width:38px;height:38px;border-radius:50%;background:#2a1c1a;border:2px solid #000;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:15px;color:var(--amarelo)}
-.ico .big{font-family:var(--display);font-size:24px;line-height:.9;color:var(--amarelo);text-align:center}
-.ico .big small{display:block;font-family:var(--ui);font-weight:700;font-size:10px;letter-spacing:.8px;color:var(--texto)}
-.ico .emo{font-size:32px;line-height:1}
-.lb{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;line-height:1.1}
-.chip{display:inline-block;background:var(--amarelo);color:#000;font-weight:700;font-size:10.5px;border-radius:6px;padding:1px 6px;margin-top:2px}
-.bingo{gap:7px}
-.bingo .cel{min-height:104px;padding:6px 3px;gap:3px;border:2px solid #000;box-shadow:3px 3px 0 #000;transition:transform .12s}
-.bingo .cel:not(.feita):active{transform:scale(.96)}
-.bingo .cel.feita{background:#14532d;border-color:var(--verde)}
-.bingo .cel.feita img,.bingo .cel.feita .av{width:58px;height:44px;border-radius:8px}
-.bingo .cel.erro{animation:treme .35s}
 @keyframes treme{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .vez{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 6px}
 .vez .card{background:#000;border:3px solid var(--amarelo);border-radius:16px;padding:8px 14px 0;text-align:center;box-shadow:0 0 18px rgba(255,212,0,.25)}
@@ -146,17 +128,6 @@ main{max-width:720px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-rig
 .roda .pj.imp .fo{border-color:var(--perigo);filter:grayscale(.2)}.roda .pj.imp span{background:var(--perigo);color:#fff}
 .roda .pj.ok .fo{border-color:var(--verde)}.roda .pj.ok span{background:var(--verde)}
 .roda .pj.erro .fo{border-color:#fff;opacity:.7}
-.grid3{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-width:520px;margin:0 auto}
-.grid3 .h,.grid3 .g{aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;min-width:0}
-.grid3 .h{background:var(--card);border:2px solid #000;gap:2px}
-.grid3 .h .lb{font-size:10.5px}
-.grid3 .canto{background:var(--chao);border:2px solid #000;font-family:var(--display);color:var(--amarelo);font-size:20px;line-height:1;text-shadow:2px 2px 0 #000}
-.grid3 .g{background:#000;border:2px solid #3a2a26;cursor:pointer;font-weight:700;font-size:11px;gap:2px}
-.grid3 .g.on{border-color:var(--amarelo);box-shadow:0 0 0 2px var(--amarelo)}
-.grid3 .g.feita{background:#14532d;border-color:var(--verde);cursor:default}
-.grid3 .g.feita img,.grid3 .g.feita .av{width:64%;height:auto;aspect-ratio:4/3;border-radius:6px}
-.grid3 .g.vazia{opacity:.85}
-.grid3 .g small{font-size:10px;color:#bbf7d0;font-weight:600}
 .prox{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 2px}
 .prox .k{font-size:12px;letter-spacing:2px;color:var(--apagado);font-weight:700}
 .prox .n{background:#000;border:2px solid var(--amarelo);border-radius:12px;padding:6px 12px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;color:var(--amarelo)}
@@ -186,6 +157,30 @@ main{max-width:720px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-rig
 .entrar input{flex:1;min-width:120px;padding:10px;border-radius:10px;border:3px solid #000;background:#fff8ec;color:#000;font-weight:700;text-transform:uppercase;letter-spacing:2px}
 .ao-vivo{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--verde);margin-right:4px;animation:pisca 1.2s infinite}
 @keyframes pisca{50%{opacity:.3}}
+
+.bingo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.bingo .cel,.grid3 .h,.grid3 .g{aspect-ratio:1;min-height:0;padding:0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:stretch;gap:0;min-width:0;text-align:center}
+.bingo .cel{background:var(--card);border:2px solid #000;box-shadow:2px 2px 0 #000;cursor:pointer}
+.bingo .cel.feita{border-color:var(--verde);cursor:default}
+.ico{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 3px 2px}
+.ico img{width:auto;height:auto;max-width:72%;max-height:100%;object-fit:contain;background:none;border-radius:0}
+.ico.fot{padding:0;overflow:hidden;align-items:flex-end}
+.ico.fot img,.ico.fot .av{width:100%;max-width:none;height:100%;max-height:none;object-fit:cover;object-position:50% 20%;border-radius:0}
+.ico .esc{width:62%;aspect-ratio:1;height:auto;border-radius:50%;background:#2a1c1a;border:2px solid #000;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:clamp(12px,4vw,18px);color:var(--amarelo)}
+.ico .big{font-family:var(--display);font-size:clamp(17px,5.6vw,28px);line-height:.95;color:var(--amarelo);text-align:center}
+.ico .big small{display:block;font-family:var(--ui);font-weight:700;font-size:clamp(8px,2.3vw,11px);letter-spacing:.5px;color:var(--texto);margin-top:2px}
+.ico .emo{font-size:clamp(26px,8vw,40px);line-height:1}
+.band{flex:none;background:var(--amarelo);color:#000;font-weight:700;font-size:clamp(9px,2.6vw,12px);line-height:1.1;text-transform:uppercase;padding:4px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.band.ok{background:var(--verde)}.band.dim{background:#3a2a26;color:var(--texto)}
+.grid3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:520px;margin:0 auto}
+.grid3 .h{background:var(--card);border:2px solid #000}
+.grid3 .canto{background:var(--chao);border:2px solid #000;font-family:var(--display);color:var(--amarelo);font-size:clamp(15px,5vw,22px);line-height:1;text-shadow:2px 2px 0 #000;justify-content:center;align-items:center}
+.grid3 .g{background:#000;border:2px solid #3a2a26;cursor:pointer}
+.grid3 .g.on{border-color:var(--amarelo);box-shadow:inset 0 0 0 2px var(--amarelo)}
+.grid3 .g.feita{border-color:var(--verde);cursor:default}
+.grid3 .g.vazia{opacity:.8;cursor:default}
+.bingo .cel.erro{animation:treme .35s;border-color:var(--perigo)}
+.bingo .cel:not(.feita):active{transform:scale(.96)}
 [hidden]{display:none!important}
 </style></head><body>
 <header class="topo"><a href="./#confrontos" aria-label="Voltar ao app">← App</a><h1 id="titulo">JOGOS DO LOYDÃO</h1><div class="eu" id="eu"></div></header>
@@ -261,29 +256,30 @@ const escudo=t=>t<12?`<img alt="" src="img/l/${TSLUG[t]}.webp" onerror="this.out
 const BIG=(a,b)=>`<div class="big">${a}<small>${b}</small></div>`;
 const STK={PTS:"PTS",REB:"REB",AST:"AST",STL:"ROUBOS",BLK:"TOCOS","3PM":"BOLAS DE 3"};
 const NBK=["PTS","REB","AST","ROUBOS","TOCOS","BOLAS DE 3"];
-function visual(c){const id=c.id;let m;
- if(m=id.match(/^TS(\d+)_(\d)$/))return{ic:escudo(+m[1]),lb:tn(+m[1]),ch:SL[+m[2]]};
- if(m=id.match(/^T(\d+)$/))return{ic:escudo(+m[1]),lb:"Jogou pelo "+tn(+m[1])};
- if(m=id.match(/^DT(\d+)$/))return{ic:escudo(+m[1]),lb:"Draftado pelo "+tn(+m[1])};
- if(m=id.match(/^D1_(\d)$/))return{ic:BIG("1º","ROUND"),lb:"do draft",ch:SL[+m[1]]};
- if(m=id.match(/^D10_(\d)$/))return{ic:BIG("TOP 10","PICK"),lb:"do draft",ch:SL[+m[1]]};
- if(m=id.match(/^DL_(\d)$/))return{ic:BIG("8º+","ROUND"),lb:"pick tardio",ch:SL[+m[1]]};
- if(m=id.match(/^L(PTS|REB|AST|STL|BLK|3PM)([\d.]+)_(\d)$/))return{ic:BIG(m[2]+"+",STK[m[1]]),lb:"de média na liga",ch:SL[+m[3]]};
- if(m=id.match(/^L(PTS|REB|AST|STL|BLK|3PM)([\d.]+)$/))return{ic:BIG(m[2]+"+",STK[m[1]]),lb:"de média na liga",ch:"alguma temporada"};
- if(id==="CAMP")return{ic:`<div class="emo">🏆</div>`,lb:"Campeão da liga"};
- if(id==="M3")return{ic:BIG("3+","TIMES"),lb:"da liga"};
- if(id==="M1")return{ic:BIG("1","TIME SÓ"),lb:"na liga (3+ anos)"};
- if(id==="S5")return{ic:BIG("5","TEMPORADAS"),lb:"na liga"};
- if(m=id.match(/^NBA([A-Z]+)$/))return{ic:NBALOGO(m[1]),lb:"Joga hoje no "+m[1]};
- if(m=id.match(/^C([A-Z]+)$/))return{ic:NBALOGO(m[1]),lb:m[1],ch:"NBA, carreira"};
- if(id==="CT4")return{ic:BIG("4+","TIMES"),lb:"na NBA"};
- if(id==="CT1")return{ic:BIG("1","TIME SÓ"),lb:"na NBA (3+ anos)"};
- if(id==="CV10")return{ic:BIG("10+","TEMPORADAS"),lb:"na NBA"};
- if(id==="CJ2")return{ic:BIG("1º/2º","ANO"),lb:"na NBA"};
- if(m=id.match(/^CN(\d)_([\d.]+)_(\d+)$/))return{ic:BIG(m[2]+"+",NBK[+m[1]]),lb:"de média na NBA",ch:SY(+m[3])};
- if(m=id.match(/^CN(\d)_([\d.]+)$/))return{ic:BIG(m[2]+"+",NBK[+m[1]]),lb:"de média na NBA",ch:"alguma temporada"};
- return{ic:"",lb:c.txt}}
-const celCat=c=>{const v=visual(c);return`<div class="ico">${v.ic}</div><div class="lb">${esc(v.lb)}</div>${v.ch?`<span class="chip">${esc(v.ch)}</span>`:""}`};
+function visual(c){const id=c.id;let m;const V=(ic,b)=>({ic,b});
+ if(m=id.match(/^TS(\d+)_(\d)$/))return V(escudo(+m[1]),tn(+m[1])+" "+SL[+m[2]]);
+ if(m=id.match(/^T(\d+)$/))return V(escudo(+m[1]),tn(+m[1]));
+ if(m=id.match(/^DT(\d+)$/))return V(escudo(+m[1]),"Draft "+tn(+m[1]));
+ if(m=id.match(/^D1_(\d)$/))return V(BIG("R1","ROUND 1"),"Draft "+SL[+m[1]]);
+ if(m=id.match(/^D10_(\d)$/))return V(BIG("TOP 10","PICK"),"Draft "+SL[+m[1]]);
+ if(m=id.match(/^DL_(\d)$/))return V(BIG("R8+","ROUND 8+"),"Draft "+SL[+m[1]]);
+ if(m=id.match(/^L(PTS|REB|AST|STL|BLK|3PM)([\d.]+)_(\d)$/))return V(BIG(m[2]+"+",STK[m[1]]),"Liga "+SL[+m[3]]);
+ if(m=id.match(/^L(PTS|REB|AST|STL|BLK|3PM)([\d.]+)$/))return V(BIG(m[2]+"+",STK[m[1]]),"Liga");
+ if(id==="CAMP")return V(`<div class="emo">🏆</div>`,"Campeão");
+ if(id==="M3")return V(BIG("3+","TIMES"),"Liga");
+ if(id==="M1")return V(BIG("1","TIME SÓ"),"Liga");
+ if(id==="S5")return V(BIG("5","TEMPORADAS"),"Liga");
+ if(m=id.match(/^NBA([A-Z]+)$/))return V(NBALOGO(m[1]),"Hoje: "+m[1]);
+ if(m=id.match(/^C([A-Z]+)$/))return V(NBALOGO(m[1]),m[1]);
+ if(id==="CT4")return V(BIG("4+","TIMES"),"NBA");
+ if(id==="CT1")return V(BIG("1","TIME SÓ"),"NBA");
+ if(id==="CV10")return V(BIG("10+","TEMPORADAS"),"NBA");
+ if(id==="CJ2")return V(BIG("1-2","ANOS"),"NBA");
+ if(m=id.match(/^CN(\d)_([\d.]+)_(\d+)$/))return V(BIG(m[2]+"+",NBK[+m[1]]),"NBA "+SY(+m[3]));
+ if(m=id.match(/^CN(\d)_([\d.]+)$/))return V(BIG(m[2]+"+",NBK[+m[1]]),"NBA");
+ return V("",c.txt)}
+const celCat=c=>{const v=visual(c);return`<div class="ico">${v.ic}</div><div class="band">${esc(v.b)}</div>`};
+const celJog=(p,cls)=>`<div class="ico fot">${foto(p)}</div><div class="band ${cls||"ok"}">${esc(apelido(p))}</div>`;
 const apelido=p=>{const n=nome(p).replace(/ (Jr\.|Sr\.|II|III|IV)$/,"").split(" ");return n.length>1?n.slice(1).join(" "):n[0]};
 
 // ---------- aleatório com semente ----------
@@ -489,7 +485,7 @@ function jogoBingo(area){const B=montaBingo();const cel=B.cs.map(c=>({c,p:null})
   area.innerHTML=`${fim2?"":`<div class="vez"><div class="lado"><span class="cont">${i+1} de ${B.fila.length}</span><span class="cont">${"❌".repeat(erros)}${"▫️".repeat(maxErr-erros)}</span></div><div class="card">${foto(p)}<span class="tag">${esc(nome(p))}</span></div><div class="lado"><button class="btn sec" id="pul">Pular</button></div></div>`}
   <div class="titulo-j">FANTASY <em>BINGO</em> <span class="placar">${cel.filter(x=>x.p!=null).length}/16</span></div>
   <div class="msg ${cl||""}">${m||"Toque na casa que ele cumpre, ou pule."}</div>
-  <div class="bingo">${cel.map((x,k)=>`<button class="cel ${x.p!=null?"feita":""} ${errK===k?"erro":""}" data-k="${k}">${x.p!=null?`${foto(x.p)}<div class="lb">${esc(apelido(x.p))}</div><span class="chip">${esc(visual(x.c).lb)}</span>`:celCat(x.c)}</button>`).join("")}</div>`;
+  <div class="bingo">${cel.map((x,k)=>`<button class="cel ${x.p!=null?"feita":""} ${errK===k?"erro":""}" data-k="${k}" title="${esc(x.c.txt)}">${x.p!=null?celJog(x.p):celCat(x.c)}</button>`).join("")}</div>`;
   if(fim2){const n=cel.filter(x=>x.p!=null).length;return fim(area,"bingo",n+(n===16?Math.max(0,B.fila.length-i)+5:0),n===16?"BINGO! Cartela cheia.":`Fechou ${n} de 16 casas.`)}
   $("#pul").onclick=()=>{i++;tela("Pulou.")};
   area.querySelectorAll(".cel:not(.feita)").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,x=cel[k];if(x.c.set.has(p)){x.p=p;i++;tela(`${nome(p)} em "${x.c.txt}".`,"ok")}else{erros++;i++;tela(`${nome(p)} não cumpre "${x.c.txt}".`,"no",k)}})};
@@ -509,9 +505,9 @@ function jogoGrade(area){const G=montaGrade();const cel=[[null,null,null],[null,
   area.innerHTML=`<div class="titulo-j">A <em>GRADE</em> <span class="placar">${fe}/9</span></div>
   <p class="mini" style="text-align:center">Toque numa casa e ache um jogador que cumpre a linha e a coluna. ${tent} chutes restantes.</p>
   <div id="bx" ${sel&&!acabou?"":"hidden"}></div><div class="msg ${cl||""}">${m||""}</div>
-  <div class="grid3"><div class="h canto">A<br>GRADE</div>${G.C.map(c=>`<div class="h">${celCat(c)}</div>`).join("")}
-  ${G.L.map((l,i)=>`<div class="h">${celCat(l)}</div>${G.C.map((c,j)=>{const p=cel[i][j];if(p!=null)return`<div class="g feita">${foto(p)}<span>${esc(apelido(p))}</span></div>`;
-   return`<button class="g ${acabou?"vazia":""} ${sel&&sel[0]===i&&sel[1]===j?"on":""}" data-i="${i}" data-j="${j}">${acabou?`<small>${G.resp[i][j].length} opções, ex.: ${esc(apelido(G.resp[i][j][0]))}</small>`:""}</button>`}).join("")}`).join("")}</div>
+  <div class="grid3"><div class="h canto">A<br>GRADE</div>${G.C.map(c=>`<div class="h" title="${esc(c.txt)}">${celCat(c)}</div>`).join("")}
+  ${G.L.map((l,i)=>`<div class="h" title="${esc(l.txt)}">${celCat(l)}</div>${G.C.map((c,j)=>{const p=cel[i][j];if(p!=null)return`<div class="g feita">${celJog(p)}</div>`;
+   return`<button class="g ${acabou?"vazia":""} ${sel&&sel[0]===i&&sel[1]===j?"on":""}" data-i="${i}" data-j="${j}">${acabou?`<div class="ico fot">${foto(G.resp[i][j][0])}</div><div class="band dim">${G.resp[i][j].length} opções</div>`:""}</button>`}).join("")}`).join("")}</div>
   ${acabou?"":`<div class="linha-b"><button class="btn sec" id="des">Desistir</button></div>`}`;
   if(acabou)return;
   area.querySelectorAll(".g[data-i]").forEach(b=>b.onclick=()=>{sel=[+b.dataset.i,+b.dataset.j];tela(`Linha: ${G.L[sel[0]].txt} · Coluna: ${G.C[sel[1]].txt}`)});
