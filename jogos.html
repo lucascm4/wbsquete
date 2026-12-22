@@ -333,7 +333,7 @@ const JOGOS=[
  {id:"squadslice",n:"SquadSlice",d:"O elenco em faixas de rank. Que time é esse?",f:jogoSquad},
  {id:"bingo",n:"Fantasy Bingo",d:"Os jogadores vão chegando. Encaixe cada um na cartela.",f:jogoBingo},
  {id:"grade",n:"A Grade",d:"3x3: ache um jogador que cumpre a linha e a coluna.",f:jogoGrade},
- {id:"trajetoria",n:"Trajetória",d:"Os times da NBA por onde ele passou. Quem é?",f:jogoTrajetoria},
+ {id:"trajetoria",n:"Trajetória",d:"Os times da nossa liga por onde ele passou. Quem é?",f:jogoTrajetoria},
  {id:"minas",n:"Campo Minado",d:"Toque em quem cumpre a categoria e fuja das minas.",f:jogoMinas},
  {id:"velha",n:"Jogo da Velha",d:"1 contra 1 na Grade: três em linha ganha. Só em sala.",f:jogoVelha,sala:true}];
 let MODO="dia",ATUAL=null;
@@ -575,20 +575,26 @@ function jogoGrade(area){const G=montaGrade();const cel=[[null,null,null],[null,
  tela()}
 
 // ---------- 10. Trajetória ----------
-const PARADAS={};for(const [p,rows] of Object.entries(J.C||{})){const st=[];for(const r of rows){const u=st[st.length-1];if(u&&u.a===r[1])u.y1=r[0];else st.push({a:r[1],y0:r[0],y1:r[0]})}PARADAS[p]=st}
-const anosP=s=>String(s.y0-1).padStart(2,"0")+"–"+String(s.y1).padStart(2,"0");
+const PARADAS={};{const m={};J.S.forEach(r=>{if(r[3]>0)((m[r[0]]=m[r[0]]||{})[r[1]]=m[r[0]][r[1]]||[]).push([r[2],r[3]])});
+ for(const [p,ss] of Object.entries(m)){const st=[];const seas=Object.keys(ss).map(Number).sort((a,b)=>a-b);
+  seas.forEach((s,ix)=>{const prox=ss[seas[ix+1]]||[];const ult=st.length?st[st.length-1].a:null;
+   // ordem dentro da temporada: primeiro o time de onde ele vinha, por último o time onde ele segue; o resto por jogos
+   const peso=([t,g])=>(t===ult?-1e6:0)+(prox.some(x=>x[0]===t)&&ss[s].length>1&&t!==ult?1e6:0)-g;
+   ss[s].slice().sort((a,b)=>peso(a)-peso(b)).forEach(([t])=>{const u=st[st.length-1];if(u&&u.a===t)u.y1=s;else st.push({a:t,y0:s,y1:s})})});
+  PARADAS[p]=st}}
+const anosP=s=>s.y0===s.y1?SL[s.y0]:SL[s.y0].slice(0,2)+"–"+SL[s.y1].slice(3);
 function jogoTrajetoria(area){const min=CFG.dif==="facil"?2:3;const pool=[...POOL].filter(p=>PARADAS[p]&&PARADAS[p].length>=min&&PARADAS[p].length<=9);
  const T=pick(pool),st=PARADAS[T],chave=p=>(PARADAS[p]||[]).map(s=>s.a).join(">");const max=6;let tents=[],acabou=false;
  let vis=CFG.dif==="facil"?st.length:CFG.dif==="dificil"?1:2,anos=CFG.dif==="facil",extra=false;
  const dica=()=>{if(vis<st.length)vis++;else if(!anos&&CFG.dif!=="dificil")anos=true;else extra=true};
  const tela=(m,cl)=>{area.innerHTML=`<div class="titulo-j">A <em>TRAJETÓRIA</em> <span class="placar">${tents.length}/${max}</span></div>
-  <p class="mini" style="text-align:center">Os times da NBA por onde ele passou, em ordem. Cada erro abre mais uma pista.</p>
-  <div class="traj">${st.map((s,i)=>`${i?`<span class="seta">›</span>`:""}<div class="par ${i<vis||acabou?"":"fech"}">${i<vis||acabou?`<div class="ico">${NBALOGO(s.a)}</div><div class="band">${s.a}${anos||acabou?" "+anosP(s):""}</div>`:`<div class="ico"><div class="big">?</div></div><div class="band dim">${i+1}º time</div>`}</div>`).join("")}</div>
-  ${extra||acabou?`<div class="dica">${st.length} time${st.length>1?"s":""} na carreira · estreou em ${String(st[0].y0-1).padStart(2,"0")}/${String(st[0].y0).padStart(2,"0")}${J.NBA[T]?" · hoje no "+J.NBA[T]:" · fora da NBA hoje"}</div>`:""}
+  <p class="mini" style="text-align:center">Os times da nossa liga por onde ele passou, em ordem, desde 22/23. Cada erro abre mais uma pista.</p>
+  <div class="traj">${st.map((s,i)=>`${i?`<span class="seta">›</span>`:""}<div class="par ${i<vis||acabou?"":"fech"}">${i<vis||acabou?`<div class="ico">${escudo(s.a)}</div><div class="band">${anos||acabou?anosP(s):esc(tn(s.a))}</div>`:`<div class="ico"><div class="big">?</div></div><div class="band dim">${i+1}º time</div>`}</div>`).join("")}</div>
+  ${extra||acabou?`<div class="dica">${st.length} time${st.length>1?"s":""} na liga · ${(DR[T]||[]).length?"melhor pick: #"+Math.min(...DR[T].map(d=>d.pick)):"nunca foi draftado na liga"}${J.NBA[T]?" · hoje no "+J.NBA[T]+" (NBA)":""}</div>`:""}
   ${acabou?`<div class="vez"><div class="card">${foto(T)}<span class="tag">${esc(nome(T))}</span></div></div>`:`<div id="bx"></div>`}<div class="msg ${cl||""}">${m||""}</div>
   ${tents.length?`<p class="mini" style="text-align:center">Já tentou: ${tents.map(p=>esc(nome(p))).join(", ")}</p>`:""}`;
   if(!acabou)caixaBusca($("#bx"),J.P.map((_,i)=>i).filter(p=>PARADAS[p]),p=>{if(tents.includes(p))return tela("Já foi.","no");tents.push(p);
-   if(p===T||chave(p)===chave(T)){acabou=true;tela(p===T?`É ${nome(T)}!`:`${nome(p)} fez o mesmo caminho. Valeu! Era ${nome(T)}.`,"ok");fim(area,"trajetoria",max-tents.length+1,`Acertou na ${tents.length}ª.`)}
+   if(p===T||chave(p)===chave(T)){acabou=true;tela(p===T?`É ${nome(T)}!`:`${nome(p)} fez o mesmo caminho na liga. Valeu! Era ${nome(T)}.`,"ok");fim(area,"trajetoria",max-tents.length+1,`Acertou na ${tents.length}ª.`)}
    else if(tents.length>=max)perde();else{dica();tela(`Não é ${nome(p)}.`,"no")}},"Quem é?")};
  const perde=()=>{acabou=true;tela(`Era ${nome(T)}.`,"no");fim(area,"trajetoria",0,`Era ${esc(nome(T))}.`)};
  aoTempo(()=>{if(!acabou)perde()});tela()}
