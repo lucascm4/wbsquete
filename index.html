@@ -3437,7 +3437,7 @@ body[data-r23="aovivo"] .busca-box{margin:6px 0 2px}
 <script src="radar.js?v=1794766217"></script>
 <script src="midia.js?v=1794766217"></script>
 <script>
-const VERSAO_PAINEL="20261223112800";
+const VERSAO_PAINEL="20261223123500";
 "use strict";
 /* ---------- constantes da liga ---------- */
 // id: [nome, slug, manager, sigla, cor]
@@ -3525,7 +3525,7 @@ function precifica(P,margem,T,mx,mn){
   if(margem==null||margem<1.15){const pm=Math.max(...q);margem=(margem||1.07)+0.01-0.035*Math.max(0,(pm-0.5)/0.5)}
   // regra de dono de casa: se o favorito ficaria abaixo de 1.02, o mercado está decidido e sai do ar (não existe "1.01 contra 23" e "1.01 contra 30")
   const raw=q.map(x=>1/(x*margem));const o=raw.map(v=>degrau(Math.max(1.01,v)).toFixed(2));o.susp=Math.min(...raw)<1.02;return o}
-function momento(a,b){const d=DADOS;const rem=(EST.rem[a]||[]).length+(EST.rem[b]||[]).length;const G=d.nba||{};
+function momento(a,b){const d=DADOS;const rem=(EST.remO[a]||[]).length+(EST.remO[b]||[]).length;const G=d.nba||{};
   const vivo=d.P.some(p=>(p.t===a||p.t===b)&&p.slot<12&&G[p.pro]&&G[p.pro].live);
   const pre=d.cur===d.s0&&!d.P.some(p=>p.dl&&p.dl[d.cur]);
   // pré-semana: margem menor (mercado principal); durante a semana 7%; com jogo rolando 8% (ao vivo as casas cobram mais)
@@ -3622,6 +3622,79 @@ function notasPool(ps,getAv){
     return {n:zc.reduce((x,y)=>x+y,0)+zt+zf+zF,c:{PTS:zc[0],REB:zc[1],AST:zc[2],STL:zc[3],BLK:zc[4],"3PM":zc[5],TO:zt,"FG%":zf,"FT%":zF}}};
 }
 
+/* ---------- LESÃO NAS ODDS (23/12): a casa não trata uma noite fora como a semana inteira ----------
+   INJ_C[faixa] = chance de perder o 1º, 2º e 3º jogo seguinte de quem já perdeu N seguidos (N = 1, 2, 3-4, 5-8, 9+).
+   Medido nos boxes da NBA de 2017/18 a 2023/24, só quem joga 24+ min (14.649 faltas). O app usava 100% até o fim da semana.
+   Além disso a odd ignora a escalação: conta os melhores disponíveis, no banco ou não. Depois que o jogo começa, vale a vaga real. */
+const INJ_C=[[.51,.40,.35],[.70,.56,.49],[.80,.68,.61],[.87,.79,.72],[.94,.89,.85]];
+const injFx=n=>n<=1?0:n===2?1:n<=4?2:n<=8?3:4;
+let INJ_OV=null; // status congelado (o do momento da aposta), usado no cash out
+const INJ_ST={OUT:"O",INJURY_RESERVE:"O",SUSPENSION:"O",DAY_TO_DAY:"Q",QUESTIONABLE:"Q",DOUBTFUL:"D",PROBABLE:"P"};
+const INJ_Q={O:1,D:.75,Q:.35,P:.1};
+/* previsão de volta da ESPN (site.api injuries: status, hora da notícia e returnDate). Sem data, ou com data vencida, vale o INJ_C. */
+const INJ_VOLTA=[.35,.25,.18]; // 1º, 2º e 3º jogo a partir da data prevista (a ESPN costuma ser otimista e a volta é com cautela)
+function spDeData(s){const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s||"");return m?Math.round((new Date(+m[1],+m[2]-1,+m[3])-D0)/864e5)+1:null}
+async function baixarLesoes(){const c=lerCache("wbs.les1");if(c&&Date.now()-c.t<10*60000)return c.v;
+  try{const j=await ajson("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries");const v={};
+    (j.injuries||[]).forEach(q=>(q.injuries||[]).forEach(i=>{const a=i.athlete||{};let id=a.id;if(!id){const m=/\/id\/(\d+)|athletes\/(\d+)|full\/(\d+)\.png/.exec(JSON.stringify([a.links,a.headshot,a.$ref]));id=m&&(m[1]||m[2]||m[3])}
+      if(!id)return;const dt=Date.parse(i.date)||0;if(v[id]&&v[id][0]>=dt)return;v[id]=[dt,spDeData(i.details&&i.details.returnDate),/day/i.test(i.status||"")?"Q":/out|suspen/i.test(i.status||"")?"O":"A"]}));
+    if(!Object.keys(v).length)return c?c.v:{};gravarCache("wbs.les1",{t:Date.now(),v});return v}catch(e){return c?c.v:{}}}
+function injFora(p,e){ // jogos seguidos perdidos (pelas janelas de 7 e 30 dias da ESPN)
+  const g7=p.l7?p.l7[11]:0,m7=Math.max(0,(e.maxG7[p.pro]||0)-g7);if(g7>0)return Math.min(2,m7);
+  const g30=p.l30?p.l30[11]:0;if(!g30)return 15;return Math.max(m7,(e.maxG[p.pro]||0)-g30,1)}
+function injDe(p,e){
+  if(INJ_OV){const x=INJ_OV[p.id];if(!x)return {c:"A",n:0,r:null};const [y,r]=x.split("@");return {c:y[0],n:+y.slice(1)||0,r:+r||null}}
+  let c=INJ_ST[p.inj]||"A";const nw=noticia(p,DADOS?DADOS.cur:null);if(nw)c={OUT:"O",DUV:"D",Q:"Q",PROV:"P",IN:"A"}[nw.st]||c;
+  const f=e.d.les&&e.d.les[p.id];return {c,n:c==="A"?0:injFora(p,e),r:c!=="A"&&f&&f[1]>e.d.cur?f[1]:null}}
+// chance de não jogar no k-ésimo jogo daqui pra frente (k=0 é o próximo; hoje = esse próximo é hoje; jogos = dias em que ele joga)
+function injChance(p,e,k,hoje,jogos){
+  const s=injDe(p,e),b=e.dnp(p);if(s.c==="A")return b;const at=(n,j)=>INJ_C[injFx(n)][Math.min(2,j)];
+  if(s.r&&jogos&&jogos[k]!=null){ // a ESPN deu data de volta
+    if(jogos[k]<s.r)return s.c==="O"?(k===0&&hoje?1:.95):k===0?Math.max(INJ_Q[s.c],.6):.8;
+    return Math.max(INJ_VOLTA[Math.min(2,jogos.slice(0,k).filter(x=>x>=s.r).length)],Math.min(b,.2))}
+  if(s.c==="O"){if(hoje)return k===0?1:at(s.n+1,k-1);if(!s.n)return k===0?.85:.85*at(1,k-1)+.15*Math.min(b,.2);return at(s.n,k)}
+  const q=Math.max(INJ_Q[s.c],Math.min(b,.6));if(k===0)return q;return q*at(s.n+1,k-1)+(1-q)*Math.min(b,.15)}
+// elenco que entra na conta da odd num dia: jogo já começado = vaga real; jogo por vir = melhores disponíveis (10 vagas)
+function oddsDia(e,d,t,sp){
+  const hoje=sp===d.cur,G=d.nba||{},L=[],F=[];let occ=0;
+  (e.rost[t]||[]).forEach(p=>{if(!p.avx)return;const g=hoje?G[p.pro]:null,ln=hoje&&p.dl?p.dl[sp]:null;
+    if(ln){if(ln[11]<12){occ++;F.push(p)}return}
+    if(!(p.gd||[]).includes(sp))return;
+    if(g&&(g.live||g.fim)){if(p.slot<12){occ++;F.push(p)}return}
+    const pend=(p.gd||[]).filter(x=>x>=d.cur&&!(x===d.cur&&((p.dl&&p.dl[x])||(G[p.pro]&&(G[p.pro].live||G[p.pro].fim)))));
+    const q=injChance(p,e,pend.indexOf(sp),pend[0]===d.cur,pend);if(q>=.995)return;L.push({p,q})});
+  L.sort((x,y)=>(y.p.nota||0)-(x.p.nota||0));const V=[];for(const x of L){if(occ>=9.99)break;V.push(x);occ+=x.q<.3?1:1-x.q}
+  return {F,V,occ}}
+function oddsRest(e,d,t){ // [jogos que faltam, reposição] do time para as odds
+  const rem=[],S=[],G=d.nba||{},st=e.stream&&e.stream[t];
+  for(let sp=d.cur;sp<=d.s1;sp++){const hoje=sp===d.cur,{F,V,occ}=oddsDia(e,d,t,sp);
+    F.forEach(p=>{const g=G[p.pro];if(!g||!g.live||!(g.frac<1))return;const ln=p.dl&&p.dl[sp];
+      if(!ln){const av=p.avx.map(x=>x*(1-g.frac));av.dnp=injDe(p,e).c==="O"?1:Math.min(0.9,0.2+g.frac);rem.push(av);return}
+      const mj=+(ln[12]||0),mm=p.mn&&+p.mn.av||0,pH=1-g.frac,pM=mm>0?Math.max(0,Math.min(1,(mm-mj)/mm)):pH,fr=.5*pH+.5*pM;if(fr<=.01)return;
+      const av=p.avx.map(x=>x*fr);av.dnp=injDe(p,e).c==="O"?1:0;rem.push(av)});
+    V.forEach(({p,q})=>{const av=p.avx.slice();av.dnp=q;rem.push(av)});
+    if(!hoje&&e.repo&&e.diaNBA.has(sp))for(let i=Math.round(occ);i<10;i++){const av=(st?st.av:e.repo).slice();av.dnp=1-(st?st.uso:STREAM_USO);S.push(av)}}
+  return [rem,S]}
+// status de quem não está saudável, guardado no bilhete (só os times da aposta)
+function injFoto(ts){const o={};if(!EST||!DADOS)return o;DADOS.P.forEach(p=>{if(p.fora||(ts&&!ts.includes(p.t)))return;const s=injDe(p,EST);if(s.c!=="A")o[p.id]=s.c+s.n+(s.r?"@"+s.r:"")});return o}
+function injTimes(it){const x=odsPerna(it);return x.a&&x.b?[x.a,x.b]:null}
+/* mercado em análise: status de jogador importante mudou = 30 min sem aposta nem cash out naquele confronto */
+const INJ_PAUSA=30*60000;const INJM={m:null};
+function injVigia(d){let a=null,m={};try{a=JSON.parse(localStorage.getItem("wbs.injs")||"null");m=JSON.parse(localStorage.getItem("wbs.injm")||"{}")||{}}catch(e){}
+  const n=Date.now(),s={};Object.keys(m).forEach(k=>{if(n-m[k].t>INJ_PAUSA)delete m[k]});
+  d.P.forEach(p=>{if(p.fora||!p.t)return;const c=INJ_ST[p.inj]||"A";if(c!=="A")s[p.id]=c;if(!p.avx||!(p.rkL&&p.rkL<=100))return;
+    const f=d.les&&d.les[p.id],nw=f?f[0]:(d.les&&Object.keys(d.les).length?0:p.nw||0);const nova=nw&&n-nw<INJ_PAUSA&&n>=nw;const era=a&&a.s?(a.s[p.id]||"A"):null;
+    if(era!=null&&era!==c&&(n-a.t<=INJ_PAUSA||nova))m[p.id]={t:nova?Math.max(nw,m[p.id]?m[p.id].t:0):n,n:p.n,tm:p.t,de:era,pa:c};
+    else if(era==null&&nova&&c!=="A"&&!m[p.id])m[p.id]={t:nw,n:p.n,tm:p.t,de:"?",pa:c}});
+  INJM.m=m;try{localStorage.setItem("wbs.injs",JSON.stringify({t:n,s}));localStorage.setItem("wbs.injm",JSON.stringify(m))}catch(e){}}
+function injPausa(ts){const n=Date.now();let r=null;Object.values(INJM.m||{}).forEach(x=>{const f=x.t+INJ_PAUSA;if(f>n&&(!ts||ts.includes(x.tm))&&(!r||f>r.ate))r={ate:f,n:x.n,pa:x.pa}});return r}
+function injPausaIt(it){if(!/^(j|h|t|e|c|dia|rod)\d/.test(it.k))return null;return injPausa(injTimes(it))}
+function injPausaTxt(r){return `mercado em análise: ${r.n} ${r.pa==="A"?"foi liberado":r.pa==="O"?"virou OUT":"entrou em dúvida"}. Reabre às ${new Date(r.ate).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"})}`}
+function injPausaSig(){return Object.entries(INJM.m||{}).filter(([,x])=>x.t+INJ_PAUSA>Date.now()).map(([k])=>k).join(",")}
+/* cash out sem lucro de notícia: odd do mercado com os status do momento da aposta */
+function coOddFoto(it,foto){const sig=odsSig(),k=it.k+"|"+JSON.stringify(foto);CO.of=CO.of||{};if(CO.of[k]&&CO.of[k].sig===sig)return CO.of[k].o;
+  const E0=EST,H0=CO.hs,D0=UI._simD;let o=null;try{INJ_OV=foto;EST=prepara(DADOS);CO.hs={};UI._simD={};o=coOdd0(it)}catch(e){o=null}finally{INJ_OV=null;EST=E0;CO.hs=H0;UI._simD=D0;DADOS.P.length}
+  CO.of[k]={sig,o};return o}
 /* ---------- streaming por time (odds): quanto cada time costuma somar com quem pega no waiver e roda ---------- */
 /* Conta só o "rodízio": linha de titular até 6 dias depois do add por aquele time. Quem foi pego e virou peça fixa já está no elenco.
    uso = 45% (doc 47) x (jogos de rodízio do time por semana / média da liga), com 2 semanas de média da liga de lastro.
@@ -3668,6 +3741,7 @@ function prepara(d){
    e.repo=L.length>120?L.slice(100,140).reduce((s,v)=>s.map((x,i)=>x+v[i]/40),Array(11).fill(0)):null;e.remS={};
    e.maxG={};d.P.concat(d.fa||[]).forEach(p=>{const g=p.l30?p.l30[11]:p.av?p.av[11]:0;if(g>(e.maxG[p.pro]||0))e.maxG[p.pro]=g});
    // chance de não jogar por jogador: jogos perdidos nos últimos 30 dias (quem vive no departamento médico pesa menos na simulação)
+   e.maxG7={};d.P.concat(d.fa||[]).forEach(p=>{const g=p.l7?p.l7[11]:0;if(g>(e.maxG7[p.pro]||0))e.maxG7[p.pro]=g});
    e.dnp=p=>{const pos=e.maxG[p.pro]||0,g=p.l30?p.l30[11]:p.av?p.av[11]:0;return pos?Math.min(0.6,Math.max(0.02,(Math.max(0,pos-g)+0.5)/(pos+10))):0.05};
    e.stream=streamPerfil(d,e.repo);
    e.diaNBA=new Set();d.P.concat(d.fa||[]).forEach(p=>(p.gd||[]).forEach(sp=>e.diaNBA.add(sp)))} // só há streaming em dia com rodada da NBA
@@ -3691,6 +3765,7 @@ function prepara(d){
         const fr=0.5*pelaHora+0.5*pelosMin;if(fr<=0.01)return;const av=p.avx.map(x=>x*fr);const nw=noticia(p,sp);av.dnp=nw&&nw.st!=="IN"?(NOT_DNP[nw.st]??0):0;rem.push(av)}});
     }
     e.rem[t.id]=rem;e.jr[t.id]=rem.length;
+    {const [ro,so]=oddsRest(e,d,t.id);(e.remO=e.remO||{})[t.id]=ro;(e.remSO=e.remSO||{})[t.id]=so} // odds: sem escalação e com lesão jogo a jogo
     // força do elenco: média por jogo dos 10 melhores saudáveis × 3,4 jogos
     const top=(e.rost[t.id]||[]).filter(p=>p.avx&&p.slot!==13&&p.inj!=="OUT").sort((x,y)=>(y.nota||0)-(x.nota||0)).slice(0,10);
     let f=zero();top.forEach(p=>f=soma(p.avx,f));e.forca[t.id]=f.map(x=>x*3.4);
@@ -3725,8 +3800,8 @@ function jogoSim(av,out,R,pdnp){
 function simula(a,b){
   const k=a+"-"+b;if(EST.sim[k])return EST.sim[k];
   const N=4000,R=rng(DADOS.cur*1009+a*131+b);
-  const ta=EST.tot[a],tb=EST.tot[b],ra=EST.rem[a],rb=EST.rem[b];
-  const sa=ra.concat((EST.remS||{})[a]||[]),sb=rb.concat((EST.remS||{})[b]||[]);
+  const ta=EST.tot[a],tb=EST.tot[b],ra=EST.remO[a],rb=EST.remO[b];
+  const sa=ra.concat((EST.remSO||{})[a]||[]),sb=rb.concat((EST.remSO||{})[b]||[]);
   const res={},cat=Array(9).fill(0),catE=Array(9).fill(0);let V=0,E=0,L=0;
   for(let n=0;n<N;n++){
     const x=ta.slice(),y=tb.slice();sa.forEach(av=>jogoSim(av,x,R,av.dnp));sb.forEach(av=>jogoSim(av,y,R,av.dnp));
@@ -3755,8 +3830,10 @@ function simula(a,b){
 /* ---------- simulação da temporada (ranking, playoffs, título) ---------- */
 const REL={"FG%":0.023,"FT%":0.038,"3PM":0.218,REB:0.182,AST:0.193,STL:0.226,BLK:0.277,TO:0.202,PTS:0.173};
 function forcaSemana(id,wk){ // 10 melhores saudáveis × jogos da semana
-  const gw=DADOS.gw||{};const top=(EST.rost[id]||[]).filter(p=>p.avx&&p.slot!==13&&p.inj!=="OUT").sort((x,y)=>(y.nota||0)-(x.nota||0)).slice(0,10);
-  let f=zero(),g=0;top.forEach(p=>{const n=(gw[p.pro]&&gw[p.pro][wk])||3.4;g+=n;f=soma(f,p.avx.map(x=>x*n))});return {f,g};
+  const gw=DADOS.gw||{};// lesão pesa conforme a semana: quem está fora há pouco volta logo; quem está fora há 9+ jogos volta aos poucos
+  const dw=Math.max(1,wk-DADOS.wk),disp=p=>{const s=injDe(p,EST);if(s.c==="O"&&s.r){const [i,f]=prepSem(wk);return s.r>f?.05:s.r>i?.4:.85}return s.c!=="O"?1:s.n>=9?Math.min(.9,.15+.12*(dw-1)):s.n>=5?Math.min(.95,.45+.2*(dw-1)):.85};
+  const top=[];let oc=0;(EST.rost[id]||[]).filter(p=>p.avx).sort((x,y)=>(y.nota||0)-(x.nota||0)).forEach(p=>{if(oc>=9.99)return;const w=Math.min(disp(p),10-oc);oc+=w;top.push([p,w])});
+  let f=zero(),g=0;top.forEach(([p,w])=>{const n=((gw[p.pro]&&gw[p.pro][wk])||3.4)*w;g+=n;f=soma(f,p.avx.map(x=>x*n))});return {f,g};
 }
 function semanasFeitas(id){ // vetores das semanas fechadas, na ordem de CATS
   const out=[];(DADOS.hist||[]).forEach(h=>{const eu=h[1]===id?h[5]:h[2]===id?h[6]:null;if(!eu)return;const [pts,reb,ast,stl,blk,tp,fg,ft,to]=eu;out.push({FG:fg,FT:ft,v:[pts,reb,ast,stl,blk,tp,to]})});return out;
@@ -3818,7 +3895,7 @@ function rankingLoydao(ateSemana){
 
 /* ---------- carga ---------- */
 function carrega(json){
-  try{const d=typeof json==="string"?JSON.parse(json):json;if(!d||!d.P||!d.teams)throw 0;DADOS=d;EST=prepara(d);render();try{if(logado()){odsLiquidar();chipLula();lulaSync();redAdmCarrega()}}catch(e){}if(!EST.stream&&d.wk>1&&!BOX.carregando)setTimeout(()=>garantirBoxes(prepSem(d.wk-1)[1]),1500);return true}
+  try{const d=typeof json==="string"?JSON.parse(json):json;if(!d||!d.P||!d.teams)throw 0;DADOS=d;EST=prepara(d);try{injVigia(d)}catch(e){}render();try{if(logado()){odsLiquidar();chipLula();lulaSync();redAdmCarrega()}}catch(e){}if(!EST.stream&&d.wk>1&&!BOX.carregando)setTimeout(()=>garantirBoxes(prepSem(d.wk-1)[1]),1500);return true}
   catch(e){console.error(e);return false}
 }
 let museuCarregando=false;
@@ -5829,6 +5906,8 @@ function odsSN(p){if(p>=0.9995)return ["✓","✗"];if(p<=0.0005)return ["✗","
 // mercado de um lado só (atropelo, dupla chance, múltipla): zebra longa tem odd; favorito de 98%+ fica 🔒; menos de 0,4% não tem mercado
 function odsSim(p){if(p<0.004)return "—";const o=precifica([p,1-p]);if(!o.susp)return o[0];return p>0.5?"🔒":degrau(Math.max(1.01,1/(p*1.075))).toFixed(2)}
 function odsTimeCel(id,extra){const A=T(id);return `<span class="ods-tm">${logo(A[0])}<span><b>${esc(A[0])}</b><small>${esc(A[2])}${extra?" · "+extra:""}</small></span></span>`}
+function injAvisoHtml(){const L=Object.values(INJM.m||{}).filter(x=>x.t+INJ_PAUSA>Date.now());if(!L.length)return "";
+  return `<div class="card" style="padding:10px 12px;font-size:14px">${L.map(x=>`⏸️ <b>${esc(T(x.tm)[0])}</b>: ${esc(injPausaTxt({ate:x.t+INJ_PAUSA,n:x.n,pa:x.pa}))}`).join("<br>")}</div>`}
 function vOdds(){
   const d=DADOS;if(!d)return vazio();
   odsLiquidar();try{lulaSync()}catch(e){}let aba=UI.odsAba||"hoje";if(aba==="dia")aba="hoje";
@@ -5837,7 +5916,7 @@ function vOdds(){
   const pills=`<div class="od-chips" role="group" aria-label="Mercados">${chips.map(([k,n])=>`<button type="button" class="od-chip" data-odsa="${k}" aria-pressed="${aba===k||(aba==="bilhete"&&k==="apostas")}">${n}</button>`).join("")}</div>`;
   let corpo="";
   try{corpo=aba==="aovivo"?odsAoVivo():aba==="hoje"?odsListaPag("hoje"):aba==="semana"?odsListaPag("semana"):aba==="jogadores"?odsJogLista(false):aba==="ranking"?odsRanking():aba==="apostas"?odsApostas():aba==="redacao"?odsRedacao():aba==="bilhete"?odsBilhete():odsTemporada()}catch(e){console.error(e);corpo=`<div class="card vazio">A casa caiu montando esse mercado (${esc(e.message)}).</div>`}
-  return `${lulaAvisos()}${pills}${corpo}<div class="od-pad${odsBil().length?" alto":""}"></div>${odsCupom(1)}`}
+  return `${lulaAvisos()}${pills}${injAvisoHtml()}${corpo}<div class="od-pad${odsBil().length?" alto":""}"></div>${odsCupom(1)}`}
 function odsTemporada(){
   const d=DADOS;const S=simTemporada();const ids=d.teams.map(t=>t.id);
   const ord=k=>ids.slice().sort((x,y)=>S[y][k]-S[x][k]);
@@ -6028,6 +6107,7 @@ function odsPerna(it){const d=DADOS,k=it.k;let m;
   return {ev:[]}}
 function odsCorrelacao(b){const P=b.map(odsPerna);for(let i=0;i<b.length;i++)for(let j=i+1;j<b.length;j++)if(P[i].ev.some(e=>P[j].ev.includes(e)))return [b[i].d,b[j].d];return null}
 function odsContraSi(it){const t=meuTime();if(!t)return false;const p=odsPerna(it);return p.l!=null&&(p.a===t||p.b===t)&&p.l!==t}
+function odsFotoAp(g){const q=g.filter(x=>/^(j|h|t|e|c|dia|rod)\d/.test(x.k));if(!q.length)return {};const T=q.map(injTimes);return injFoto(T.includes(null)?null:[...new Set(T.flat())])}
 function odsFresco(){return !temJogoAgora()||Date.now()-((DADOS&&DADOS.gerado)||0)<=45000}
 function odsRefresca(){if(AO.rodando)return;if(Date.now()-(UI._odsRf||0)<20000)return;UI._odsRf=Date.now();atualizarAoVivo().then(()=>{try{render()}catch(e){}})}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-odsb],[data-odsa],[data-odsrm],[data-odsclr],[data-odscp],[data-luapostar],[data-luv],[data-luaux],[data-luhon],[data-lumodo],[data-luentrar],[data-lurk],[data-odspj],[data-odsfx],[data-odstodosj]");if(!t)return;
@@ -6041,6 +6121,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-odsb],[dat
   if(t.dataset.luapostar!=null){const w=lulas();let b=odsBil();if(!b.length)return;
     if(!odsFresco()){UI.odsAviso=["Tem jogo rolando: buscando o placar ao vivo na ESPN pra conferir as odds. Toque em Apostar de novo em instantes."];UI._odsRf=0;odsRefresca();render();return}
     {const av=[];const nb=[];b.forEach(x=>{if(odsContraSi(x)){av.push(`${x.d}: aposta contra o próprio time no próprio confronto não vale, saiu do bilhete`);return}
+      const ps=injPausaIt(x);if(ps){av.push(`${x.d}: ${injPausaTxt(ps)}`);nb.push(x);return}
       let o=null;try{o=odsOddMercado(x)}catch(err){o=null}if(o==null){av.push(`${x.d}: mercado fechou, saiu do bilhete`);return}
       if(Math.abs(o-(+x.o))>0.004){const os=o.toFixed(2);av.push(`${x.d}: odd ${x.o} → ${os}`);nb.push(Object.assign({},x,{o:os}));return}nb.push(x)});
      if(av.length){odsBilSet(nb);UI.odsAviso=av;render();return}UI.odsAviso=null}
@@ -6048,7 +6129,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-odsb],[dat
      if(cr){UI.odsModo="simples";UI.odsAviso=[`Múltipla não junta duas apostas do mesmo confronto, do mesmo jogador ou da mesma rodada: "${cr[0]}" e "${cr[1]}". Mudei para simples; se quiser, tire uma delas e volte para múltipla.`];render();return}}
     const modo=b.length>1?(UI.odsModo||"mult"):"mult";const n=modo==="mult"?1:b.length;const cap=Math.floor(w.saldo/n);
     const v=Math.floor(Math.max(1,Math.min(cap,+(UI.odsValor||Math.min(100,cap)))));if(v<1||v*n>w.saldo)return;const id0=Date.now().toString(36);
-    const grupos=modo==="mult"?[b]:b.map(x=>[x]);grupos.forEach((g,i)=>{const o=g.reduce((x,y)=>x*(+y.o||1),1);w.saldo-=v;w.ap.push({id:id0+i,ts:Date.now(),v,o:Math.round(o*100)/100,it:g.map(x=>({k:x.k,d:x.d,o:x.o,s:x.s})),st:"aberta"})});lulaSalva();odsBilSet([]);UI.odsValor=null;UI.odsAba="apostas";render();window.scrollTo(0,0);return}
+    const grupos=modo==="mult"?[b]:b.map(x=>[x]);grupos.forEach((g,i)=>{const o=g.reduce((x,y)=>x*(+y.o||1),1);w.saldo-=v;w.ap.push({id:id0+i,ts:Date.now(),fj:odsFotoAp(g),v,o:Math.round(o*100)/100,it:g.map(x=>({k:x.k,d:x.d,o:x.o,s:x.s})),st:"aberta"})});lulaSalva();odsBilSet([]);UI.odsValor=null;UI.odsAba="apostas";render();window.scrollTo(0,0);return}
   if(t.dataset.luaux!=null){const w=lulas();if(w.saldo<10&&luAuxOk(w)){w.saldo+=LULA_AUX;w.aux=(w.aux||0)+1;w.auxWk=DADOS.wk;lulaSalva()}render();return}
   if(t.dataset.luhon){const [id,j,r]=t.dataset.luhon.split(":");const w=lulas();const a=w.ap.find(x=>x.id===id);if(a&&a.it[+j]){a.it[+j].r=r;lulaSalva();odsLiquidar()}render();return}
   if(t.dataset.odsa){UI.odsAba=t.dataset.odsa;render();return}
@@ -6072,10 +6153,11 @@ function odsVivo(p,sp){const d=DADOS;const g=(d.nba||{})[p.pro];const z=zero();i
   if(!v)return {cur:z,fr:ph,dnp:Math.min(0.9,0.2+(g.frac||0)),live:1};
   const mj=+(v[12]||0),mm=p.mn&&+p.mn.av||0;const pm=mm>0?Math.max(0,Math.min(1,(mm-mj)/mm)):ph;return {cur:v.slice(0,11),fr:Math.max(0,0.5*ph+0.5*pm),dnp:0,live:1}}
 function odsJogaHoje(p){const d=DADOS;const nw=noticia(p,d.cur);return p.slot<12&&p.slot!==13&&p.avx&&(p.gd||[]).includes(d.cur)&&(nw?nw.st!=="OUT":p.inj!=="OUT")}
+function odsPoolDia(t){const x=oddsDia(EST,DADOS,t,DADOS.cur);return x.F.concat(x.V.map(v=>v.p))}
 function odsSimDia(a,b){const d=DADOS;const k="dia"+d.cur+"-"+a+"-"+b;UI._simD=UI._simD||{};if(UI._simD[k]&&UI._simD[k].g===odsSig())return UI._simD[k];
-  const R=rng(d.cur*733+a*37+b),N=2000;const pa=(EST.rost[a]||[]).filter(odsJogaHoje),pb=(EST.rost[b]||[]).filter(odsJogaHoje);let V=0,E=0,L=0;
+  const R=rng(d.cur*733+a*37+b),N=2000;const pa=odsPoolDia(a),pb=odsPoolDia(b);let V=0,E=0,L=0;
   const VV=p=>{const s=odsVivo(p,d.cur);if(s.fim){const v=p.dl&&p.dl[d.cur];return {cur:v?v.slice(0,11):zero(),fr:0}}return s};const Va=pa.map(VV),Vb=pb.map(VV);
-  const add=(o,p,s)=>{for(let i=0;i<11;i++)o[i]+=s.cur[i]||0;if(s.fr>0.02)jogoSim(p.avx.map(x=>x*s.fr),o,R,s.live?s.dnp:EST.dnp(p))};
+  const add=(o,p,s)=>{for(let i=0;i<11;i++)o[i]+=s.cur[i]||0;if(s.fr>0.02)jogoSim(p.avx.map(x=>x*s.fr),o,R,s.live?s.dnp:injChance(p,EST,0,true,[d.cur]))};
   for(let n=0;n<N;n++){const x=zero(),y=zero();pa.forEach((p,i)=>add(x,p,Va[i]));pb.forEach((p,i)=>add(y,p,Vb[i]));const s=placar(x,y);if(s.w>s.l)V++;else if(s.w<s.l)L++;else E++}
   return UI._simD[k]={g:odsSig(),pa:V/N,pe:E/N,pb:L/N,na:pa.length,nb:pb.length}}
 const ODS_ST=[[0,"Pontos","pts",[[0,9],[10,14],[15,19],[20,24],[25,29],[30,34],[35,39],[40,99]]],[1,"Rebotes","reb",[[0,3],[4,6],[7,9],[10,12],[13,15],[16,99]]],[2,"Assistências","ast",[[0,2],[3,5],[6,8],[9,11],[12,99]]],[5,"Bolas de 3","bolas de 3",[[0,0],[1,1],[2,2],[3,3],[4,4],[5,99]]],[3,"Roubos","roubos",[[0,0],[1,1],[2,2],[3,99]]],[4,"Tocos","tocos",[[0,0],[1,1],[2,2],[3,99]]],[6,"Turnovers","TO",[[0,0],[1,1],[2,2],[3,3],[4,4],[5,99]]]];
@@ -6100,7 +6182,7 @@ function odsPropHTML(p,sp){const S=odsSimJ(p),V=S.V,N=S.N;const fr=f=>V.filter(f
 function odsHoje(){const d=DADOS;const G=d.nba||{};const sp=d.cur;
   const comecou=pro=>{const g=G[pro];return !!(g&&(g.live||g.fim))};const acabou=pro=>{const g=G[pro];return !!(g&&g.fim)};
   if(!Object.keys(G).length)return `<div class="card ods-card"><div class="vazio">Sem rodada da NBA hoje. A casa folga, o Loydão não.</div></div>`;
-  const cards=d.mt.map(([a,b])=>{const A=T(a),B=T(b);const qa=(EST.rost[a]||[]).filter(odsJogaHoje),qb=(EST.rost[b]||[]).filter(odsJogaHoje);
+  const cards=d.mt.map(([a,b])=>{const A=T(a),B=T(b);const qa=odsPoolDia(a),qb=odsPoolDia(b);
     const fechou=qa.concat(qb).some(p=>comecou(p.pro));const k="dia"+sp+"-"+a+"-"+b;
     const cab=`<div class="ods-dn">${logo(A[0])}<b>${esc(A[3])}</b><small>${qa.length}</small><span>x</span><small>${qb.length}</small><b>${esc(B[3])}</b>${logo(B[0])}</div>`;
     const s=odsSimDia(a,b);const o=precifica([s.pa,s.pe,s.pb]);const vivo=fechou?'<small class="ods-vivo">● ao vivo</small>':'';if(o.susp)return `<div class="ods-duelo">${cab}<span class="ods-x0">🔒 decidido no papel</span></div>`;
@@ -6845,7 +6927,7 @@ function diaFechado(sp,quando){const f=spData(sp+1);f.setHours(6);return quando&
 function lerCache(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
 function gravarCache(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function metaDe(p,extra){
-  const m={n:p.fullName,pos:p.defaultPositionId,pro:p.proTeamId,inj:p.injuryStatus||"ACTIVE",own:p.ownership&&p.ownership.percentOwned,...extra};
+  const m={n:p.fullName,pos:p.defaultPositionId,pro:p.proTeamId,inj:p.injuryStatus||"ACTIVE",own:p.ownership&&p.ownership.percentOwned,nw:p.lastNewsDate||0,...extra};
   const med=(id,split)=>{const s=(p.stats||[]).find(x=>x.id===id&&x.statSplitTypeId===split);if(s&&s.stats&&s.stats["42"]){const g=s.stats["42"];return [...AO.K.map(k=>+((s.stats[k]||0)/g).toFixed(1)),g]}};
   const mn=(id,split)=>{const s=(p.stats||[]).find(x=>x.id===id&&x.statSplitTypeId===split);return s&&s.stats&&s.stats["42"]?+((s.stats["40"]||0)/s.stats["42"]).toFixed(1):null};m.mn={av:mn("002027",0),l7:mn("012027",1),l30:mn("032027",3)};
   m.av=med("002027",0);m.l7=med("012027",1);m.l30=med("032027",3);m.el=(p.eligibleSlots||[]).filter(x=>x<=11);
@@ -6914,11 +6996,11 @@ async function coletarAoVivo(){
   const cur=spHoje();const wk=cur<=6?1:Math.floor((cur-7)/7)+2;
   const s0=wk==1?1:7+(wk-2)*7,s1=wk==1?6:s0+6,ate=Math.min(cur,s1);
   const chave="wbs3.sem."+wk;const C=lerCache(chave)||{dias:{}};
-  const [base,sch,sb,fa,nba,tx]=await Promise.all([
+  const [base,sch,sb,fa,nba,tx,les]=await Promise.all([
     ajson(AO.LG+"?view=mTeam&view=mMatchupScore&scoringPeriodId="+cur),
     AO.sch?Promise.resolve(AO.sch):ajson(AO.L+"?view=proTeamSchedules_wl"),
     AO.sb?Promise.resolve(AO.sb):ajson(AO.LG+"?view=mMatchupScore&view=mScoreboard"),
-    baixarFA(cur).catch(()=>[]),baixarNBA(cur).catch(()=>({})),baixarTrocas(cur).catch(()=>({adds:[],ac:[]}))]);
+    baixarFA(cur).catch(()=>[]),baixarNBA(cur).catch(()=>({})),baixarTrocas(cur).catch(()=>({adds:[],ac:[]})),Promise.race([baixarLesoes(),new Promise(r=>setTimeout(()=>r((lerCache("wbs.les1")||{}).v||{}),6000))]).catch(()=>({}))]);
   AO.sch=sch;AO.sb=sb;
   const pend=[];for(let sp=s0;sp<=ate;sp++){const d=C.dias[sp];if(sp===ate||!d||!diaFechado(sp,d.quando))pend.push(sp)}
   const novos=await Promise.all(pend.map(baixarDia));pend.forEach((sp,i)=>C.dias[sp]=novos[i]);
@@ -6946,7 +7028,7 @@ async function coletarAoVivo(){
   Object.values(P).forEach(agenda);fa.forEach(agenda);
   const hist=sb.schedule.filter(m=>m.matchupPeriodId<wk&&((m.winner&&m.winner!=="UNDECIDED")||m.matchupPeriodId===wk-1)).map(m=>{const c=x=>[0,6,3,2,1,17,19,20,11].map(id=>{const s=x.cumulativeScore&&x.cumulativeScore.scoreByStat&&x.cumulativeScore.scoreByStat[id];return s?+(+s.score).toFixed(4):0});return [m.matchupPeriodId,m.home.teamId,m.away.teamId,[m.home.cumulativeScore.wins,m.home.cumulativeScore.losses,m.home.cumulativeScore.ties],(m.winner==="HOME"||(m.winner==="UNDECIDED"&&m.home.cumulativeScore.wins>m.home.cumulativeScore.losses))?m.home.teamId:(m.winner==="AWAY"||(m.winner==="UNDECIDED"&&m.home.cumulativeScore.wins<m.home.cumulativeScore.losses))?m.away.teamId:0,c(m.home),c(m.away),m.winner==="UNDECIDED"?1:0]});
   const ag={};try{for(let sp=cur;sp<=cur+8;sp++){const o={};sch.settings.proTeams.forEach(pt=>{const g=(pt.proGamesByScoringPeriod||{})[sp];if(g&&g.length){const x=g[0];const em=x.homeProTeamId===pt.id;o[pt.id]=[em?x.awayProTeamId:x.homeProTeamId,x.date||0,em?1:0]}});if(Object.keys(o).length)ag[sp]=o}}catch(e){}
-  return {v:10,gerado:Date.now(),cur,last,wk,s0,s1,teams,mt,fut,gw,D,hist,nba,tx,P:Object.values(P),fa,ag};
+  return {v:10,gerado:Date.now(),cur,last,wk,s0,s1,teams,mt,fut,gw,D,hist,nba,tx,les,P:Object.values(P),fa,ag};
 }
 function janelaDeJogos(){
   if(!AO.sch)return null;const sp=spHoje();let ini=Infinity,fim=0;
@@ -7552,18 +7634,25 @@ function coCalc(a){if(!a||a.st!=="aberta"||!DADOS)return {susp:1,why:"decidida"}
   const R=a.it.map(it=>{try{return odsAvalia(it)}catch(e){return null}});
   if(R.includes("p")||R.every(x=>x==="g"||x==="v"))return {susp:1,why:"decidida"};
   if(!odsFresco()){odsRefresca();return {susp:1,why:"recalc"}}
+  for(let j=0;j<a.it.length;j++){if(R[j])continue;const ps=injPausaIt(a.it[j]);if(ps)return {susp:1,why:"analise",ps}}
   const sig=odsSig();if(CO.sig!==sig){if(CO.sig!=null){CO.t=Date.now();coAgenda()}CO.sig=sig}
   if(Date.now()-CO.t<CO_RECALC)return {susp:1,why:"recalc"};
   let num=1,den=1;for(let j=0;j<a.it.length;j++){const it=a.it[j];if(R[j]==="v")continue;num*=(+it.o||1);if(R[j]==="g")continue;const oa=coOdd(it);if(oa==="D")return {susp:1,why:"decidida"};if(oa==null)return {susp:1,why:"trava"};den*=oa}
   if(!R.includes("v")&&+a.o)num=+a.o;
-  const val=Math.max(1,Math.round(a.v*num/den*(1-CO_MARGEM)));return {val,lucro:val-a.v}}
+  let val=Math.max(1,Math.round(a.v*num/den*(1-CO_MARGEM))),lim=0;
+  // lucro só com jogo jogado: se com os status da hora da aposta o cash out valeria menos, o excesso é notícia de lesão e não paga
+  const sem=a.it.some((x,j)=>!R[j]&&/^(j|h|t|e|c|dia|rod)\d/.test(x.k));
+  if(val>a.v&&sem){if(!a.fj){val=a.v;lim=1} // aposta de antes de 23/12: a odd mudou de fórmula, devolve no máximo o apostado
+    else{let d2=1;for(let j=0;j<a.it.length;j++){if(R[j])continue;const it=a.it[j];const f=/^(j|h|t|e|c|dia|rod)\d/.test(it.k)?coOddFoto(it,a.fj):coOdd(it);d2*=(+f||999)}
+      const v2=Math.max(a.v,Math.round(a.v*num/d2*(1-CO_MARGEM)));if(v2<val){val=v2;lim=1}}}
+  return {val,lucro:val-a.v,lim}}
 function coLucro(l){return l>=0?`<small class="co-l pos">lucro +${fmtL(l)}</small>`:`<small class="co-l neg">prejuízo −${fmtL(-l)}</small>`}
 function coBox(a){const c=coCalc(a);const cf=UI.coConf&&UI.coConf.id===a.id?UI.coConf:null;
-  if(c.susp){if(cf)UI.coConf=null;return `<div class="co" data-coid="${esc(a.id)}"><span class="co-b off">🔒 cash out suspenso<small>${c.why==="recalc"?"recalculando a odd…":c.why==="decidida"?"aposta já decidida":"mercado travado"}</small></span></div>`}
+  if(c.susp){if(cf)UI.coConf=null;return `<div class="co" data-coid="${esc(a.id)}"><span class="co-b off">🔒 cash out suspenso<small>${c.why==="analise"?esc(injPausaTxt(c.ps)):c.why==="recalc"?"recalculando a odd…":c.why==="decidida"?"aposta já decidida":"mercado travado"}</small></span></div>`}
   const pv=CO.prev[a.id];if(pv!=null&&pv!==c.val)CO.dir[a.id]=c.val>pv?"up":"dn";CO.prev[a.id]=c.val;const dr=CO.dir[a.id];
   const seta=dr==="up"?'<i class="co-up">▲</i>':dr==="dn"?'<i class="co-dn">▼</i>':"";
   if(cf)return `<div class="co cf" data-coid="${esc(a.id)}"><span class="co-q">${cf.mudou?`<em>A odd mudou: era 🦑 ${fmtL(cf.ant)}.</em> `:""}Cash out por <b>🦑 ${fmtL(cf.val)}</b>? ${coLucro(cf.val-a.v)}</span><span class="co-ac"><button type="button" class="co-ok" data-cook="${esc(a.id)}">Confirmar</button><button type="button" class="co-no" data-cono="${esc(a.id)}">Cancelar</button></span></div>`;
-  return `<div class="co" data-coid="${esc(a.id)}"><button type="button" class="co-b" data-co="${esc(a.id)}">CASH OUT 🦑 <b>${fmtL(c.val)}</b>${seta}</button>${coLucro(c.lucro)}</div>`}
+  return `<div class="co" data-coid="${esc(a.id)}"><button type="button" class="co-b" data-co="${esc(a.id)}">CASH OUT 🦑 <b>${fmtL(c.val)}</b>${seta}</button>${coLucro(c.lucro)}${c.lim?'<small class="co-l">notícia de lesão não dá lucro no cash out</small>':""}</div>`}
 function coRefresh(){const w=lulas();document.querySelectorAll("[data-coid]").forEach(el=>{const a=w.ap.find(q=>q.id===el.dataset.coid);if(a&&a.st==="aberta")el.outerHTML=coBox(a)})}
 function coExecuta(a,val){const w=lulas();a.st="cashout";a.ret=val;a.fim=Date.now();a.co={v:val,o:Math.round(val/a.v*100)/100};w.saldo+=val;UI.coConf=null;lulaSalva();
   const l=val-a.v;try{mostrarAviso(`💰 Cash out feito: +${fmtL(val)} Lulas na carteira (${l>=0?"lucro +"+fmtL(l):"prejuízo −"+fmtL(-l)}). O Loydão agradece a covardia.`)}catch(e){}const y=scrollY;render();scrollTo(0,y)}
