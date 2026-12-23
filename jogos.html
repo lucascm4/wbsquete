@@ -144,6 +144,7 @@ main{max-width:720px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-rig
 .sala-bar{display:flex;align-items:center;gap:8px;background:#000;border:2px solid var(--amarelo);border-radius:12px;padding:8px 10px;margin-bottom:12px;font-weight:700;flex-wrap:wrap}
 .sala-bar .cod{font-family:var(--display);color:var(--amarelo);font-size:20px;letter-spacing:2px}
 .sala-bar button{margin-left:auto}
+#pilula{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#000;color:#fff;border:2px solid var(--amarelo);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;z-index:50;max-width:92vw;text-align:center}
 .membros{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .membro{background:var(--card);border:2px solid #000;border-radius:20px;padding:4px 10px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:5px}
 .membro .st{font-size:11px;color:var(--apagado);font-weight:600}
@@ -355,27 +356,29 @@ function ligaTempo(seg){paraTempo();TEMPO.acabou=false;TEMPO.fn=null;const el=$(
 const RELOGIO=`<div id="relogio" hidden>⏱ <b>0:00</b><span class="tr"><i></i></span></div>`;
 function home(){ATUAL=null;paraTempo();$("#titulo").textContent="JOGOS DO LOYDÃO";const d=hoje();
  app.innerHTML=`<section class="chao"><h2>JOGAR COM A GALERA</h2><p>Crie uma sala, chame pelo link e todo mundo joga o mesmo sorteio, com placar ao vivo.</p>
- ${SALA?`<div class="entrar"><button class="btn" id="volsala">Voltar à sala ${esc(SALA.cod)}</button></div>`:`<div class="entrar"><button class="btn" id="criar">Criar sala</button><input id="codin" maxlength="6" placeholder="Código"><button class="btn sec" id="entr">Entrar</button></div>`}</section>
+ ${SALA?`<div class="entrar"><button class="btn" id="volsala">Voltar à sala ${esc(SALA.cod)}</button></div>`:`<div class="entrar"><button class="btn" id="criar">Criar sala</button><input id="codin" maxlength="6" placeholder="Código"><button class="btn sec" id="entr">Entrar</button></div>${salaGuardada()?`<div class="entrar"><button class="btn sec" id="volg">Voltar à sala ${esc(salaGuardada().cod)}</button></div>`:""}`}</section>
  <h3 class="titulo-j" style="text-align:left"><span class="ao-vivo"></span>SALAS ABERTAS AGORA</h3><div class="salas" id="salas"><p class="mini">Procurando salas…</p></div>
  <section class="chao"><h2>DESAFIO DO DIA</h2><p>Todo mundo da liga joga o mesmo desafio. Vira à meia-noite. No modo treino, é infinito.</p></section>
  <div class="lista">${JOGOS.filter(j=>!j.sala).map(j=>{const v=(LS[j.id]||{})[d];return`<button class="jcard" data-j="${j.id}"><b>${j.n}</b><span>${j.d}</span><span class="tag ${v!=null?"ok":""}">${v!=null?"Hoje: "+v+" pts":"Desafio de hoje pendente"}</span></button>`}).join("")}</div>`;
  app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>abrir(b.dataset.j));
  if($("#criar")){$("#criar").onclick=()=>entraSala(novoCod(),true);$("#entr").onclick=()=>entraSala($("#codin").value);$("#codin").onkeydown=e=>{if(e.key==="Enter")entraSala($("#codin").value)}}
+ if($("#volg"))$("#volg").onclick=()=>entraSala(salaGuardada().cod);
  if($("#volsala"))$("#volsala").onclick=telaSala;
  ligaLobby().then(pintaSalas);pintaSalas()}
+let RODJ=0;// rodada que está na tela (a sala pode avançar enquanto eu estava fora)
 function abrir(id,modo){const j=JOGOS.find(x=>x.id===id);ATUAL=j;if(modo)MODO=modo;else MODO=(LS[id]||{})[hoje()]!=null?"treino":"dia";
  if(MODO==="sala"){CFG.dif=(SALA.cfg||{}).dif||"normal";CFG.timer=(SALA.cfg||{}).timer||0}else if(MODO==="dia"){CFG.dif="normal";CFG.timer=0}else{CFG.dif=CFGU.dif;CFG.timer=CFGU.timer}
  POOL=POOLS[CFG.dif]||POOLS.normal;
  R=MODO==="sala"?rngDe(SALA.seed):MODO==="dia"?rngDe(hoje()+"|"+id):Math.random;$("#titulo").textContent=j.n.toUpperCase();
- if(MODO==="sala"){app.innerHTML=barraSala()+RELOGIO+`<div id="area"></div>`;$("#vsala").onclick=telaSala;window.scrollTo(0,0);ligaTempo(CFG.timer);return j.f($("#area"))}
+ if(MODO==="sala"){RODJ=SALA.rodada;app.innerHTML=barraSala()+RELOGIO+`<div id="area"></div>`;$("#vsala").onclick=telaSala;window.scrollTo(0,0);ligaTempo(CFG.timer);return j.f($("#area"))}
  app.innerHTML=`<div class="modos"><button data-m="dia" class="${MODO==="dia"?"on":""}">Desafio do dia</button><button data-m="treino" class="${MODO==="treino"?"on":""}">Treino</button><button data-m="voltar">Todos os jogos</button></div>${MODO==="treino"?chipsCfg(CFGU):`<p class="mini" style="margin:0 0 10px">Desafio do dia: dificuldade normal, sem cronômetro, igual para todos.</p>`}${RELOGIO}<div id="area"></div>`;
  app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{if(b.dataset.m==="voltar")home();else abrir(id,b.dataset.m)});
  app.querySelectorAll("[data-dif]").forEach(b=>b.onclick=()=>{CFGU.dif=b.dataset.dif;salvaCfg();abrir(id,"treino")});
  app.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{CFGU.timer=+b.dataset.tm;salvaCfg();abrir(id,"treino")});
  if(MODO==="dia"&&(LS[id]||{})[hoje()]!=null){paraTempo();$("#area").innerHTML=`<div class="fim"><b>${LS[id][hoje()]} pts</b>Você já jogou o desafio de hoje.<div id="rk"></div><div class="linha-b"><button class="btn" id="tre">Jogar no treino</button></div></div>`;$("#tre").onclick=()=>abrir(id,"treino");rankingHTML(id).then(h=>$("#rk").innerHTML=h);return}
  ligaTempo(CFG.timer);j.f($("#area"))}
-function fim(area,jogo,pontos,txt,detalhe){paraTempo();if(MODO==="sala"&&SALA){const box=document.createElement("div");box.className="fim";box.innerHTML=`<b>${pontos} pts</b>${txt||""}<h3 class="titulo-j">RODADA ${SALA.rodada}</h3><div id="rk-sala">${placarSala(SALA.rodada)}</div><div class="linha-b"><button class="btn" id="vs2">Voltar à sala</button></div>`;area.appendChild(box);
-  $("#vs2").onclick=telaSala;box.scrollIntoView({behavior:"smooth",block:"center"});envia({tipo:"pts",uid:UID,n:meuNome(),t:meuT(),rodada:SALA.rodada,pts:pontos});status("fim");return}
+function fim(area,jogo,pontos,txt,detalhe){paraTempo();if(MODO==="sala"&&SALA){const box=document.createElement("div");box.className="fim";box.innerHTML=`<b>${pontos} pts</b>${txt||""}<h3 class="titulo-j">RODADA ${RODJ}</h3><div id="rk-sala">${placarSala(RODJ)}</div><div class="linha-b"><button class="btn" id="vs2">Voltar à sala</button></div>`;area.appendChild(box);
+  $("#vs2").onclick=telaSala;box.scrollIntoView({behavior:"smooth",block:"center"});envia({tipo:"pts",uid:UID,n:meuNome(),t:meuT(),rodada:RODJ,pts:pontos});status("fim");return}
  const box=document.createElement("div");box.className="fim";box.innerHTML=`<b>${pontos} pts</b>${txt||""}<div id="rk"></div><div class="linha-b"><button class="btn" id="nov">${MODO==="dia"?"Jogar no treino":"Jogar de novo"}</button><button class="btn sec" id="vol">Outros jogos</button></div>`;area.appendChild(box);
  $("#nov").onclick=()=>abrir(jogo,"treino");$("#vol").onclick=home;box.scrollIntoView({behavior:"smooth",block:"center"});
  if(MODO==="dia"){registrar(jogo,pontos,detalhe).then(()=>rankingHTML(jogo)).then(h=>{const e=$("#rk");if(e)e.innerHTML=h})}}
@@ -648,7 +651,7 @@ function jogoVelha(area){paraTempo();const el=$("#relogio");if(el)el.hidden=true
    else{const box=document.createElement("div");box.className="fim";box.innerHTML=`<b>${E.venc===-1?"EMPATE":esc(nm(V.jog[E.venc]))+" GANHOU"}</b><div class="linha-b"><button class="btn" id="vs3">Voltar à sala</button></div>`;area.appendChild(box);$("#vs3").onclick=telaSala}return}
   if(!minha)return;
   area.querySelectorAll(".g[data-i]").forEach(b=>b.onclick=()=>{sel=[+b.dataset.i,+b.dataset.j];tela(`${G.L[sel[0]].txt} + ${G.C[sel[1]].txt}`)});
-  if(sel)caixaBusca($("#bx"),J.P.map((_,i)=>i),p=>{const [i,j]=sel;if(E.us.has(p))return tela(`${nome(p)} já está na grade.`,"no");const ok=G.L[i].set.has(p)&&G.C[j].set.has(p);sel=null;envia({tipo:"vv",rodada,uid:UID,i,j,p,ok})},"Busque um jogador")};
+  if(sel)caixaBusca($("#bx"),J.P.map((_,i)=>i),p=>{const [i,j]=sel;if(E.us.has(p))return tela(`${nome(p)} já está na grade.`,"no");const ok=G.L[i].set.has(p)&&G.C[j].set.has(p);sel=null;envia({tipo:"vv",rodada,uid:UID,k:V.mov.length,i2:i,j,p,ok})},"Busque um jogador")};
  window.__vv=e=>{const u=V.mov[V.mov.length-1];tela(u?(u.ok?`${nm(u.uid)} marcou com ${nome(u.p)}.`:`${nm(u.uid)} errou com ${nome(u.p)}. Passou a vez.`):"",u&&u.ok?"ok":"no")};
  tela()}
 
@@ -657,71 +660,132 @@ const UID=(()=>{try{let u=localStorage.getItem("wbs.jogos.uid");if(!u){u=Math.ra
 let APELIDO=(()=>{try{return localStorage.getItem("wbs.jogos.nome")||""}catch(e){return""}})();
 const meuNome=()=>MEU?tn(APPID[MEU]):APELIDO;
 const meuT=()=>MEU?APPID[MEU]:null;
-let SBC=null;
-function sbCliente(){if(SBC)return Promise.resolve(SBC);return new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js";s.onload=()=>{try{SBC=window.supabase.createClient(SB.u,SB.k,{auth:{persistSession:false}});ok(SBC)}catch(e){no(e)}};s.onerror=no;document.head.appendChild(s)})}
-let SALA=null;// {cod,ch,membros,host,rodada,jogo,seed,pl:{uid:{n,t,tot,r:{}}}}
+let SBC=null,SBP=null;
+// a biblioteca mora no nosso site (sem depender de CDN); se falhar, tenta a CDN
+function sbCliente(){if(SBC)return Promise.resolve(SBC);if(SBP)return SBP;const carrega=u=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ SBP=carrega("supabase-2.57.4.js").catch(()=>carrega("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js")).then(()=>SBC=window.supabase.createClient(SB.u,SB.k,{auth:{persistSession:false}})).catch(e=>{SBP=null;throw e});return SBP}
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+// tira o canal velho de verdade: a biblioteca devolve o mesmo canal morto se ele ainda estiver na lista
+async function tiraCanal(nome){const sb=SBC;if(!sb)return;const tp="realtime:"+nome;for(const c of sb.getChannels().filter(c=>c.topic===tp)){await Promise.race([Promise.resolve(c.unsubscribe()).catch(()=>{}),espera(1200)])}
+ sb.realtime.channels=sb.realtime.channels.filter(c=>c.topic!==tp)}
+let SALA=null;// {cod,desde,ch,ok,g,tent,membros,vis,souHost,rodada,jogo,seed,cfg,vv,pl:{uid:{n,t,tot,r:{}}},fila,ids}
 const linkSala=c=>location.origin+location.pathname+"?sala="+c;
 const novoCod=()=>{const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";for(let i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s};
 // lobby: salas abertas
-let LOBBY=null,SALAS_ABERTAS=[];
-async function ligaLobby(){try{const sb=await sbCliente();if(LOBBY)return;LOBBY=sb.channel("wbs-jogos-lobby",{config:{presence:{key:UID}}});
- LOBBY.on("presence",{event:"sync"},()=>{const st=LOBBY.presenceState();SALAS_ABERTAS=Object.values(st).flat().filter(x=>x.cod).sort((a,b)=>b.desde-a.desde);pintaSalas()});
- LOBBY.subscribe(async s=>{if(s==="SUBSCRIBED")anunciaLobby()})}catch(e){}}
-function anunciaLobby(){if(!LOBBY)return;try{if(SALA&&SALA.souHost)LOBBY.track({cod:SALA.cod,host:meuNome(),n:Object.keys(SALA.membros).length,jogo:SALA.jogo||"",desde:SALA.desde});else LOBBY.untrack()}catch(e){}}
+let LOBBY=null,LOBBY_OK=false,LOBBY_G=0,LOBBY_SIG="",LOBBY_T=0,LOBBY_A=null,SALAS_ABERTAS=[];
+async function ligaLobby(){if(LOBBY)return;const g=++LOBBY_G;LOBBY={};try{const sb=await sbCliente();await tiraCanal("wbs-jogos-lobby2");if(g!==LOBBY_G)return;const ch=sb.channel("wbs-jogos-lobby2",{config:{presence:{key:UID}}});LOBBY=ch;LOBBY_SIG="";
+ ch.on("presence",{event:"sync"},()=>{if(g!==LOBBY_G)return;const v={};Object.values(ch.presenceState()).flat().filter(x=>x.cod).forEach(x=>{if(!v[x.cod]||x.n>v[x.cod].n)v[x.cod]=x});SALAS_ABERTAS=Object.values(v).sort((a,b)=>b.desde-a.desde);pintaSalas()});
+ ch.subscribe(s=>{if(g!==LOBBY_G)return;LOBBY_OK=s==="SUBSCRIBED";if(LOBBY_OK){LOBBY_SIG="";anunciaLobby()}else religaLobby(5000)})}catch(e){if(g===LOBBY_G)religaLobby(8000)}}
+let LOBBY_R=0;function religaLobby(ms){clearTimeout(LOBBY_R);LOBBY_R=setTimeout(()=>{if(LOBBY_OK)return;LOBBY=null;LOBBY_G++;ligaLobby()},ms)}
+// só fala com o lobby quando algo mudou, no máximo 1 vez a cada 2 s
+function anunciaLobby(){if(!LOBBY||!LOBBY_OK)return;clearTimeout(LOBBY_A);const o=SALA&&SALA.souHost&&SALA.ok?{cod:SALA.cod,host:meuNome(),n:Object.keys(SALA.membros).length,jogo:SALA.jogo||"",desde:SALA.desde}:null,sig=JSON.stringify(o);if(sig===LOBBY_SIG||(!o&&!LOBBY_SIG))return;
+ const falta=2000-(Date.now()-LOBBY_T);if(falta>0){LOBBY_A=setTimeout(anunciaLobby,falta);return}LOBBY_T=Date.now();LOBBY_SIG=o?sig:"";try{Promise.resolve(o?LOBBY.track(o):LOBBY.untrack()).catch(()=>{})}catch(e){}}
 function pintaSalas(){const el=$("#salas");if(!el)return;const l=SALAS_ABERTAS.filter(s=>!SALA||s.cod!==SALA.cod);
  el.innerHTML=l.length?l.map(s=>`<button class="salab" data-cod="${esc(s.cod)}"><span class="ao-vivo"></span><b>${esc(s.cod)}</b><span>${esc(s.host)} · ${s.n} na sala${s.jogo?" · "+esc((JOGOS.find(j=>j.id===s.jogo)||{}).n||""):""}</span><i>Entrar ›</i></button>`).join(""):`<p class="mini">Nenhuma sala aberta agora.</p>`;
  el.querySelectorAll("[data-cod]").forEach(b=>b.onclick=()=>entraSala(b.dataset.cod))}
 function pedeNome(depois){if(meuNome())return depois();
  app.innerHTML=`<section class="chao"><h2>QUEM É VOCÊ?</h2><p>Você não está logado no app. Coloque um nome para a sala.</p><div class="entrar"><input id="ap" maxlength="16" placeholder="Seu nome" style="text-transform:none;letter-spacing:0"><button class="btn" id="okn">Entrar</button></div></section>`;
  const f=()=>{const v=$("#ap").value.trim();if(!v)return;APELIDO=v.slice(0,16);try{localStorage.setItem("wbs.jogos.nome",APELIDO)}catch(e){}depois()};$("#okn").onclick=f;$("#ap").onkeydown=e=>{if(e.key==="Enter")f()};setTimeout(()=>$("#ap").focus(),50)}
+/* Sala (23/12, refeita): a tela nunca manda nada para o servidor só por redesenhar.
+   - presença: 1 aviso ao entrar e 1 quando o meu estado muda (no máximo a cada 1,5 s);
+   - quem some da presença fica "voltando…" por 90 s antes de sair da lista e do comando;
+   - todo evento fica na fila até voltar o eco do servidor; caiu, reconecta e reenvia (quem recebe ignora repetido);
+   - ao entrar ou voltar, pede o estado para quem está na sala; o placar também fica guardado no aparelho. */
+const SALVA="wbs.jogos.sala",GRACA=90000;
+const salvaSala=()=>{if(!SALA)return;const{cod,desde,rodada,jogo,seed,cfg,vv,pl}=SALA;try{localStorage.setItem(SALVA,JSON.stringify({cod,desde,rodada,jogo,seed,cfg,vv,pl,q:Date.now()}))}catch(e){}};
+const salaGuardada=()=>{try{const s=JSON.parse(localStorage.getItem(SALVA)||"null");return s&&s.cod&&Date.now()-s.q<3*36e5?s:null}catch(e){return null}};
+const canalDe=c=>"wbs-sala2-"+c;
 async function entraSala(cod,criando){cod=String(cod).toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);if(!cod)return;
  pedeNome(async()=>{if(SALA&&SALA.cod===cod)return telaSala();if(SALA)saiSala(true);
-  app.innerHTML=`<p class="mini">Entrando na sala ${esc(cod)}…</p>`;
-  let sb;try{sb=await sbCliente()}catch(e){app.innerHTML=`<div class="fim">Não consegui ligar o modo ao vivo agora.<div class="linha-b"><button class="btn" onclick="home()">Voltar</button></div></div>`;return}
-  const desde=Date.now();SALA={cod,desde,membros:{},souHost:!!criando,rodada:0,jogo:null,seed:null,pl:{},ok:false};
-  history.replaceState(null,"","?sala="+cod);
-  const ch=sb.channel("wbs-sala-"+cod,{config:{presence:{key:UID},broadcast:{self:true}}});SALA.ch=ch;
-  ch.on("presence",{event:"sync"},()=>{const st=ch.presenceState();const m={};for(const [k,v] of Object.entries(st))m[k]=v[v.length-1];SALA.membros=m;
-    const hs=Object.entries(m).sort((a,b)=>a[1].desde-b[1].desde);const era=SALA.souHost;SALA.souHost=hs.length?hs[0][0]===UID:true;SALA.hostNome=hs.length?hs[0][1].n:"";
-    for(const [k,v] of Object.entries(m)){const p=SALA.pl[k]=SALA.pl[k]||{n:v.n,t:v.t,tot:0,r:{}};p.n=v.n;p.t=v.t}
-    anunciaLobby();atualizaSala()});
-  ch.on("presence",{event:"join"},()=>{if(SALA.souHost)setTimeout(()=>envia({tipo:"estado",rodada:SALA.rodada,jogo:SALA.jogo,seed:SALA.seed,pl:SALA.pl,cfg:SALA.cfg,vv:SALA.vv}),400)});
-  ch.on("broadcast",{event:"ev"},({payload:e})=>recebe(e));
-  ch.subscribe(async s=>{if(s==="SUBSCRIBED"){SALA.ok=true;await ch.track({n:meuNome(),t:meuT(),desde,st:"sala"});ligaLobby().then(anunciaLobby);telaSala()}else if(s==="CHANNEL_ERROR"||s==="TIMED_OUT"){app.innerHTML=`<div class="fim">A sala não respondeu (${esc(s)}).<div class="linha-b"><button class="btn" id="tn">Tentar de novo</button><button class="btn sec" id="vo">Voltar</button></div></div>`;$("#tn").onclick=()=>{saiSala(true);entraSala(cod)};$("#vo").onclick=()=>{saiSala();home()}}})})}
-function envia(e){try{SALA&&SALA.ch.send({type:"broadcast",event:"ev",payload:e})}catch(x){}}
-function status(st,extra){try{SALA&&SALA.ch.track({n:meuNome(),t:meuT(),desde:SALA.desde,st,...(extra||{})})}catch(e){}}
-function recebe(e){if(!SALA)return;
- if(e.tipo==="estado"){if(e.rodada>=SALA.rodada){SALA.rodada=e.rodada;SALA.jogo=e.jogo;SALA.seed=e.seed;SALA.cfg=e.cfg||SALA.cfg;if(e.vv&&(!SALA.vv||SALA.vv.rodada!==e.vv.rodada||e.vv.mov.length>SALA.vv.mov.length))SALA.vv=e.vv;for(const [k,v] of Object.entries(e.pl||{})){const p=SALA.pl[k]=SALA.pl[k]||v;if((v.tot||0)>(p.tot||0)){p.tot=v.tot;p.r=v.r}}}atualizaSala()}
- else if(e.tipo==="start"){SALA.rodada=e.rodada;SALA.jogo=e.jogo;SALA.seed=e.seed;SALA.cfg=e.cfg||{};SALA.vv=e.jogo==="velha"?{jog:e.jog,mov:[],rodada:e.rodada}:null;status("jogando");abrir(e.jogo,"sala")}
- else if(e.tipo==="vv"){if(SALA.vv&&e.rodada===SALA.rodada&&SALA.vv.jog[SALA.vv.mov.length%2]===e.uid){SALA.vv.mov.push({uid:e.uid,i:e.i,j:e.j,p:e.p,ok:e.ok});if(window.__vv&&ATUAL&&ATUAL.id==="velha")window.__vv()}}
- else if(e.tipo==="pts"){const p=SALA.pl[e.uid]=SALA.pl[e.uid]||{n:e.n,t:e.t,tot:0,r:{}};if(p.r[e.rodada]==null){p.r[e.rodada]=e.pts;p.tot=(p.tot||0)+e.pts}atualizaSala()}}
-function saiSala(semHome){if(!SALA)return;try{SALA.ch.unsubscribe()}catch(e){}SALA=null;anunciaLobby();history.replaceState(null,"",location.pathname);if(!semHome)home()}
+  const g=salaGuardada(),v=g&&g.cod===cod?g:null;
+  const S=SALA={cod,desde:v?v.desde:Date.now(),membros:{},vis:{},souHost:!!criando,rodada:v?v.rodada:0,jogo:v?v.jogo:null,seed:v?v.seed:null,cfg:v?v.cfg:null,vv:v?v.vv:null,pl:v?v.pl||{}:{},ok:false,entrou:false,g:0,tent:0,fila:[],ids:new Set(),n:0,meuSt:"sala",trk:""};
+  history.replaceState(null,"","?sala="+cod);telaEntrando(cod);
+  try{await sbCliente()}catch(e){if(SALA===S)telaFalha("Não consegui ligar o modo ao vivo. Confira a internet.");return}
+  if(SALA===S)conecta()})}
+function telaEntrando(cod){ATUAL=null;app.innerHTML=`<div class="fim">Entrando na sala <b>${esc(cod)}</b>…<div class="linha-b"><button class="btn sec" id="vo">Cancelar</button></div></div>`;$("#vo").onclick=()=>saiSala()}
+function telaFalha(txt){app.innerHTML=`<div class="fim">${esc(txt)}<div class="linha-b"><button class="btn" id="tn">Tentar de novo</button><button class="btn sec" id="vo">Voltar</button></div></div>`;
+ $("#tn").onclick=async()=>{const S=SALA;if(!S)return home();S.tent=0;telaEntrando(S.cod);try{await sbCliente();conecta()}catch(e){telaFalha(txt)}};$("#vo").onclick=()=>saiSala()}
+async function conecta(){const S=SALA;if(!S||!SBC)return;clearTimeout(S.rt);S.rt=0;const g=++S.g;S.ok=false;S.ch=null;S.trk="";pilula();const vale=()=>SALA===S&&S.g===g;
+ await tiraCanal(canalDe(S.cod));if(!vale())return;
+ if(S.tent>=2){try{SBC.realtime.disconnect()}catch(e){}LOBBY_OK=false;religaLobby(3000);await espera(150);if(!vale())return}
+ const ch=S.ch=SBC.channel(canalDe(S.cod),{config:{presence:{key:UID},broadcast:{self:true}}});
+ ch.on("presence",{event:"sync"},()=>{if(vale())presenca(ch.presenceState())});
+ ch.on("broadcast",{event:"ev"},({payload:e})=>{if(vale())recebe(e)});
+ S.lim=setTimeout(()=>{if(vale()&&!S.ok)caiu(S,g)},9000);
+ try{ch.subscribe(s=>{if(!vale())return;
+  if(s==="SUBSCRIBED"){clearTimeout(S.lim);clearTimeout(S.rt);S.rt=0;S.ok=true;S.tent=0;S.trk="";pilula();avisaPresenca();S.fila.forEach(x=>x.q=0);envia({tipo:"pede"});setTimeout(()=>{if(vale()&&S.ok)daEstado()},700); // quem volta também entrega o placar que tem
+   if(!S.entrou){S.entrou=true;ligaLobby();telaSala()}else atualizaSala();anunciaLobby()}
+  else caiu(S,g)})}catch(e){caiu(S,g)}}
+function caiu(S,g){if(SALA!==S||S.g!==g||S.rt)return;clearTimeout(S.lim);S.ok=false;S.tent++;pilula();atualizaSala();
+ if(!S.entrou&&S.tent>=4)return telaFalha("A sala não respondeu. Confira a internet e tente de novo.");
+ S.rt=setTimeout(()=>{S.rt=0;conecta()},Math.min(10000,700*2**(S.tent-1))+Math.random()*400)}
+// faixa de conexão: aparece só se a queda durar mais de 1,5 s, sem tirar ninguém do jogo
+let PIL=0;function pilula(){const mostra=()=>{PIL=0;let e=$("#pilula");const cai=SALA&&SALA.entrou&&!SALA.ok;if(!cai){if(e)e.remove();return}if(!e){e=document.createElement("div");e.id="pilula";e.textContent="Reconectando à sala… seu jogo continua";document.body.appendChild(e)}};if(SALA&&SALA.entrou&&!SALA.ok){if(!PIL)PIL=setTimeout(mostra,1500)}else{clearTimeout(PIL);mostra()}}
+function presenca(st){const S=SALA,ag=Date.now();const on={};for(const [k,v] of Object.entries(st))if(v.length)on[k]=v[v.length-1];
+ on[UID]={n:meuNome(),t:meuT(),desde:S.desde,st:S.meuSt};
+ for(const [k,v] of Object.entries(on)){S.vis[k]={n:v.n,t:v.t,desde:v.desde,st:v.st,q:ag,fora:0};const p=S.pl[k]=S.pl[k]||{n:v.n,t:v.t,tot:0,r:{}};p.n=v.n;p.t=v.t}
+ for(const [k,v] of Object.entries(S.vis))if(!on[k]&&!v.fora)v.fora=ag;
+ arruma()}
+function arruma(){const S=SALA;if(!S)return;const ag=Date.now();for(const [k,v] of Object.entries(S.vis))if(v.fora&&k!==UID&&ag-v.fora>GRACA)delete S.vis[k];
+ S.membros=S.vis;const hs=Object.entries(S.vis).sort((a,b)=>a[1].desde-b[1].desde||(a[0]<b[0]?-1:1));if(hs.length){S.souHost=hs[0][0]===UID;S.hostNome=hs[0][1].n}
+ anunciaLobby();atualizaSala()}
+// meu estado na presença: só quando muda
+function status(st){if(!SALA)return;SALA.meuSt=st;if(SALA.vis[UID])SALA.vis[UID].st=st;avisaPresenca()}
+function avisaPresenca(){const S=SALA;if(!S||!S.ok||!S.ch)return;clearTimeout(S.pt);const o={n:meuNome(),t:meuT(),desde:S.desde,st:S.meuSt},sig=JSON.stringify(o);if(sig===S.trk)return;
+ const falta=1500-(Date.now()-(S.pq||0));if(falta>0&&S.trk){S.pt=setTimeout(avisaPresenca,falta);return}
+ S.pq=Date.now();S.trk=sig;const ch=S.ch;Promise.resolve(ch.track(o)).then(r=>{if(r!=="ok"&&SALA===S&&S.ch===ch&&S.ok){S.trk="";S.pt=setTimeout(avisaPresenca,2500)}}).catch(()=>{})}
+// envio com garantia: só sai da fila quando o servidor devolve o eco
+function envia(e){const S=SALA;if(!S)return;e.i=UID+"-"+Date.now().toString(36)+"-"+(++S.n);if(e.tipo==="pede")S.fila=S.fila.filter(x=>x.e.tipo!=="pede");S.fila.push({e,q:0,n:0});escoa()}
+function solta(e){const S=SALA;if(S&&S.ok&&S.ch)try{Promise.resolve(S.ch.send({type:"broadcast",event:"ev",payload:e})).catch(()=>{})}catch(x){}}
+function escoa(){const S=SALA;if(!S||!S.ok)return;const ag=Date.now();for(const x of S.fila){if(ag-x.q<3000)continue;if(x.n>=3){x.n=0;x.q=0;return caiu(S,S.g)}x.n++;x.q=ag;solta(x.e)}}
+setInterval(()=>{if(!SALA)return;escoa();if(Object.values(SALA.vis).some(v=>v.fora&&Date.now()-v.fora>GRACA))arruma()},1500);
+// voltou para o app (foi no WhatsApp chamar a galera, bloqueou a tela, trocou de rede)
+let SUMIU=0;const acorda=()=>{const S=SALA;if(!S||!SBC)return;if(!S.ok){S.tent=0;return conecta()}S.fila.forEach(x=>{x.q=0;x.n=0});envia({tipo:"pede"})};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)SUMIU=Date.now();else{if(Date.now()-SUMIU>3000)acorda();if(!LOBBY_OK&&LOBBY)religaLobby(500)}});
+addEventListener("online",()=>acorda());addEventListener("pageshow",e=>{if(e.persisted)acorda()});
+const somaPl=p=>{p.tot=Object.values(p.r||{}).reduce((a,b)=>a+b,0)};
+function daEstado(){const S=SALA;if(!S||!S.rodada&&!Object.values(S.pl).some(p=>p.tot))return;solta({tipo:"estado",de:UID,rodada:S.rodada,jogo:S.jogo,seed:S.seed,pl:S.pl,cfg:S.cfg,vv:S.vv})}
+function recebe(e){const S=SALA;if(!S||!e)return;
+ if(e.i){S.fila=S.fila.filter(x=>x.e.i!==e.i);if(S.ids.has(e.i))return;S.ids.add(e.i);if(S.ids.size>600)S.ids=new Set([...S.ids].slice(-300))}
+ if(e.tipo==="pede"){if(e.i&&e.i.startsWith(UID+"-"))return;clearTimeout(S.et);S.et=setTimeout(()=>{S.et=0;daEstado()},S.souHost?150:900+Math.random()*900);return}
+ if(e.tipo==="tchau"){if(e.uid!==UID){delete S.vis[e.uid];arruma()}return}
+ if(e.tipo==="estado"){if(e.de===UID)return;if(S.et&&e.rodada>=S.rodada){clearTimeout(S.et);S.et=0}
+  if(e.rodada>S.rodada){S.rodada=e.rodada;S.jogo=e.jogo;S.seed=e.seed;S.cfg=e.cfg||{};S.vv=e.vv||null}
+  else if(e.rodada===S.rodada&&e.vv&&S.vv&&e.vv.mov.length>S.vv.mov.length){S.vv.mov.push(...e.vv.mov.slice(S.vv.mov.length));if(window.__vv&&ATUAL&&ATUAL.id==="velha"&&RODJ===S.rodada)window.__vv()}
+  for(const [k,v] of Object.entries(e.pl||{})){const p=S.pl[k]=S.pl[k]||{n:v.n,t:v.t,tot:0,r:{}};for(const [r,x] of Object.entries(v.r||{}))if(p.r[r]==null)p.r[r]=x;somaPl(p)}salvaSala();atualizaSala()}
+ else if(e.tipo==="start"){if(e.rodada<=S.rodada)return;S.rodada=e.rodada;S.jogo=e.jogo;S.seed=e.seed;S.cfg=e.cfg||{};S.vv=e.jogo==="velha"?{jog:e.jog,mov:[],rodada:e.rodada}:null;S.comeca=0;salvaSala();status("jogando");anunciaLobby();abrir(e.jogo,"sala")}
+ else if(e.tipo==="vv"){if(!S.vv||e.rodada!==S.rodada)return;if(e.k!=null&&e.k>S.vv.mov.length)return envia({tipo:"pede"});if((e.k==null||e.k===S.vv.mov.length)&&S.vv.jog[S.vv.mov.length%2]===e.uid){S.vv.mov.push({uid:e.uid,i:e.i2,j:e.j,p:e.p,ok:e.ok});salvaSala();if(window.__vv&&ATUAL&&ATUAL.id==="velha"&&RODJ===S.rodada)window.__vv()}}
+ else if(e.tipo==="pts"){const p=S.pl[e.uid]=S.pl[e.uid]||{n:e.n,t:e.t,tot:0,r:{}};if(p.r[e.rodada]==null)p.r[e.rodada]=e.pts;somaPl(p);salvaSala();atualizaSala()}}
+function saiSala(semHome){const S=SALA;if(!S)return;if(S.ok)solta({tipo:"tchau",uid:UID});clearTimeout(S.rt);clearTimeout(S.lim);clearTimeout(S.pt);clearTimeout(S.et);S.g++;SALA=null;pilula();anunciaLobby();setTimeout(()=>{if(!SALA||SALA.cod!==S.cod)tiraCanal(canalDe(S.cod))},250);
+ try{localStorage.removeItem(SALVA)}catch(e){}history.replaceState(null,"",location.pathname);if(!semHome)home()}
 function placarSala(rod){const l=Object.entries(SALA.pl).map(([k,v])=>({k,...v,v:rod!=null?v.r[rod]:v.tot})).filter(x=>rod==null||x.v!=null||SALA.membros[x.k]).sort((a,b)=>(b.v??-1)-(a.v??-1));
  return`<table class="rk">${l.map((x,i)=>`<tr><td>${x.v!=null?i+1+".":"⏳"} ${x.t!=null?logo(x.t):""} ${esc(x.n)}${x.k===UID?" (você)":""}</td><td>${x.v!=null?x.v:"jogando"}</td></tr>`).join("")}</table>`}
 function barraSala(){return`<div class="sala-bar"><span class="ao-vivo"></span>SALA <span class="cod">${esc(SALA.cod)}</span><span class="mini">rodada ${SALA.rodada}</span><button class="btn sec" id="vsala">Voltar à sala</button></div>`}
-function atualizaSala(){if(!SALA)return;const v=$("#sala-viva");if(v)return telaSala();const r=$("#rk-sala");if(r)r.innerHTML=placarSala(SALA.rodada)}
-function telaSala(){if(!SALA)return home();ATUAL=null;paraTempo();$("#titulo").textContent="SALA "+SALA.cod;status("sala");
+let ATT=0;function atualizaSala(){clearTimeout(ATT);ATT=setTimeout(()=>{if(!SALA)return;if($("#sala-viva"))return pintaSala();const r=$("#rk-sala");if(r){const h=placarSala(RODJ||SALA.rodada);if(r.__h!==h){r.__h=h;r.innerHTML=h}}},120)}
+function telaSala(){if(!SALA)return home();if(!SALA.entrou)return telaEntrando(SALA.cod);ATUAL=null;paraTempo();$("#titulo").textContent="SALA "+SALA.cod;status("sala");SALA.html="";pintaSala();window.scrollTo(0,0)}
+function pintaSala(){
  const L=linkSala(SALA.cod);const txt=`Bora jogar na sala ${SALA.cod} dos Jogos do Loydão: ${L}`;
  const mem=Object.entries(SALA.membros).sort((a,b)=>a[1].desde-b[1].desde);
- app.innerHTML=`<div id="sala-viva"></div><section class="chao"><h2>SALA ${esc(SALA.cod)}</h2><p>Todo mundo aqui joga o mesmo sorteio. O placar soma as rodadas.</p>
+ const html=`<div id="sala-viva"></div><section class="chao"><h2>SALA ${esc(SALA.cod)}</h2><p>Todo mundo aqui joga o mesmo sorteio. O placar soma as rodadas.</p>
   <div class="entrar"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener" style="text-decoration:none">Chamar no WhatsApp</a><button class="btn sec" id="cop">Copiar link</button>${navigator.share?`<button class="btn sec" id="shr">Compartilhar</button>`:""}</div>
   <p class="mini" style="color:#fff;margin-top:6px">${esc(L)}</p></section>
   <h3 class="titulo-j" style="text-align:left">NA SALA (${mem.length})</h3>
-  <div class="membros">${mem.map(([k,v],i)=>`<span class="membro ${i===0?"host":""}">${v.t!=null?logo(v.t):""}${esc(v.n)}${i===0?" 👑":""}<span class="st">${v.st==="jogando"?"jogando":v.st==="fim"?"terminou":"na sala"}</span></span>`).join("")}</div>
+  <div class="membros">${mem.map(([k,v],i)=>`<span class="membro ${i===0?"host":""}">${v.t!=null?logo(v.t):""}${esc(v.n)}${i===0?" 👑":""}<span class="st">${v.fora?"voltando…":v.st==="jogando"?"jogando":v.st==="fim"?"terminou":"na sala"}</span></span>`).join("")}</div>
   ${SALA.souHost?`<h3 class="titulo-j" style="text-align:left">ESCOLHE O JOGO ${SALA.rodada?"DA PRÓXIMA RODADA":""}</h3>${chipsCfg(CFGU)}<div class="msg" id="msgs"></div><div class="lista">${JOGOS.map(j=>`<button class="jcard" data-sj="${j.id}"><b>${j.n}</b><span>${j.d}</span></button>`).join("")}</div>`
    :`<div class="fim" style="margin-top:8px">${SALA.ok?`Esperando ${esc(SALA.hostNome||"o dono da sala")} 👑 escolher o jogo…`:"Conectando…"}</div>`}
-  ${SALA.rodada?`<h3 class="titulo-j" style="text-align:left;margin-top:14px">PLACAR GERAL</h3>${placarSala(null)}${SALA.jogo&&(SALA.pl[UID]||{r:{}}).r[SALA.rodada]==null?`<div class="linha-b"><button class="btn sec" id="rej">Jogar a rodada ${SALA.rodada} (${esc(JOGOS.find(j=>j.id===SALA.jogo).n)})</button></div>`:""}`:""}
+  ${SALA.rodada?`<h3 class="titulo-j" style="text-align:left;margin-top:14px">PLACAR GERAL</h3>${placarSala(null)}${SALA.jogo&&(SALA.pl[UID]||{r:{}}).r[SALA.rodada]==null?`<div class="linha-b"><button class="btn" id="rej">Jogar a rodada ${SALA.rodada} (${esc(JOGOS.find(j=>j.id===SALA.jogo).n)})</button></div>`:""}`:""}
   <div class="linha-b"><button class="btn sec" id="sair">Sair da sala</button></div>`;
+ if(html===SALA.html&&$("#sala-viva"))return;SALA.html=html;app.innerHTML=html;
  $("#cop").onclick=async()=>{try{await navigator.clipboard.writeText(L);$("#cop").textContent="Copiado!"}catch(e){prompt("Copie o link:",L)}};
  if($("#shr"))$("#shr").onclick=()=>navigator.share({title:"Jogos do Loydão",text:txt,url:L}).catch(()=>{});
  $("#sair").onclick=()=>saiSala();
  if($("#rej"))$("#rej").onclick=()=>{status("jogando");abrir(SALA.jogo,"sala")};
- app.querySelectorAll("[data-dif]").forEach(b=>b.onclick=()=>{CFGU.dif=b.dataset.dif;salvaCfg();telaSala()});
- app.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{CFGU.timer=+b.dataset.tm;salvaCfg();telaSala()});
- app.querySelectorAll("[data-sj]").forEach(b=>b.onclick=()=>{const r=SALA.rodada+1,jg=b.dataset.sj;let jog=null;
-  if(jg==="velha"){const out=Object.keys(SALA.membros).filter(k=>k!==UID);if(!out.length){const m=$("#msgs");m.className="msg no";m.textContent="O Jogo da Velha precisa de 2 na sala.";m.scrollIntoView({block:"center"});return}
+ app.querySelectorAll("[data-dif]").forEach(b=>b.onclick=()=>{CFGU.dif=b.dataset.dif;salvaCfg();pintaSala()});
+ app.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{CFGU.timer=+b.dataset.tm;salvaCfg();pintaSala()});
+ app.querySelectorAll("[data-sj]").forEach(b=>b.onclick=()=>{const aviso=x=>{const m=$("#msgs");if(m){m.className="msg no";m.textContent=x;m.scrollIntoView({block:"center"})}};if(!SALA.ok)return aviso("Reconectando à sala. Tenta em alguns segundos.");if(SALA.comeca&&Date.now()-SALA.comeca<5000)return;const r=SALA.rodada+1,jg=b.dataset.sj;let jog=null;
+  if(jg==="velha"){const out=Object.keys(SALA.membros).filter(k=>k!==UID&&!SALA.membros[k].fora);if(!out.length){const m=$("#msgs");m.className="msg no";m.textContent="O Jogo da Velha precisa de 2 na sala.";m.scrollIntoView({block:"center"});return}
    const ult=SALA.ultVelha;const cand=out.filter(k=>k!==ult);const ad=(cand.length?cand:out)[Math.floor(Math.random()*(cand.length?cand:out).length)];SALA.ultVelha=ad;jog=Math.random()<.5?[UID,ad]:[ad,UID]}
-  envia({tipo:"start",jogo:jg,rodada:r,jog,cfg:{dif:CFGU.dif,timer:CFGU.timer},seed:SALA.cod+"|"+r+"|"+Math.random().toString(36).slice(2,8)})})}
+  SALA.comeca=Date.now();b.style.opacity=.6;envia({tipo:"start",jogo:jg,rodada:r,jog,cfg:{dif:CFGU.dif,timer:CFGU.timer},seed:SALA.cod+"|"+r+"|"+Math.random().toString(36).slice(2,8)})})}
 
 {const q=new URLSearchParams(location.search).get("sala");if(q)entraSala(q);else home()}
 </script>
