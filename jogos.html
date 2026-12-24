@@ -93,6 +93,8 @@ main{max-width:720px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-rig
 .escolhas button.x{opacity:.35;text-decoration:line-through}
 .ops4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}.ops4 button{background:var(--card);border:3px solid #000;box-shadow:4px 4px 0 #000;border-radius:14px;padding:12px 8px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;min-width:0;color:var(--texto)}
 .ops4 .logo{width:34px;height:34px}.ops4 b{font-family:var(--display);font-weight:400;font-size:21px;line-height:1}.ops4 span{font-weight:700;color:var(--amarelo);font-size:16px}.ops4 .certo{border-color:var(--verde)}.ops4 .errado{opacity:.4;border-color:var(--perigo)}.ops4 .errado b{text-decoration:line-through}
+.grid3{scroll-margin-top:84px}.grid3 .g.vendo{border-color:#fff;box-shadow:0 0 0 2px #fff}.grid3 .g.vazia{cursor:pointer}
+.opcs{background:var(--card);border:2px solid #fff;border-radius:12px;padding:10px;margin:12px auto 0;max-width:520px;text-align:center}.opcs h3{font-family:var(--display);font-weight:400;font-size:24px;line-height:1;margin:0;color:var(--amarelo)}.opcs p{margin:4px 0 10px;font-weight:700;font-size:15px}.opcs p i{font-style:normal;color:var(--amarelo)}.opcs .elj{background:#000}.opcs .elj.meu{border-color:var(--verde)}.opcs .btn{margin-top:10px}
 .elenco{scroll-margin-top:118px;margin-top:6px}.elenco .titulo-j{margin:0}.elenco .titulo-j .logo{width:26px;height:26px}.elenco .mini{text-align:center;margin:2px 0 8px}
 .elg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.elj{background:var(--card);border:2px solid #000;border-radius:10px;padding:6px 4px;text-align:center;min-width:0;display:flex;flex-direction:column;align-items:center}.elf{position:relative;display:block;width:100%;height:50px;overflow:hidden}.elf .av{width:100%;height:50px}.elf img,.elf .esc{height:50px;width:auto;max-width:100%;object-fit:contain}.elf em{position:absolute;left:0;bottom:0;background:#000;color:var(--amarelo);font-style:normal;font-weight:700;font-size:12px;padding:1px 5px;border-radius:6px}
 .elj b{font-size:13px;line-height:1.15;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.elj small{font-size:11px;color:var(--apagado)}
@@ -587,6 +589,14 @@ function montaGrade(){const lin=["time","carreira","draft"],col=["carreira","tim
   const tc=shuf(col);for(let i=0;i<3;i++){const op=CATS.filter(x=>x.tipo===tc[i]&&okc(x)&&!L.includes(x)&&!C.includes(x));C.push(pick(op))}
   const resp=L.map(a=>C.map(b=>[...a.set].filter(p=>b.set.has(p))));
   if(resp.every(r=>r.every(x=>x.length>=2)))return{L,C,resp}}return null}
+// fim da Grade / Velha: painel com todos os jogadores que cabiam na casa tocada (abre na primeira que faltou)
+function painelOpcoes(area,G,cel){const gr=area.querySelector(".grid3");if(!gr)return;const el=document.createElement("div");el.className="opcs";gr.after(el);
+ const dica=area.querySelector("p.mini");if(dica)dica.textContent="Toque em qualquer casa para ver quem cabia nela.";
+ const casas=[...gr.querySelectorAll(".g")];const mostra=(k,todas)=>{const i=Math.floor(k/3),j=k%3,l=G.resp[i][j].slice().sort((a,b)=>(b===cel[k])-(a===cel[k])||(melhorRk[a]||9999)-(melhorRk[b]||9999)),v=todas?l:l.slice(0,12);
+  casas.forEach((c,x)=>c.classList.toggle("vendo",x===k));
+  el.innerHTML=`<h3>${l.length} ${l.length===1?"opção":"opções"}</h3><p>${esc(G.L[i].txt)} <i>e</i> ${esc(G.C[j].txt)}</p><div class="elg">${v.map(p=>`<div class="elj ${p===cel[k]?"meu":""}"><span class="elf">${foto(p)}</span><b>${esc((l.filter(q=>apelido(q)===apelido(p)).length>1?nome(p)[0]+". ":"")+apelido(p))}</b></div>`).join("")}</div>${v.length<l.length?`<button class="btn sec" id="mais">Ver todas as ${l.length}</button>`:""}`;
+  const m=el.querySelector("#mais");if(m)m.onclick=()=>mostra(k,true)};
+ casas.forEach((c,k)=>{c.disabled=false;c.style.cursor="pointer";c.onclick=()=>mostra(k)});const f=cel.findIndex(x=>x==null);mostra(f<0?0:f)}
 function jogoGrade(area){const G=montaGrade();const cel=[[null,null,null],[null,null,null],[null,null,null]];let sel=null,tent=CFG.dif==="facil"?13:CFG.dif==="dificil"?9:10;const usados=new Set();let acabou=false;
  const tela=(m,cl)=>{const fe=cel.flat().filter(x=>x!=null).length;
   area.innerHTML=`<div class="titulo-j">A <em>GRADE</em> <span class="placar">${fe}/9</span></div>
@@ -602,7 +612,7 @@ function jogoGrade(area){const G=montaGrade();const cel=[[null,null,null],[null,
   if(sel)caixaBusca($("#bx"),J.P.map((_,i)=>i),p=>{const [i,j]=sel;if(usados.has(p)){tela(`${nome(p)} já está na grade.`,"no");return}tent--;
    if(G.L[i].set.has(p)&&G.C[j].set.has(p)){cel[i][j]=p;usados.add(p);sel=null;const fe=cel.flat().filter(x=>x!=null).length;if(fe===9||tent<=0)return termina();tela(`${nome(p)}, boa!`,"ok")}
    else{if(tent<=0)return termina();tela(`${nome(p)} não cumpre as duas.`,"no")}},"Busque um jogador")};
- const termina=()=>{acabou=true;sel=null;const fe=cel.flat().filter(x=>x!=null).length;tela();fim(area,"grade",fe*2+(fe===9?tent+2:0),fe===9?"Grade completa!":`Fechou ${fe} de 9.`)};
+ const termina=()=>{acabou=true;sel=null;const fe=cel.flat().filter(x=>x!=null).length;tela();fim(area,"grade",fe*2+(fe===9?tent+2:0),fe===9?"Grade completa!":`Fechou ${fe} de 9.`);painelOpcoes(area,G,cel.flat());setTimeout(()=>{const g=area.querySelector(".grid3");if(g)g.scrollIntoView({behavior:"smooth",block:"start"})},60)};
  aoTempo(()=>{if(!acabou)termina()});
  tela()}
 
@@ -666,7 +676,7 @@ function jogoVelha(area){paraTempo();const el=$("#relogio");if(el)el.hidden=true
   ${G.L.map((l,i)=>`<div class="h" title="${esc(l.txt)}">${celCat(l)}</div>${G.C.map((c,j)=>{const k=i*3+j,p=E.b[k];if(p!=null)return`<div class="g feita q${E.quem[k]} ${E.lin&&E.lin.includes(k)?"lin":""}"><div class="ico fot">${foto(p)}</div><div class="band q${E.quem[k]}">${E.quem[k]?"◯":"✕"} ${esc(apelido(p))}</div></div>`;
    return`<button class="g ${sel&&sel[0]===i&&sel[1]===j?"on":""}" data-i="${i}" data-j="${j}" ${minha?"":"disabled"}></button>`}).join("")}`).join("")}</div>
   <p class="mini" style="text-align:center">Jogadas: ${V.mov.length}/${MAXM}. Três em linha ganha; se travar, ganha quem tiver mais casas.</p>`;
-  if(E.venc!=null){if(eu>=0){if(!mandou){mandou=true;const r=E.venc===-1?2:E.venc===eu?5:0;fim(area,"velha",r,E.venc===-1?"Empate.":E.venc===eu?"Você ganhou!":"Você perdeu.")}}
+  if(E.venc!=null){painelOpcoes(area,G,E.b);if(eu>=0){if(!mandou){mandou=true;const r=E.venc===-1?2:E.venc===eu?5:0;fim(area,"velha",r,E.venc===-1?"Empate.":E.venc===eu?"Você ganhou!":"Você perdeu.")}}
    else{const box=document.createElement("div");box.className="fim";box.innerHTML=`<b>${E.venc===-1?"EMPATE":esc(nm(V.jog[E.venc]))+" GANHOU"}</b><div class="linha-b"><button class="btn" id="vs3">Voltar à sala</button></div>`;area.appendChild(box);$("#vs3").onclick=telaSala}return}
   if(!minha)return;
   area.querySelectorAll(".g[data-i]").forEach(b=>b.onclick=()=>{sel=[+b.dataset.i,+b.dataset.j];tela(`${G.L[sel[0]].txt} + ${G.C[sel[1]].txt}`)});
