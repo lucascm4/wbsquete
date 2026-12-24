@@ -149,6 +149,17 @@ main{max-width:720px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-rig
 .membro{background:var(--card);border:2px solid #000;border-radius:20px;padding:4px 10px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:5px}
 .membro .st{font-size:11px;color:var(--apagado);font-weight:600}
 .membro.host{border-color:var(--amarelo)}
+.chao.compacta{padding:12px 14px;margin-bottom:10px}.chao.compacta p{font-size:16px}
+.btn.larga{width:100%;margin-top:10px;font-size:17px}
+.falta{margin:6px 0 0;font-weight:700;font-size:15px;overflow-wrap:anywhere}#rk-sala .falta{text-align:center;margin-top:10px}
+.rkg{table-layout:fixed;background:var(--card);border:2px solid var(--amarelo);border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.rkg th{font-size:12px;color:var(--apagado);padding:8px 6px;text-align:right;font-weight:700}.rkg th:first-child{text-align:left;font-family:var(--display);font-weight:400;font-size:18px;color:var(--amarelo);padding-left:10px}
+.rkg th:nth-child(2){width:86px}.rkg th:nth-child(3){width:58px;padding-right:12px}
+.rkg td{padding:8px 6px;font-size:14px;text-align:right}.rkg tr:last-child td{border-bottom:0}
+.rkg td:first-child{text-align:left;padding-left:10px;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rkg td:first-child i{display:inline-block;width:20px;font-style:normal;color:var(--apagado)}.rkg td:first-child .logo{margin-right:6px}
+.rkg td:nth-child(2){color:var(--apagado)}.rkg td.pt{color:var(--verde);font-weight:700}.rkg td:last-child{font-size:22px;padding-right:12px}.rkg tr.eu td{background:rgba(255,212,0,.1)}.rkg tr.eu td:first-child{color:var(--texto)}#msgs:empty{min-height:0;margin:4px 0}
+.trava{background:var(--card);border:2px dashed #55403f;border-radius:12px;padding:12px;margin-top:12px;text-align:center}.trava p{margin:4px 0 10px;color:var(--apagado)}.trava p:last-child{margin:0}
+.lista.dupla{grid-template-columns:1fr 1fr;gap:10px}.lista.dupla .jcard{min-height:58px;justify-content:center;padding:10px}.lista.dupla .jcard b{font-size:20px}
 .salas{display:grid;gap:8px;margin-bottom:14px}
 .salab{display:flex;align-items:center;gap:10px;background:#000;border:2px solid var(--amarelo);border-radius:12px;padding:10px;cursor:pointer;text-align:left;width:100%}
 .salab b{font-family:var(--display);font-weight:400;font-size:20px;color:var(--amarelo);letter-spacing:1px}
@@ -349,7 +360,8 @@ const chipsCfg=o=>`<div class="chips"><span class="gr">Dificuldade ${["facil","n
 const TEMPO={iv:0,fn:null,acabou:false,fim:0};
 function paraTempo(){clearInterval(TEMPO.iv);TEMPO.iv=0}
 function aoTempo(fn){TEMPO.fn=fn}
-function ligaTempo(seg){paraTempo();TEMPO.acabou=false;TEMPO.fn=null;const el=$("#relogio");if(!el)return;el.hidden=!seg;if(!seg)return;TEMPO.fim=Date.now()+seg*1000;
+function ligaTempo(seg){paraTempo();TEMPO.acabou=false;TEMPO.fn=null;const el=$("#relogio");if(!el)return;el.hidden=!seg;if(!seg)return;TEMPO.fim=Date.now()+seg*1000;rodaTempo(seg)}
+function rodaTempo(seg){paraTempo();
  const pinta=()=>{const r=Math.max(0,TEMPO.fim-Date.now()),sg=Math.ceil(r/1000);const e=$("#relogio");if(!e)return paraTempo();e.classList.toggle("fimq",sg<=10);e.querySelector("b").textContent=Math.floor(sg/60)+":"+String(sg%60).padStart(2,"0");e.querySelector("i").style.width=(r/(seg*10))+"%";
   if(r<=0){paraTempo();TEMPO.acabou=true;const a=$("#area");if(a)a.classList.add("tempo-fim");if(TEMPO.fn)try{TEMPO.fn()}catch(x){console.error("tempo",x)}}};
  pinta();TEMPO.iv=setInterval(pinta,250)}
@@ -377,8 +389,8 @@ function abrir(id,modo){const j=JOGOS.find(x=>x.id===id);ATUAL=j;if(modo)MODO=mo
  app.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{CFGU.timer=+b.dataset.tm;salvaCfg();abrir(id,"treino")});
  if(MODO==="dia"&&(LS[id]||{})[hoje()]!=null){paraTempo();$("#area").innerHTML=`<div class="fim"><b>${LS[id][hoje()]} pts</b>Você já jogou o desafio de hoje.<div id="rk"></div><div class="linha-b"><button class="btn" id="tre">Jogar no treino</button></div></div>`;$("#tre").onclick=()=>abrir(id,"treino");rankingHTML(id).then(h=>$("#rk").innerHTML=h);return}
  ligaTempo(CFG.timer);j.f($("#area"))}
-function fim(area,jogo,pontos,txt,detalhe){paraTempo();if(MODO==="sala"&&SALA){const box=document.createElement("div");box.className="fim";box.innerHTML=`<b>${pontos} pts</b>${txt||""}<h3 class="titulo-j">RODADA ${RODJ}</h3><div id="rk-sala">${placarSala(RODJ)}</div><div class="linha-b"><button class="btn" id="vs2">Voltar à sala</button></div>`;area.appendChild(box);
-  $("#vs2").onclick=telaSala;box.scrollIntoView({behavior:"smooth",block:"center"});envia({tipo:"pts",uid:UID,n:meuNome(),t:meuT(),rodada:RODJ,pts:pontos});status("fim");return}
+function fim(area,jogo,pontos,txt,detalhe){paraTempo();if(MODO==="sala"&&SALA){const box=document.createElement("div");box.className="fim";box.innerHTML=`<b>${pontos} pts</b>${txt||""}<div id="rk-sala">${placarSala()+faltaTxt()}</div><div class="linha-b"><button class="btn" id="vs2">Voltar à sala</button></div>`;area.appendChild(box);
+  $("#vs2").onclick=telaSala;box.scrollIntoView({behavior:"smooth",block:"center"});if(SALA.fech<RODJ)envia({tipo:"pts",uid:UID,n:meuNome(),t:meuT(),rodada:RODJ,pts:pontos});status("fim");return}
  const box=document.createElement("div");box.className="fim";box.innerHTML=`<b>${pontos} pts</b>${txt||""}<div id="rk"></div><div class="linha-b"><button class="btn" id="nov">${MODO==="dia"?"Jogar no treino":"Jogar de novo"}</button><button class="btn sec" id="vol">Outros jogos</button></div>`;area.appendChild(box);
  $("#nov").onclick=()=>abrir(jogo,"treino");$("#vol").onclick=home;box.scrollIntoView({behavior:"smooth",block:"center"});
  if(MODO==="dia"){registrar(jogo,pontos,detalhe).then(()=>rankingHTML(jogo)).then(h=>{const e=$("#rk");if(e)e.innerHTML=h})}}
@@ -692,13 +704,13 @@ function pedeNome(depois){if(meuNome())return depois();
    - todo evento fica na fila até voltar o eco do servidor; caiu, reconecta e reenvia (quem recebe ignora repetido);
    - ao entrar ou voltar, pede o estado para quem está na sala; o placar também fica guardado no aparelho. */
 const SALVA="wbs.jogos.sala",GRACA=90000;
-const salvaSala=()=>{if(!SALA)return;const{cod,desde,rodada,jogo,seed,cfg,vv,pl}=SALA;try{localStorage.setItem(SALVA,JSON.stringify({cod,desde,rodada,jogo,seed,cfg,vv,pl,q:Date.now()}))}catch(e){}};
+const salvaSala=()=>{if(!SALA)return;const{cod,desde,rodada,jogo,seed,cfg,vv,pl,fech}=SALA;try{localStorage.setItem(SALVA,JSON.stringify({cod,desde,rodada,jogo,seed,cfg,vv,pl,fech,q:Date.now()}))}catch(e){}};
 const salaGuardada=()=>{try{const s=JSON.parse(localStorage.getItem(SALVA)||"null");return s&&s.cod&&Date.now()-s.q<3*36e5?s:null}catch(e){return null}};
 const canalDe=c=>"wbs-sala2-"+c;
 async function entraSala(cod,criando){cod=String(cod).toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);if(!cod)return;
  pedeNome(async()=>{if(SALA&&SALA.cod===cod)return telaSala();if(SALA)saiSala(true);
   const g=salaGuardada(),v=g&&g.cod===cod?g:null;
-  const S=SALA={cod,desde:v?v.desde:Date.now(),membros:{},vis:{},souHost:!!criando,rodada:v?v.rodada:0,jogo:v?v.jogo:null,seed:v?v.seed:null,cfg:v?v.cfg:null,vv:v?v.vv:null,pl:v?v.pl||{}:{},ok:false,entrou:false,g:0,tent:0,fila:[],ids:new Set(),n:0,meuSt:"sala",trk:""};
+  const S=SALA={cod,desde:v?v.desde:Date.now(),membros:{},vis:{},souHost:!!criando,rodada:v?v.rodada:0,jogo:v?v.jogo:null,seed:v?v.seed:null,cfg:v?v.cfg:null,vv:v?v.vv:null,fech:v?v.fech||0:0,pl:v?v.pl||{}:{},ok:false,entrou:false,g:0,tent:0,fila:[],ids:new Set(),n:0,meuSt:"sala",trk:""};
   history.replaceState(null,"","?sala="+cod);telaEntrando(cod);
   try{await sbCliente()}catch(e){if(SALA===S)telaFalha("Não consegui ligar o modo ao vivo. Confira a internet.");return}
   if(SALA===S)conecta()})}
@@ -744,7 +756,7 @@ let SUMIU=0;const acorda=()=>{const S=SALA;if(!S||!SBC)return;if(!S.ok){S.tent=0
 document.addEventListener("visibilitychange",()=>{if(document.hidden)SUMIU=Date.now();else{if(Date.now()-SUMIU>3000)acorda();if(!LOBBY_OK&&LOBBY)religaLobby(500)}});
 addEventListener("online",()=>acorda());addEventListener("pageshow",e=>{if(e.persisted)acorda()});
 const somaPl=p=>{p.tot=Object.values(p.r||{}).reduce((a,b)=>a+b,0)};
-function daEstado(){const S=SALA;if(!S||!S.rodada&&!Object.values(S.pl).some(p=>p.tot))return;solta({tipo:"estado",de:UID,rodada:S.rodada,jogo:S.jogo,seed:S.seed,pl:S.pl,cfg:S.cfg,vv:S.vv})}
+function daEstado(){const S=SALA;if(!S||!S.rodada&&!Object.values(S.pl).some(p=>p.tot))return;solta({tipo:"estado",de:UID,rodada:S.rodada,jogo:S.jogo,seed:S.seed,pl:S.pl,cfg:S.cfg,vv:S.vv,fech:S.fech})}
 function recebe(e){const S=SALA;if(!S||!e)return;
  if(e.i){S.fila=S.fila.filter(x=>x.e.i!==e.i);if(S.ids.has(e.i))return;S.ids.add(e.i);if(S.ids.size>600)S.ids=new Set([...S.ids].slice(-300))}
  if(e.tipo==="pede"){if(e.i&&e.i.startsWith(UID+"-"))return;clearTimeout(S.et);S.et=setTimeout(()=>{S.et=0;daEstado()},S.souHost?150:900+Math.random()*900);return}
@@ -752,37 +764,58 @@ function recebe(e){const S=SALA;if(!S||!e)return;
  if(e.tipo==="estado"){if(e.de===UID)return;if(S.et&&e.rodada>=S.rodada){clearTimeout(S.et);S.et=0}
   if(e.rodada>S.rodada){S.rodada=e.rodada;S.jogo=e.jogo;S.seed=e.seed;S.cfg=e.cfg||{};S.vv=e.vv||null}
   else if(e.rodada===S.rodada&&e.vv&&S.vv&&e.vv.mov.length>S.vv.mov.length){S.vv.mov.push(...e.vv.mov.slice(S.vv.mov.length));if(window.__vv&&ATUAL&&ATUAL.id==="velha"&&RODJ===S.rodada)window.__vv()}
+  if((e.fech||0)>S.fech)fecharRodada(e.fech);
   for(const [k,v] of Object.entries(e.pl||{})){const p=S.pl[k]=S.pl[k]||{n:v.n,t:v.t,tot:0,r:{}};for(const [r,x] of Object.entries(v.r||{}))if(p.r[r]==null)p.r[r]=x;somaPl(p)}salvaSala();atualizaSala()}
- else if(e.tipo==="start"){if(e.rodada<=S.rodada)return;S.rodada=e.rodada;S.jogo=e.jogo;S.seed=e.seed;S.cfg=e.cfg||{};S.vv=e.jogo==="velha"?{jog:e.jog,mov:[],rodada:e.rodada}:null;S.comeca=0;salvaSala();status("jogando");anunciaLobby();abrir(e.jogo,"sala")}
+ else if(e.tipo==="start"){if(e.rodada<=S.rodada)return;S.rodada=e.rodada;S.jogo=e.jogo;S.seed=e.seed;S.cfg=e.cfg||{};S.vv=e.jogo==="velha"?{jog:e.jog,mov:[],rodada:e.rodada}:null;S.comeca=0;JV=null;salvaSala();status("jogando");anunciaLobby();abrir(e.jogo,"sala")}
+ else if(e.tipo==="fecha"){if(e.rodada===S.rodada)fecharRodada(e.rodada)}
  else if(e.tipo==="vv"){if(!S.vv||e.rodada!==S.rodada)return;if(e.k!=null&&e.k>S.vv.mov.length)return envia({tipo:"pede"});if((e.k==null||e.k===S.vv.mov.length)&&S.vv.jog[S.vv.mov.length%2]===e.uid){S.vv.mov.push({uid:e.uid,i:e.i2,j:e.j,p:e.p,ok:e.ok});salvaSala();if(window.__vv&&ATUAL&&ATUAL.id==="velha"&&RODJ===S.rodada)window.__vv()}}
  else if(e.tipo==="pts"){const p=S.pl[e.uid]=S.pl[e.uid]||{n:e.n,t:e.t,tot:0,r:{}};if(p.r[e.rodada]==null)p.r[e.rodada]=e.pts;somaPl(p);salvaSala();atualizaSala()}}
-function saiSala(semHome){const S=SALA;if(!S)return;if(S.ok)solta({tipo:"tchau",uid:UID});clearTimeout(S.rt);clearTimeout(S.lim);clearTimeout(S.pt);clearTimeout(S.et);S.g++;SALA=null;pilula();anunciaLobby();setTimeout(()=>{if(!SALA||SALA.cod!==S.cod)tiraCanal(canalDe(S.cod))},250);
+function saiSala(semHome){const S=SALA;if(!S)return;if(S.ok)solta({tipo:"tchau",uid:UID});clearTimeout(S.rt);clearTimeout(S.lim);clearTimeout(S.pt);clearTimeout(S.et);S.g++;SALA=null;JV=null;pilula();anunciaLobby();setTimeout(()=>{if(!SALA||SALA.cod!==S.cod)tiraCanal(canalDe(S.cod))},250);
  try{localStorage.removeItem(SALVA)}catch(e){}history.replaceState(null,"",location.pathname);if(!semHome)home()}
-function placarSala(rod){const l=Object.entries(SALA.pl).map(([k,v])=>({k,...v,v:rod!=null?v.r[rod]:v.tot})).filter(x=>rod==null||x.v!=null||SALA.membros[x.k]).sort((a,b)=>(b.v??-1)-(a.v??-1));
- return`<table class="rk">${l.map((x,i)=>`<tr><td>${x.v!=null?i+1+".":"⏳"} ${x.t!=null?logo(x.t):""} ${esc(x.n)}${x.k===UID?" (você)":""}</td><td>${x.v!=null?x.v:"jogando"}</td></tr>`).join("")}</table>`}
-function barraSala(){return`<div class="sala-bar"><span class="ao-vivo"></span>SALA <span class="cod">${esc(SALA.cod)}</span><span class="mini">rodada ${SALA.rodada}</span><button class="btn sec" id="vsala">Voltar à sala</button></div>`}
-let ATT=0;function atualizaSala(){clearTimeout(ATT);ATT=setTimeout(()=>{if(!SALA)return;if($("#sala-viva"))return pintaSala();const r=$("#rk-sala");if(r){const h=placarSala(RODJ||SALA.rodada);if(r.__h!==h){r.__h=h;r.innerHTML=h}}},120)}
-function telaSala(){if(!SALA)return home();if(!SALA.entrou)return telaEntrando(SALA.cod);ATUAL=null;paraTempo();$("#titulo").textContent="SALA "+SALA.cod;status("sala");SALA.html="";pintaSala();window.scrollTo(0,0)}
+/* rodada (23/12): placar geral no topo, jogo só troca quando todo mundo terminou, e dá para sair do jogo e continuar */
+let JV=null;// jogo pausado: {rod,nos,at,R,POOL,cfg,t}
+const euFiz=()=>((SALA.pl[UID]||{}).r||{})[SALA.rodada]!=null;
+const nomeJogo=id=>(JOGOS.find(j=>j.id===id)||{}).n||"";
+const nomes=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" e "+l[l.length-1];
+function pendentes(){const S=SALA;if(!S||!S.rodada||S.fech>=S.rodada)return[];return Object.entries(S.membros).filter(([k,v])=>!v.fora&&((S.pl[k]||{}).r||{})[S.rodada]==null&&(S.jogo==="velha"?!!S.vv&&S.vv.jog.includes(k):v.st==="jogando"||v.st==="pausa")).map(([k])=>k)}
+const nomeDe=k=>k===UID?"você":(SALA.membros[k]||SALA.pl[k]||{n:"?"}).n;
+function faltaTxt(){const f=pendentes();return`<p class="falta ${f.length?"":"ok"}">${f.length?`⏳ ${f.length>1?"Faltam":"Falta"} ${esc(nomes(f.sort((a,b)=>(a===UID)-(b===UID)).map(nomeDe)))}`:`✅ Rodada encerrada. ${SALA.souHost?"Escolha o próximo jogo.":esc(SALA.hostNome||"O dono")+" 👑 escolhe o próximo."}`}</p>`}
+function guardaJogo(){const S=SALA;if(!S||!ATUAL||MODO!=="sala"||ATUAL.id==="velha"||RODJ!==S.rodada||S.fech>=S.rodada||euFiz()||!$("#area"))return false;
+ JV={rod:RODJ,nos:[...app.childNodes],at:ATUAL,R,POOL,cfg:{...CFG}};if(CFG.timer&&!TEMPO.acabou)JV.t=setTimeout(()=>{if(JV&&SALA===S)continuaJogo()},Math.max(0,TEMPO.fim-Date.now()));return true}
+function continuaJogo(){const v=JV;JV=null;if(!v||!SALA||v.rod!==SALA.rodada)return telaSala();clearTimeout(v.t);MODO="sala";ATUAL=v.at;RODJ=v.rod;R=v.R;POOL=v.POOL;CFG.dif=v.cfg.dif;CFG.timer=v.cfg.timer;$("#titulo").textContent=v.at.n.toUpperCase();app.replaceChildren(...v.nos);window.scrollTo(0,0);status("jogando");if(CFG.timer)rodaTempo(CFG.timer)}
+function fecharRodada(r){const S=SALA;S.fech=Math.max(S.fech,r);if(JV){clearTimeout(JV.t);JV=null}salvaSala();if(ATUAL&&MODO==="sala"&&RODJ===r&&!euFiz())telaSala();else atualizaSala()}
+function placarSala(){const S=SALA,r=S.rodada,f=new Set(pendentes());const l=Object.entries(S.pl).map(([k,v])=>({k,...v,x:(v.r||{})[r],m:S.membros[k]})).filter(x=>x.m||x.tot).sort((a,b)=>(b.tot||0)-(a.tot||0)||(b.x??-1)-(a.x??-1));
+ const sit=x=>x.x!=null?"+"+x.x:!x.m?"saiu":x.m.fora?"voltando…":f.has(x.k)?(x.m.st==="pausa"?"pausou":"jogando"):"–";
+ return`<table class="rk rkg"><tr><th>PLACAR GERAL</th><th>Rodada ${r}</th><th>Total</th></tr>${l.map((x,i)=>`<tr class="${x.k===UID?"eu":""}"><td><i>${i+1}</i>${x.t!=null?logo(x.t):""}<span>${esc(x.n)}</span></td><td class="${x.x!=null?"pt":""}">${sit(x)}</td><td>${x.tot||0}</td></tr>`).join("")}</table>`}
+function barraSala(){return`<div class="sala-bar"><span class="ao-vivo"></span>SALA <span class="cod">${esc(SALA.cod)}</span><span class="mini">rodada ${SALA.rodada}</span><button class="btn sec" id="vsala">Sala e placar</button></div>`}
+let ATT=0;function atualizaSala(){clearTimeout(ATT);ATT=setTimeout(()=>{if(!SALA)return;if($("#sala-viva"))return pintaSala();const r=$("#rk-sala");if(r){const h=placarSala()+faltaTxt();if(r.__h!==h){r.__h=h;r.innerHTML=h}}},120)}
+function telaSala(){if(!SALA)return home();if(!SALA.entrou)return telaEntrando(SALA.cod);const pausou=guardaJogo();ATUAL=null;paraTempo();$("#titulo").textContent="SALA "+SALA.cod;status(pausou||(JV&&JV.rod===SALA.rodada)?"pausa":"sala");SALA.html="";pintaSala();window.scrollTo(0,0)}
 function pintaSala(){
  const L=linkSala(SALA.cod);const txt=`Bora jogar na sala ${SALA.cod} dos Jogos do Loydão: ${L}`;
  const mem=Object.entries(SALA.membros).sort((a,b)=>a[1].desde-b[1].desde);
- const html=`<div id="sala-viva"></div><section class="chao"><h2>SALA ${esc(SALA.cod)}</h2><p>Todo mundo aqui joga o mesmo sorteio. O placar soma as rodadas.</p>
-  <div class="entrar"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener" style="text-decoration:none">Chamar no WhatsApp</a><button class="btn sec" id="cop">Copiar link</button>${navigator.share?`<button class="btn sec" id="shr">Compartilhar</button>`:""}</div>
-  <p class="mini" style="color:#fff;margin-top:6px">${esc(L)}</p></section>
-  <h3 class="titulo-j" style="text-align:left">NA SALA (${mem.length})</h3>
-  <div class="membros">${mem.map(([k,v],i)=>`<span class="membro ${i===0?"host":""}">${v.t!=null?logo(v.t):""}${esc(v.n)}${i===0?" 👑":""}<span class="st">${v.fora?"voltando…":v.st==="jogando"?"jogando":v.st==="fim"?"terminou":"na sala"}</span></span>`).join("")}</div>
-  ${SALA.souHost?`<h3 class="titulo-j" style="text-align:left">ESCOLHE O JOGO ${SALA.rodada?"DA PRÓXIMA RODADA":""}</h3>${chipsCfg(CFGU)}<div class="msg" id="msgs"></div><div class="lista">${JOGOS.map(j=>`<button class="jcard" data-sj="${j.id}"><b>${j.n}</b><span>${j.d}</span></button>`).join("")}</div>`
-   :`<div class="fim" style="margin-top:8px">${SALA.ok?`Esperando ${esc(SALA.hostNome||"o dono da sala")} 👑 escolher o jogo…`:"Conectando…"}</div>`}
-  ${SALA.rodada?`<h3 class="titulo-j" style="text-align:left;margin-top:14px">PLACAR GERAL</h3>${placarSala(null)}${SALA.jogo&&(SALA.pl[UID]||{r:{}}).r[SALA.rodada]==null?`<div class="linha-b"><button class="btn" id="rej">Jogar a rodada ${SALA.rodada} (${esc(JOGOS.find(j=>j.id===SALA.jogo).n)})</button></div>`:""}`:""}
+ const S=SALA,f=pendentes(),jogoN=esc(nomeJogo(S.jogo));
+ const botoes=`<a class="btn" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener" style="text-decoration:none">${S.rodada?"Chamar":"Chamar no WhatsApp"}</a><button class="btn sec" id="cop">Copiar link</button>`;
+ const topo=S.rodada?`<section class="chao compacta"><h2>RODADA ${S.rodada}</h2><p>${jogoN}</p>${faltaTxt()}
+   ${JV&&JV.rod===S.rodada?`<button class="btn larga" id="cont">▶ Continuar meu jogo</button>`:!euFiz()&&S.fech<S.rodada&&S.jogo&&(S.jogo!=="velha"||f.length)?`<button class="btn larga" id="rej">${S.jogo==="velha"?(S.vv&&S.vv.jog.includes(UID)?"▶ Voltar ao jogo":"Assistir ao jogo"):"▶ Jogar esta rodada"}</button>`:""}</section>${placarSala()}`
+  :`<section class="chao"><h2>SALA ${esc(S.cod)}</h2><p>Todo mundo aqui joga o mesmo sorteio. O placar soma as rodadas.</p><div class="entrar">${botoes}</div><p class="mini" style="color:#fff;margin-top:6px">${esc(L)}</p></section>`;
+ const estMem=(k,v)=>v.fora?"voltando…":f.includes(k)?(v.st==="pausa"?"pausou":"jogando"):S.rodada&&((S.pl[k]||{}).r||{})[S.rodada]!=null?"terminou":v.st==="jogando"&&S.jogo==="velha"?"assistindo":"na sala";
+ const membros=`<h3 class="titulo-j" style="text-align:left;margin-top:14px">NA SALA (${mem.length})</h3>
+  <div class="membros">${mem.map(([k,v],i)=>`<span class="membro ${i===0?"host":""}">${v.t!=null?logo(v.t):""}${esc(v.n)}${i===0?" 👑":""}<span class="st">${estMem(k,v)}</span></span>`).join("")}</div>`;
+ const escolhe=S.souHost?(f.length?`<div class="trava"><b>🔒 Próximo jogo</b><p>Libera quando todo mundo terminar.</p><button class="btn sec" id="enc">Encerrar a rodada agora</button></div>`
+   :`<h3 class="titulo-j" style="text-align:left">${S.rodada?"PRÓXIMO JOGO":"ESCOLHA O JOGO"}</h3>${chipsCfg(CFGU)}<div class="msg" id="msgs"></div><div class="lista dupla">${JOGOS.map(j=>`<button class="jcard" data-sj="${j.id}"><b>${j.n}</b></button>`).join("")}</div>`)
+   :f.length?"":`<div class="trava"><p>${S.ok?`Esperando ${esc(S.hostNome||"o dono da sala")} 👑 escolher o jogo…`:"Conectando…"}</p></div>`;
+ const html=`<div id="sala-viva"></div>${topo}${S.rodada?escolhe+membros:membros+escolhe}
+  ${S.rodada?`<div class="entrar" style="justify-content:center">${botoes}</div>`:""}
   <div class="linha-b"><button class="btn sec" id="sair">Sair da sala</button></div>`;
  if(html===SALA.html&&$("#sala-viva"))return;SALA.html=html;app.innerHTML=html;
  $("#cop").onclick=async()=>{try{await navigator.clipboard.writeText(L);$("#cop").textContent="Copiado!"}catch(e){prompt("Copie o link:",L)}};
- if($("#shr"))$("#shr").onclick=()=>navigator.share({title:"Jogos do Loydão",text:txt,url:L}).catch(()=>{});
+ if($("#cont"))$("#cont").onclick=continuaJogo;
+ if($("#enc"))$("#enc").onclick=()=>{const b=$("#enc");if(b.dataset.c){envia({tipo:"fecha",rodada:SALA.rodada});b.textContent="Encerrando…";return}b.dataset.c=1;b.textContent="Quem não terminou fica sem ponto. Toque de novo";setTimeout(()=>{if(b.isConnected&&b.textContent!=="Encerrando…"){delete b.dataset.c;b.textContent="Encerrar a rodada agora"}},5000)};
  $("#sair").onclick=()=>saiSala();
  if($("#rej"))$("#rej").onclick=()=>{status("jogando");abrir(SALA.jogo,"sala")};
  app.querySelectorAll("[data-dif]").forEach(b=>b.onclick=()=>{CFGU.dif=b.dataset.dif;salvaCfg();pintaSala()});
  app.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{CFGU.timer=+b.dataset.tm;salvaCfg();pintaSala()});
- app.querySelectorAll("[data-sj]").forEach(b=>b.onclick=()=>{const aviso=x=>{const m=$("#msgs");if(m){m.className="msg no";m.textContent=x;m.scrollIntoView({block:"center"})}};if(!SALA.ok)return aviso("Reconectando à sala. Tenta em alguns segundos.");if(SALA.comeca&&Date.now()-SALA.comeca<5000)return;const r=SALA.rodada+1,jg=b.dataset.sj;let jog=null;
+ app.querySelectorAll("[data-sj]").forEach(b=>b.onclick=()=>{const aviso=x=>{const m=$("#msgs");if(m){m.className="msg no";m.textContent=x;m.scrollIntoView({block:"center"})}};if(pendentes().length)return pintaSala();if(!SALA.ok)return aviso("Reconectando à sala. Tenta em alguns segundos.");if(SALA.comeca&&Date.now()-SALA.comeca<5000)return;const r=SALA.rodada+1,jg=b.dataset.sj;let jog=null;
   if(jg==="velha"){const out=Object.keys(SALA.membros).filter(k=>k!==UID&&!SALA.membros[k].fora);if(!out.length){const m=$("#msgs");m.className="msg no";m.textContent="O Jogo da Velha precisa de 2 na sala.";m.scrollIntoView({block:"center"});return}
    const ult=SALA.ultVelha;const cand=out.filter(k=>k!==ult);const ad=(cand.length?cand:out)[Math.floor(Math.random()*(cand.length?cand:out).length)];SALA.ultVelha=ad;jog=Math.random()<.5?[UID,ad]:[ad,UID]}
   SALA.comeca=Date.now();b.style.opacity=.6;envia({tipo:"start",jogo:jg,rodada:r,jog,cfg:{dif:CFGU.dif,timer:CFGU.timer},seed:SALA.cod+"|"+r+"|"+Math.random().toString(36).slice(2,8)})})}
