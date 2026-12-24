@@ -91,6 +91,11 @@ main{max-width:720px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-rig
 .escolhas button{border:2px solid #000;background:#2a1c1a;border-radius:10px;padding:6px 10px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
 .escolhas button.on{background:var(--amarelo);color:#000}
 .escolhas button.x{opacity:.35;text-decoration:line-through}
+.ops4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}.ops4 button{background:var(--card);border:3px solid #000;box-shadow:4px 4px 0 #000;border-radius:14px;padding:12px 8px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;min-width:0;color:var(--texto)}
+.ops4 .logo{width:34px;height:34px}.ops4 b{font-family:var(--display);font-weight:400;font-size:21px;line-height:1}.ops4 span{font-weight:700;color:var(--amarelo);font-size:16px}.ops4 .certo{border-color:var(--verde)}.ops4 .errado{opacity:.4;border-color:var(--perigo)}.ops4 .errado b{text-decoration:line-through}
+.elenco{scroll-margin-top:118px;margin-top:6px}.elenco .titulo-j{margin:0}.elenco .titulo-j .logo{width:26px;height:26px}.elenco .mini{text-align:center;margin:2px 0 8px}
+.elg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.elj{background:var(--card);border:2px solid #000;border-radius:10px;padding:6px 4px;text-align:center;min-width:0;display:flex;flex-direction:column;align-items:center}.elf{position:relative;display:block;width:100%;height:50px;overflow:hidden}.elf .av{width:100%;height:50px}.elf img,.elf .esc{height:50px;width:auto;max-width:100%;object-fit:contain}.elf em{position:absolute;left:0;bottom:0;background:#000;color:var(--amarelo);font-style:normal;font-weight:700;font-size:12px;padding:1px 5px;border-radius:6px}
+.elj b{font-size:13px;line-height:1.15;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.elj small{font-size:11px;color:var(--apagado)}
 .escolhas img{width:22px;height:22px;object-fit:contain}
 .dica{background:#000;border-left:4px solid var(--amarelo);padding:8px 10px;border-radius:8px;margin-bottom:6px}
 .atual{display:flex;align-items:center;gap:12px;background:#000;border:3px solid var(--amarelo);border-radius:14px;padding:10px}
@@ -491,20 +496,22 @@ function jogoSquad(area){const alvos=[];for(let s=0;s<5;s++)for(let t=0;t<15;t++
  const tab=J.TAB.find(r=>r[0]===A.s&&r[1]===A.t);const d1=J.D.filter(d=>d[0]===A.s&&d[3]===A.t&&d[2]<=3);
  const ord=A.m.slice().sort((x,y)=>rk(x,A.s)-rk(y,A.s));
  const dicas=[tab?`Campanha na temporada regular: ${tab[2]}-${tab[3]}${tab[4]?"-"+tab[4]:""}.`:`Temporada em andamento.`,`Picks dos 3 primeiros rounds: ${d1.length?d1.sort((a,b)=>a[1]-b[1]).map(d=>"#"+d[1]).join(", "):"nenhum desse time"}.`,`Um jogador do elenco: ${nome(ord[Math.floor(ord.length/2)])}.`,`O melhor do elenco: ${nome(ord[0])}.`];
- let tent=0,errT=new Set(),errS=new Set(),selT=null,selS=null,acabou=false;const max=5;
- const times=[...new Set(alvos.map(a=>a.t))];
- const tela=()=>{area.innerHTML=`<div class="cab"><h3>Que elenco é esse?</h3><div class="placar">${tent}/${max}</div></div><p class="mini">Jogadores que fizeram 15+ jogos pelo time (8+ em 26/27) naquela temporada, por faixa de rank ESPN da temporada.</p>
+ // 4 opções, cada uma time + temporada. Metade das vezes 2 times x 2 temporadas, senão 4 bem diferentes: as opções não entregam a resposta
+ const tem=(a,b)=>alvos.find(x=>x.t===a&&x.s===b),ops=(()=>{if(R()<.5)for(const o of shuf(alvos)){if(o.t===A.t||o.s===A.s)continue;const u=tem(A.t,o.s),v=tem(o.t,A.s);if(u&&v)return shuf([A,u,v,o])}
+  const l=[A];for(const o of shuf(alvos))if(l.length<4&&!l.some(x=>x.t===o.t||x===o)&&l.filter(x=>x.s===o.s).length<2)l.push(o);return shuf(l)})();
+ dicas.unshift(dicas.splice(2,1)[0]); // começa com um jogador do elenco na mesa
+ let tent=0,acabou=false;const max=3,PT=[5,3,1],err=new Set(),rot=o=>`${tn(o.t)} ${SL[o.s]}`;
+ const jogos=p=>J.S.filter(r=>r[0]===p&&r[1]===A.s&&r[2]===A.t).reduce((a,r)=>a+r[3],0);
+ const elenco=()=>`<div class="elenco" id="elen"><h3 class="titulo-j">${logo(A.t)} ELENCO DO ${esc(tn(A.t).toUpperCase())} ${SL[A.s]}</h3><p class="mini">Rank ESPN da temporada e jogos pelo time.</p><div class="elg">${ord.map(p=>{const r=rk(p,A.s);return`<div class="elj"><span class="elf">${foto(p)}<em>${r<9999?"#"+r:"–"}</em></span><b>${esc(apelido(p))}</b><small>${jogos(p)} j</small></div>`}).join("")}</div></div>`;
+ const tela=()=>{area.innerHTML=`<div class="cab"><h3>Que elenco é esse?</h3><div class="placar">${Math.min(tent,max)}/${max}</div></div><p class="mini">Jogadores que fizeram 15+ jogos pelo time (8+ em 26/27) naquela temporada, por faixa de rank ESPN da temporada.</p>
   <div class="fatias">${cont.map((c,i)=>`<div class="fatia"><span>${fn[i]}</span><div class="barra"><i style="width:${mx?c/mx*100:0}%"></i></div><b>${c}</b></div>`).join("")}</div>
-  ${dicas.slice(0,tent).map(d=>`<div class="dica">${esc(d)}</div>`).join("")}
-  <p class="mini">Time</p><div class="escolhas">${times.map(t=>`<button data-t="${t}" class="${selT===t?"on":""} ${errT.has(t)?"x":""}">${logo(t)}${tn(t)}</button>`).join("")}</div>
-  <p class="mini">Temporada</p><div class="escolhas">${SL.map((s,i)=>`<button data-s="${i}" class="${selS===i?"on":""} ${errS.has(i)?"x":""}">${s}</button>`).join("")}</div>
-  <div class="linha-b"><button class="btn" id="chu" ${selT==null||selS==null||acabou?"disabled":""}>Chutar</button></div><div class="msg"></div>`;
-  area.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{if(!acabou){selT=+b.dataset.t;tela()}});area.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{if(!acabou){selS=+b.dataset.s;tela()}});
-  $("#chu").onclick=()=>{tent++;if(selT===A.t&&selS===A.s){acabou=true;tela();ms(`${tn(A.t)} ${SL[A.s]}!`,"ok");fim(area,"squadslice",max-tent+1,`Acertou em ${tent}.`)}
-   else{if(selT!==A.t)errT.add(selT);if(selS!==A.s)errS.add(selS);const parc=selT===A.t?"Time certo, temporada errada.":selS===A.s?"Temporada certa, time errado.":"Nada.";
-    if(tent>=max){acabou=true;tela();ms(`Era ${tn(A.t)} ${SL[A.s]}.`,"no");fim(area,"squadslice",0,`Era ${esc(tn(A.t))} ${SL[A.s]}.`)}else{tela();ms(parc,"no")}}}};
+  ${acabou?"":dicas.slice(0,1+err.size+(err.size?1:0)).map(d=>`<div class="dica">${esc(d)}</div>`).join("")}
+  <div class="ops4">${ops.map((o,k)=>`<button data-o="${k}" ${acabou||err.has(k)?"disabled":""} class="${acabou&&o===A?"certo":err.has(k)?"errado":""}">${logo(o.t)}<b>${esc(tn(o.t))}</b><span>${SL[o.s]}</span></button>`).join("")}</div><div class="msg"></div>${acabou?elenco():""}`;
+  area.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(acabou)return;const k=+b.dataset.o;tent++;if(ops[k]===A)return acaba(PT[tent-1],`${rot(A)}!`,"ok",`Acertou em ${tent}.`);
+   err.add(k);if(tent>=max)return acaba(0,`Era ${rot(A)}.`,"no",`Era ${esc(rot(A))}.`);tela();ms(`Não é o ${rot(ops[k])}. Mais dicas na tela.`,"no")})};
+ const acaba=(pts,m,c,txt)=>{acabou=true;tela();ms(m,c);fim(area,"squadslice",pts,txt);const e=$("#elen");if(e)setTimeout(()=>e.scrollIntoView({behavior:"smooth",block:"start"}),60)};
  const ms=(t,c)=>{const m=area.querySelector(".msg");m.textContent=t;m.className="msg "+c};
- aoTempo(()=>{if(!acabou){acabou=true;tela();ms(`Tempo! Era ${tn(A.t)} ${SL[A.s]}.`,"no");fim(area,"squadslice",0,`Era ${esc(tn(A.t))} ${SL[A.s]}.`)}});
+ aoTempo(()=>{if(!acabou)acaba(0,`Tempo! Era ${rot(A)}.`,"no",`Era ${esc(rot(A))}.`)});
  tela()}
 
 // ---------- 2. Impostor (roda) ----------
